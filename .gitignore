@@ -1,0 +1,28 @@
+# Private local work
+/background-work/
+/CLAUDE.local.md
+
+# Environment artifacts
+.DS_Store
+.ipynb_checkpoints/
+
+# LaTeX outputs
+/slides/build/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.vrb
+
+# Legacy binary safety net (including uppercase variants)
+*.[pP][pP][tT][xX]
+*.[pP][pP][tT]
+*.[dD][oO][cC][xX]
+*.[dD][oO][cC]
+*.[pP][dD][fF]
+*.[xX][lL][sS][xX]
