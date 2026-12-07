@@ -1,25 +1,35 @@
 # W05
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+Words and meaning: qualitative evidence and what AI can do with text
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Part A: Your Degree and Your Capstone
 
-Input and discussion.
+**Competencies AI amplifies.** Which of the competencies in your major become more valuable when AI handles routine work.
 
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
+## Part B: Research Cultures and Methods Theory
 
-Input and discussion. Dim N: —
+**The qualitative toolkit.** Interviews, focus groups, thematic and content analysis, and text as data.
 
-## Part D: In-Class Studio (30 min)
+Practical tools: qualitative coding software.
 
-Individual or group work.
+## Part C: Using AI for Research and Careers
+
+**What AI is good at.** Summarising, classifying and drafting at scale, and where its judgements drift.
+
+Dimension 5: human connection, or why an AI can read a transcript but cannot earn an interviewee's trust.
+
+## Part D: In-Class Studio
+
+**Group studio (debate teams).** Verify what AI found against the sources. Submission: G2.
 
 ## Preparation
 
-- Reading:
-- Video:
+- Reading: Gilardi, Alizadeh and Kubli (2023), ChatGPT outperforms crowd workers for text-annotation tasks, *PNAS* (`Gilardi2023`).
+- Video: posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

@@ -1,25 +1,16 @@
 # W07
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
+**Schedule:** Group debate. The four-part class structure does not apply this week.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+The AI debate: will AI revolutionise your field?
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Plan
 
-Input and discussion.
-
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
-
-Input and discussion. Dim N: —
-
-## Part D: In-Class Studio (30 min)
-
-Individual or group work.
-
-## Preparation
-
-- Reading:
-- Video:
+Eight Oxford-style team debates. Each team argues for and against the motion in its own field, drawing on its evidence from Weeks 4–6 and the six AI dimensions. The class votes before and after each debate, and the side that changes the most minds wins the vote.
 
 ## Legacy Material to Reuse
 

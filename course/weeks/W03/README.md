@@ -1,25 +1,35 @@
 # W03
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+What you bring: competencies, research design and the tools of inquiry
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Part A: Your Degree and Your Capstone
 
-Input and discussion.
+**Competencies and tracks.** The BIS framework of competencies, the professional and research tracks, and how the capstone project differs from the senior thesis.
 
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
+## Part B: Research Cultures and Methods Theory
 
-Input and discussion. Dim N: —
+**Designing a study.** Research questions, designs, probability and purposive sampling, and measurement versus meaning.
 
-## Part D: In-Class Studio (30 min)
+Practical tools: survey platforms and reference managers.
 
-Individual or group work.
+## Part C: Using AI for Research and Careers
+
+**AI and your future work.** Who gains most when AI enters a job, and what you will be hired for when AI can do part of the task.
+
+Dimension 3: accountability.
+
+## Part D: In-Class Studio
+
+**Individual studio (peer trios).** A draft research question and the disciplines and competencies it needs. Submission: P3. Debate teams are announced.
 
 ## Preparation
 
-- Reading:
-- Video:
+- Reading: Brynjolfsson, Li and Raymond (2025), Generative AI at work, *The Quarterly Journal of Economics* (`Brynjolfsson2025`).
+- Video: posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

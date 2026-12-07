@@ -1,25 +1,31 @@
 # W10
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+Designing your degree and your proposal: mixed methods, ethics and AI disclosure
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Part A: Your Degree and Your Capstone
 
-Input and discussion.
+**Designing your degree.** Refining your study plan and disciplines with your faculty advisor.
 
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
+## Part B: Research Cultures and Methods Theory
 
-Input and discussion. Dim N: —
+**Choosing and combining methods.** Mixed-methods designs and triangulation, sample size versus saturation, and preparing for ethics review.
 
-## Part D: In-Class Studio (30 min)
+## Part C: Using AI for Research and Careers
 
-Individual or group work.
+**Using AI openly.** Writing an AI-use plan and disclosure, and identifying the AI-resistant competencies in your major.
+
+## Part D: In-Class Studio
+
+**Individual studio (peer trios).** A full proposal draft and peer review in trios. Submission: P5.
 
 ## Preparation
 
-- Reading:
-- Video:
+- Reading: *Nature* (2023), Tools such as ChatGPT threaten transparent science; here are our ground rules for their use [Editorial] (`Nature2023`).
+- Video: posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

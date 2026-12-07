@@ -1,0 +1,73 @@
+\documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{ints101}
+\hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
+%
+% Enter presentation title to populate PDF metadata:
+pdftitle={INTS101 Methods Across Majors -- WNN: <theme>}}
+
+% Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
+% Copy to slides/WNN/WNN.tex and follow slides/README.md.
+
+% Enter title (course and week):
+\title{INTS101 Methods Across Majors \textendash{} WNN: <theme>}
+
+% Enter author and position:
+\author{Clayton Miller \textendash{} Associate Professor of Urban Informatics}
+
+% Enter date:
+\date{<Day DD Month YYYY>}
+
+\begin{document}
+
+% ---- 1. Cover ----
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ---- 2. Agenda (no frame title) ----
+\begin{frame}
+What I assume you have already done:
+\begin{itemize}
+\agendaitem{prep}{Read <reading> and watched <video> (\textasciitilde 60 min)}
+\end{itemize}
+\medskip
+What I would like to cover today (times approximate):
+\begin{itemize}
+\agendaitem{partA}{<this week's Part A focus> -- 20 min}
+\agendaitem{partB}{<this week's Part B focus> -- 45 min}
+\agendaitem{breakgray}{Break -- 10 min}
+\agendaitem{partC}{<this week's Part C focus> -- 45 min}
+\agendaitem{partD}{In-class studio (<individual trios | group teams>) -- 30 min}
+\end{itemize}
+\end{frame}
+
+% ---- Part B divider ----
+\partslide{B}{<this week's Part B focus>}{45 min}
+
+% ---- Content slide (frame titles keep their case: AI, SMU, BIS) ----
+\begin{frame}
+\frametitle{How AI changes what counts as evidence}
+\begin{itemize}
+\item One idea per frame; at most five short bullets
+\item Content slides stay black on white
+\item Use \al{alerts} sparingly for emphasis
+\end{itemize}
+\note{Speaker notes go here.}
+\end{frame}
+
+% ---- Six AI dimensions frame ----
+\begin{frame}
+\frametitle{Where does this week sit on the AI dimensions?}
+\dimtag{N}{<dimension name>}
+\medskip
+\begin{itemize}
+\item Question: <the week's question for this dimension>
+\item Scale: <low end> \then{} <high end>
+\end{itemize}
+\end{frame}
+
+% ---- Part D divider ----
+\partslide{D}{In-class studio}{30 min}
+
+\end{document}

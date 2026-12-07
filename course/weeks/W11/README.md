@@ -1,27 +1,16 @@
 # W11
 
-**Schedule:** Recorded lecture. The standard class template below is retained for reference, not a timetable for this week.
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
+**Schedule:** Recorded lecture; no class meeting. The four-part class structure does not apply this week.
 
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+From proposal to capstone (recorded lecture; no class)
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Plan
 
-Input and discussion.
-
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
-
-Input and discussion. Dim N: —
-
-## Part D: In-Class Studio (30 min)
-
-Individual or group work.
-
-## Preparation
-
-- Reading:
-- Video:
+A recorded lecture on how the proposal seeds the capstone or senior thesis, a worked example of a research project from start to finish, and how the oral examination works. The research proposal and a two-minute video pitch (P6) are due at the end of the week.
 
 ## Legacy Material to Reuse
 

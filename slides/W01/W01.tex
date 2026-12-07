@@ -1,0 +1,441 @@
+\documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{ints101}
+\hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
+pdftitle={INTS101 Methods Across Majors -- W01: What Counts as Evidence Across Majors?}}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\tikzset{
+  box/.style={draw=BlackGray, rounded corners=2pt, line width=0.6pt, align=center,
+    inner sep=4pt, font=\small},
+  stage/.style={box, text width=2.3cm, minimum height=1.1cm},
+  arrow/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=DarkGray}
+}
+
+% Placeholder for course facts not yet decided (shown in grey so they are easy to spot)
+\newcommand{\tbc}[1]{\textcolor{DarkGray}{[#1 -- TBC]}}
+
+% Discussion frame: \discussion{title}{prompt}{draws on}
+\newcommand{\discussion}[3]{%
+\begin{frame}
+\frametitle{#1}
+#2
+\bigskip
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Reflect & Discuss & Synthesise \\
+\midrule
+3 min, alone & 10 min, in trios & 10--12 min, whole class \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+{\small Draws on: #3}
+\end{frame}}
+
+\title{INTS101 Methods Across Majors \textendash{} W01: What Counts as Evidence Across Majors?}
+\author{Clayton Miller \textendash{} Associate Professor of Urban Informatics}
+\date{AY2026--27 Term 2 \textperiodcentered{} \tbc{class date}}
+
+\begin{document}
+
+% =========================================================== Cover
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% =========================================================== Agenda
+\begin{frame}
+What I assume you have already done:
+\begin{itemize}
+\agendaitem{prep}{Read \tbc{W01 reading} and watched \tbc{W01 video} (\textasciitilde 60 min)}
+\end{itemize}
+\medskip
+What I would like to cover today (times approximate):
+\begin{itemize}
+\agendaitem{partA}{Welcome, how the course works, and your degree as a question -- 20 min}
+\agendaitem{partB}{Research cultures: what counts as evidence in different majors -- 45 min}
+\agendaitem{breakgray}{Break -- 10 min}
+\agendaitem{partC}{AI in the research workflow: where it helps, where you judge -- 45 min}
+\agendaitem{partD}{In-class studio (individual trios) -- 30 min}
+\end{itemize}
+\end{frame}
+
+% =========================================================== Part A
+\partslide{A}{Welcome, how the course works, and your degree as a question}{20 min}
+
+\begin{frame}
+\frametitle{About me}
+\begin{itemize}
+\item Associate Professor of Urban Informatics, College of Integrative Studies
+\item Urban informatics: using data to understand how buildings and cities work for people
+\item \tbc{two lines on your research path and current projects}
+\end{itemize}
+\note{Personalise: research path, current projects, why methods across majors matters to you.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Why this course exists}
+\begin{itemize}
+\item You are building a major from more than one discipline
+\item Each discipline has its own rules for what counts as evidence
+\item Your capstone will combine those rules, and you will have to defend the mix
+\item This course: read research across fields, choose methods on purpose, use AI with judgement
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{How every class runs}
+\begin{center}
+\small
+\begin{tabular}{llr}
+\toprule
+Block & What happens & Time \\
+\midrule
+Before class & A reading and a short video & \textasciitilde 60 min \\
+A \quad Your degree and your capstone & Connect the week to your own major & 20 min \\
+B \quad Research cultures and methods theory & Input, then structured discussion & 45 min \\
+Break & & 10 min \\
+C \quad Using AI for research and careers & Input, a demo, then discussion & 45 min \\
+D \quad In-class studio & Trios or teams; a short submission & 30 min \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{How you are assessed}
+\begin{itemize}
+\item Proposal track: individual submissions (P\#) that build towards a research proposal
+\item Group debate in Week 7: teams of six, with group submissions (G\#)
+\item Oral exam in Weeks 12--13
+\item Weights, deadlines and rubrics: \tbc{course outline}
+\end{itemize}
+\note{Fill in from course/projects.md once finalised.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Your degree as a research question}
+Turn to a neighbour (2 min):
+\begin{itemize}
+\item What question is your major built to answer?
+\item What would count as a good answer to it?
+\end{itemize}
+\bigskip
+{\small\color{DarkGray} Example: urban informatics asks how data can help cities work better for the people who live in them.}
+\end{frame}
+
+% =========================================================== Part B
+\partslide{B}{Research cultures: what counts as evidence in different majors}{45 min}
+
+\begin{frame}
+\frametitle{One topic, three disciplines: why are some neighbourhoods hotter?}
+\begin{center}
+\small
+\begin{tabular}{p{2.3cm}p{4.4cm}p{3.3cm}p{2.9cm}}
+\toprule
+Discipline & The question becomes & Evidence & Method \\
+\midrule
+Engineering & How much heat do surfaces store and release? & Sensor and satellite temperatures & Measurement, simulation \\
+Economics & Who bears the cost of heat, and who pays for shade? & Housing prices, energy bills & Regression, natural experiments \\
+History and geography & How did planning decisions place trees and towers? & Plans, maps, interviews & Archival analysis, interviews \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+Same topic, different questions and evidence; none of them is complete on its own.
+\end{frame}
+
+\begin{frame}
+\frametitle{Disciplines are cultures, not just subjects}
+Becher and Trowler (2001) describe disciplines as ``tribes'' that differ in:
+\begin{itemize}
+\item Which problems count as important
+\item Which methods produce acceptable knowledge
+\item How fast, and in what form, they publish
+\item Whether people work alone or in large teams
+\end{itemize}
+\medskip
+Crossing majors means learning new rules of evidence, not only new content.
+\end{frame}
+
+\begin{frame}
+\frametitle{Two cultures, then three}
+Snow (1959) saw a gap between scientists and literary intellectuals; Kagan (2009) argues for three cultures:
+\medskip
+\begin{center}
+\small
+\begin{tabular}{p{2.5cm}p{3.6cm}p{3.4cm}p{3.6cm}}
+\toprule
+& Typical question & Main evidence & A good answer is\ldots \\
+\midrule
+Natural sciences & What causes this? & Controlled measurement & Reproducible and general \\
+Social sciences & Why do people act this way? & Surveys, records, fieldwork & A pattern, with its limits \\
+Humanities & What does this mean, and to whom? & Texts, artefacts, archives & A well-grounded interpretation \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Four kinds of claim need different evidence}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[stage] (d) {\textbf{Describe}\\What is happening?};
+\node[stage, right=of d] (e) {\textbf{Explain}\\Why does it happen?};
+\node[stage, right=of e] (i) {\textbf{Interpret}\\What does it mean?};
+\node[stage, right=of i] (c) {\textbf{Decide}\\What should we do?};
+\foreach \n/\t in {d/A heat map of the city, e/Trees lower surface temperatures, i/What shade means to residents, c/Where to plant first}
+  \node[below=2mm of \n, text width=2.4cm, align=center, font=\footnotesize, text=DarkGray] {e.g.\ \t};
+\end{tikzpicture}
+\end{center}
+\medskip
+Most arguments between disciplines are really arguments about which kind of claim is being made.
+\end{frame}
+
+\begin{frame}
+\frametitle{Start from the claim, then choose evidence and method}
+\begin{center}
+\begin{tikzpicture}[node distance=12mm]
+\node[stage, text width=3.2cm] (cl) {\textbf{Claim}\\What do I want to be able to say?};
+\node[stage, text width=3.2cm, right=of cl] (ev) {\textbf{Evidence}\\What would convince a sceptic?};
+\node[stage, text width=3.2cm, right=of ev] (me) {\textbf{Method}\\How will I collect and analyse it?};
+\draw[arrow] (cl) -- (ev);
+\draw[arrow] (ev) -- (me);
+\draw[arrow, dashed] (me.south) to[bend left=18] node[below, font=\footnotesize, text=DarkGray] {and back: every method limits what you can claim} (cl.south);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{A first map of methods across majors}
+\begin{center}
+\small
+\begin{tabular}{p{4cm}p{4.2cm}p{5.3cm}}
+\toprule
+Method & Often used in & What it can show \\
+\midrule
+Descriptive summaries and plots & Most fields & How observations vary and cluster \\
+Regression & Economics, psychology & Relationships, not causes on its own \\
+Randomised experiments & Psychology, behavioural economics & Effects of assigned conditions \\
+Interviews and observation & Sociology, human geography & How people understand an experience \\
+Archival and document analysis & History, political science & Records, read for who made them and why \\
+Spatial analysis & Geography, urban studies & How patterns change with place and scale \\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Full table in the backup slides.}
+\end{frame}
+
+\begin{frame}
+\frametitle{When research meets decisions: four roles}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Role & What the researcher offers a decision-maker \\
+\midrule
+Pure scientist & Knowledge, with no link to a specific decision \\
+Science arbiter & Answers to factual questions the decision-maker asks \\
+Issue advocate & Evidence that narrows the choice towards one option \\
+Honest broker & A clearer, wider set of options and their trade-offs \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+{\small Pielke (2007). None of the roles is wrong; problems start when one is disguised as another.}
+\end{frame}
+
+\discussion{Discussion: which role did the research play?}
+{Think of a finding from your major that reached the public: in the news, in a policy, or on social media.
+\begin{itemize}
+\item Which of the four roles did the researchers play?
+\item What counted as evidence, and would another major accept it?
+\end{itemize}}
+{Pielke (2007), ch.~1; \tbc{W01 reading}}
+
+% =========================================================== Break
+\breakslide{10 min}
+
+% =========================================================== Part C
+\partslide{C}{AI in the research workflow: where it helps, where you judge}{45 min}
+
+\begin{frame}
+\frametitle{Where AI shows up in a research workflow}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[stage, text width=2.1cm] (q) {Question};
+\node[stage, text width=2.1cm, right=of q] (l) {Literature};
+\node[stage, text width=2.1cm, right=of l] (d) {Data};
+\node[stage, text width=2.1cm, right=of d] (a) {Analysis};
+\node[stage, text width=2.1cm, right=of a] (w) {Writing};
+\foreach \x/\y in {q/l, l/d, d/a, a/w} \draw[arrow] (\x) -- (\y);
+\foreach \n/\t in {q/Brainstorm and narrow a topic, l/Search and summarise papers, d/Transcribe and clean data, a/Write code and run models, w/{Draft, edit and translate}}
+  \node[below=2mm of \n, text width=2.2cm, align=center, font=\footnotesize, text=DarkGray] {\t};
+\end{tikzpicture}
+\end{center}
+\medskip
+Every stage can use AI; every stage still needs a person who can check the result.
+\end{frame}
+
+\begin{frame}
+\frametitle{Same AI tool, different research cultures}
+\begin{center}
+\small
+\begin{tabular}{p{4.3cm}p{4.9cm}p{4.3cm}}
+\toprule
+Culture & What AI often produces & How the field checks it \\
+\midrule
+Natural sciences and engineering & Code, calculations, model set-ups & Run tests; reproduce the result \\
+Social sciences & Coding of interviews, survey drafts & Compare with human coders; pilot \\
+Humanities & Summaries, translations & Go back to the original source \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+The checking habits come from each culture's rules of evidence, not from the tool.
+\end{frame}
+
+\begin{frame}
+\frametitle{Evidence: does ChatGPT make ideas more creative?}
+Lee and Chung (2024) ran five experiments on everyday design tasks:
+\begin{itemize}
+\item People generated ideas with ChatGPT, with web search, or with no help
+\item Ideas produced with ChatGPT were rated as more creative
+\item The gain came from incrementally new ideas, not radically new ones
+\end{itemize}
+\medskip
+Useful for variations on a theme; less so for a genuine leap.
+\note{The experiments used GPT-3.5.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Risk: AI can create illusions of understanding}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Illusion & What a researcher may come to believe \\
+\midrule
+Explanatory depth & Using the model means I understand the phenomenon \\
+Exploratory breadth & The tool searched all the relevant possibilities \\
+Objectivity & The tool has no point of view \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+Messeri and Crockett (2024): the result can be science that produces more but understands less.
+\end{frame}
+
+\begin{frame}
+\frametitle{AI dimension of the week}
+\dimtag{1}{Delegation}
+\medskip
+
+How much of the research task are you handing to AI?
+\bigskip
+\begin{center}
+\begin{tikzpicture}
+\draw[line width=1pt, DarkGray] (0,0) -- (12,0);
+\foreach \x/\t in {0/I do it all, 3/AI suggests; I choose, 6/AI drafts; I decide, 9/AI decides; I check, 12/AI does it all} {
+  \fill[partC] (\x,0) circle (2.2pt);
+  \node[below=2mm, text width=2.4cm, align=center, font=\footnotesize] at (\x,0) {\t};
+}
+\end{tikzpicture}
+\end{center}
+\note{Dimension name and number are proposals: course/dimensions.md is still empty.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Three habits I will ask of you}
+\begin{itemize}
+\item \textbf{Disclose}: say which tool you used, and for what
+\item \textbf{Verify}: check every fact, quote and citation against its source
+\item \textbf{Own}: you are responsible for everything you submit
+\end{itemize}
+\note{Align wording with the official course AI policy.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Live demo: ask an AI what counts as evidence}
+\begin{enumerate}
+\item Ask: ``What counts as good evidence in \textless your major\textgreater?''
+\item Ask it for three sources that support its answer
+\item Check: do the sources exist, and do they say that?
+\item Compare answers across the majors in the room
+\end{enumerate}
+\end{frame}
+
+\discussion{Discussion: where would you trust AI, and where would you refuse it?}
+{In your major's research workflow:
+\begin{itemize}
+\item At which stage would you trust AI output, and how would you check it?
+\item At which stage would you refuse to use it, and why?
+\end{itemize}}
+{Lee and Chung (2024); Messeri and Crockett (2024)}
+
+% =========================================================== Part D
+\partslide{D}{In-class studio}{30 min}
+
+\begin{frame}
+\frametitle{Studio: map three majors, then find one shared question}
+Individual trios: you work in threes, and each person submits.
+\begin{itemize}
+\item Alone (5 min): one question your major asks, the evidence it accepts, one method
+\item As a trio (15 min): put the three side by side; write one question that needs all three
+\item Share (5 min): two trios read their question aloud
+\end{itemize}
+\medskip
+Submit \tbc{P1}: your table and shared question, by \tbc{deadline}.
+\end{frame}
+
+% =========================================================== Close
+\begin{frame}
+\frametitle{Next week}
+\begin{itemize}
+\item Reading: \tbc{W02 reading}
+\item Video: \tbc{W02 video}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Sources}
+\footnotesize\singlespacing
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item Becher, T., \& Trowler, P. R. (2001). \textit{Academic tribes and territories: Intellectual enquiry and the culture of disciplines} (2nd ed.). Open University Press.
+\item Kagan, J. (2009). \textit{The three cultures: Natural sciences, social sciences, and the humanities in the 21st century}. Cambridge University Press.
+\item Lee, B. C., \& Chung, J. (2024). An empirical investigation of the impact of ChatGPT on creativity. \textit{Nature Human Behaviour}, 8(10), 1906--1914. doi:10.1038/s41562-024-01953-1
+\item Messeri, L., \& Crockett, M. J. (2024). Artificial intelligence and illusions of understanding in scientific research. \textit{Nature}, 627(8002), 49--58. doi:10.1038/s41586-024-07146-0
+\item Pielke, R. A., Jr. (2007). \textit{The honest broker: Making sense of science in policy and politics}. Cambridge University Press.
+\item Snow, C. P. (1959). \textit{The two cultures and the scientific revolution}. Cambridge University Press.
+\end{itemize}
+\end{frame}
+
+\lastslide
+
+% =========================================================== Backup
+\begin{frame}
+\frametitle{Backup: methods across majors, full table}
+\begin{center}
+\scriptsize\singlespacing\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.6cm}p{3.6cm}p{7.1cm}}
+\toprule
+Method & Examples of use & What it does \\
+\midrule
+Descriptive plots and summaries & Psychology, economics, geography & Show how observations vary and where they cluster \\
+Correlation and regression & Psychology, economics, political science & Describe relationships or predict; not causes on their own \\
+Randomised experiments & Psychology, behavioural economics & Assign conditions by chance to attribute differences to them \\
+Interaction analysis & Psychology, political science & Test whether a relationship changes across groups \\
+Mediation analysis & Psychology, public policy & Examine a proposed intermediate step; needs extra assumptions \\
+Interviews and observation & Sociology, human geography & How people understand an experience or a practice \\
+Comparative case studies & Political science, geography & Which explanations fit across settings, and where they stop \\
+Archival and document analysis & History, political science & Records read for who made them, why, and who is missing \\
+Computational text analysis & Political science, digital humanities & Patterns across many documents, checked against concepts \\
+Spatial analysis & Geography, environmental studies & Whether patterns change with location or scale \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\end{document}

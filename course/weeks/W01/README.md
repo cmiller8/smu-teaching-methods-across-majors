@@ -1,25 +1,34 @@
 # W01
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+Why we're here: motivation, methods and the human in the loop
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Part A: Your Degree and Your Capstone
 
-Input and discussion.
+**Why integrative degrees matter.** What the Bachelor of Integrative Studies makes possible, why diverse competencies are powerful, and the difference between intrinsic and extrinsic motivation. Includes course logistics.
 
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
+## Part B: Research Cultures and Methods Theory
 
-Input and discussion. Dim N: —
+**The research toolkit.** A map of quantitative, qualitative and mixed methods across disciplines, and the roles researchers can play in decisions, from pure scientist to honest broker.
 
-## Part D: In-Class Studio (30 min)
+## Part C: Using AI for Research and Careers
 
-Individual or group work.
+**What AI is and isn't.** Where AI helps and where it quietly makes work worse, and why the human stays in the loop.
+
+Dimension 1: emotional investment, including the skills you must build by doing the work yourself.
+
+## Part D: In-Class Studio
+
+**Individual studio (peer trios).** A competency self-audit and a short statement of what you care about. Submission: P1.
 
 ## Preparation
 
-- Reading:
-- Video:
+- Reading: Dell'Acqua et al. (2026), Navigating the jagged technological frontier, *Organization Science* (`DellAcqua2026`).
+- Optional: Bastani et al. (2025), Generative AI without guardrails can harm learning, *PNAS* (`Bastani2025`).
+- Video: posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

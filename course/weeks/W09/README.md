@@ -1,25 +1,33 @@
 # W09
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+Into the field: ethnography, ethics and knowledge AI can't reach
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Part A: Your Degree and Your Capstone
 
-Input and discussion.
+**The research track.** Creating new knowledge in a senior thesis, and what it takes.
 
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
+## Part B: Research Cultures and Methods Theory
 
-Input and discussion. Dim N: —
+**Fieldwork and ethics.** Participant observation, field notes and participatory mapping; research ethics and ethics review.
 
-## Part D: In-Class Studio (30 min)
+Practical tools: field tools such as recorders, transcription and mapping.
 
-Individual or group work.
+## Part C: Using AI for Research and Careers
+
+**What AI can't reach.** Synthetic survey respondents and simulated participants versus real people, and why curiosity and bravery still drive discovery.
+
+## Part D: In-Class Studio
+
+**Individual studio (peer trios).** An AI-assisted literature scan with a verification log, the knowledge gap, and a plan for primary data. Submission: P4.
 
 ## Preparation
 
-- Reading:
-- Video:
+- Reading: Dillion, Tandon, Gu and Gray (2023), Can AI language models replace human participants?, *Trends in Cognitive Sciences* (`Dillion2023`).
+- Video: posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

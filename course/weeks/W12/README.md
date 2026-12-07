@@ -1,27 +1,16 @@
 # W12
 
-**Schedule:** Oral exams. The standard class template below is retained for reference, not a timetable for this week.
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
+**Schedule:** Oral examinations. The four-part class structure does not apply this week.
 
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+Defending your proposal: oral examinations (block 1)
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Plan
 
-Input and discussion.
-
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
-
-Input and discussion. Dim N: —
-
-## Part D: In-Class Studio (30 min)
-
-Individual or group work.
-
-## Preparation
-
-- Reading:
-- Video:
+Small-group oral defence of each student's submitted proposal, with peers from a similar competency area. No devices or AI tools.
 
 ## Legacy Material to Reuse
 

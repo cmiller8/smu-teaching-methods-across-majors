@@ -2,12 +2,17 @@
 /background-work/
 /CLAUDE.local.md
 
+# Course outline: private contact details and compiled PDF
+/course/outline/contact.tex
+/course/outline/*.[pP][dD][fF]
+
 # Environment artifacts
 .DS_Store
 .ipynb_checkpoints/
 
 # LaTeX outputs
 /slides/build/
+/slides/**/*.[pP][dD][fF]
 *.aux
 *.log
 *.nav
@@ -17,7 +22,15 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.synctex(busy)
 *.vrb
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.dvi
+
 
 # Legacy binary safety net (including uppercase variants)
 *.[pP][pP][tT][xX]

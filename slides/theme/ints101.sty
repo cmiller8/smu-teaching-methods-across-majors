@@ -1,0 +1,89 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ints101}[2026/12/07 INTS101 lecture style on top of presentation.sty]
+% Load after presentation.sty (pmichaillat/latex-presentation, MIT). That file is
+% kept unmodified; everything INTS101-specific is overridden here.
+
+% ---- Part colours (one per class part; agenda and dividers must match) ----
+\definecolor{prep}{HTML}{0070C0}
+\definecolor{partA}{HTML}{00B050}
+\definecolor{partB}{HTML}{FF0000}
+\definecolor{breakgray}{HTML}{7F7F7F}
+\definecolor{partC}{HTML}{7030A0}
+\definecolor{partD}{HTML}{ED7D31}
+
+% ---- SMU logo: large on the cover, small in the footline; skipped if missing ----
+% \pgfdeclareimage avoids presentation.sty's redefined \includegraphics.
+% The logo is not in the public repo; decks must compile without it.
+\newif\ifsmulogo
+\IfFileExists{smu-logo.pdf}{\smulogotrue\def\smulogofile{smu-logo.pdf}}{%
+  \IfFileExists{smu-logo.png}{\smulogotrue\def\smulogofile{smu-logo.png}}{\smulogofalse}}
+% Declared once so the PDF embeds a single copy; each use rescales that copy.
+\ifsmulogo
+  \pgfdeclareimage{smulogo}{\smulogofile}
+\fi
+\newcommand{\smulogoat}[1]{\resizebox{!}{#1}{\pgfuseimage{smulogo}}}
+
+% ---- Cover ----
+% Replaces presentation.sty's title page, which lowercases the title (breaking
+% "INTS101", "AI", "SMU") and ends in \vfill. Layout: bold title, rule,
+% name and title, date, then the large logo centred beneath.
+\setbeamerfont{title}{size=\LARGE, shape=\upshape, series=\bfseries}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamertemplate{title page}{%
+  \vspace*{\ifsmulogo 0mm\else 1.5cm\fi}%
+  {\singlespacing\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+  \vspace{1mm}%
+  {\color{BlackGray}\rule{\textwidth}{1.2pt}\par}%
+  \vspace{2mm}%
+  {\usebeamerfont{author}\insertauthor\par}%
+  \vspace{1mm}%
+  {\usebeamerfont{date}\color{DarkGray}\insertdate\par}%
+  \ifsmulogo
+    \vspace{5mm}%
+    {\centering\smulogoat{3.6cm}\par}% ~40% of the 9 cm slide
+  \fi
+  \vfill}
+
+% ---- Frame titles: bold, normal case, left-aligned ----
+% presentation.sty sets shape=\scshape and wraps the title in \MakeLowercase.
+\setbeamerfont{frametitle}{shape=\upshape, series=\bfseries}
+\setbeamertemplate{frametitle}{\vskip3mm\insertframetitle}
+
+% ---- Content slides: small logo bottom-left, slide number bottom-right ----
+% [plain] frames (cover, dividers, last slide) have no footline.
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+    \hspace{5mm}\ifsmulogo\raisebox{0.9mm}{\smulogoat{0.55cm}}\fi
+    \hfill
+    \raisebox{2.7mm}{\color{DarkGray}\footnotesize\insertframenumber}%
+    \hspace{5mm}}}
+
+% ---- Agenda line: coloured bullet + coloured text ----
+\newcommand{\agendaitem}[2]{\item[\textcolor{#1}{\textbullet}]\textcolor{#1}{#2}}
+
+% ---- Section divider in the part's colour: \partslide{B}{<this week's B title>}{45 min} ----
+\newcommand{\partslide}[3]{%
+  \begin{frame}[plain]
+    \centering\vfill
+    {\Huge\bfseries\singlespacing\textcolor{part#1}{#2}\par}\bigskip
+    {\Large\textcolor{part#1}{Part #1 \textperiodcentered\ #3}\par}
+    \vfill
+  \end{frame}}
+
+% ---- Break divider (grey): \breakslide{10 min} ----
+\newcommand{\breakslide}[1]{%
+  \begin{frame}[plain]
+    \centering\vfill
+    {\Huge\bfseries\textcolor{breakgray}{Break}\par}\bigskip
+    {\Large\textcolor{breakgray}{#1}\par}
+    \vfill
+  \end{frame}}
+
+% ---- Six AI dimensions tag (Part C colour) ----
+\newcommand{\dimtag}[2]{\textcolor{partC}{\textbf{Dim #1: #2}}}
+
+% ---- Last slide: presentation.sty's grey end marker, without the footline ----
+\renewcommand{\lastslide}{{\setbeamercolor{normal text}{bg=LightGray}\begin{frame}[plain]\end{frame}}}
+
+\endinput

@@ -1,25 +1,36 @@
 # W04
 
+Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.tex`.
+
 ## Theme
 
-## Part A: Degree and Capstone (20 min)
+Numbers in the real world: quantitative evidence and AI at scale
 
-## Part B: Research Cultures and Methods Theory (45 min)
+## Part A: Your Degree and Your Capstone
 
-Input and discussion.
+**The professional-track capstone.** Working with an industry or public-sector partner, and the real problems partners bring.
 
-## Part C: Research Methods and Cultures: Tools and AI (45 min)
+## Part B: Research Cultures and Methods Theory
 
-Input and discussion. Dim N: —
+**The quantitative toolkit.** Surveys, correlation, regression and experiments; how findings travel into the media.
 
-## Part D: In-Class Studio (30 min)
+Practical tools: spreadsheets and statistics software.
 
-Individual or group work.
+## Part C: Using AI for Research and Careers
+
+**When AI is wrong.** Invented sources, data you should never share with an AI tool, and how hard it can be to check AI output.
+
+Dimension 4: liability, including data sensitivity and verifiability.
+
+## Part D: In-Class Studio
+
+**Group studio (debate teams of five to six).** Team kickoff: choose your problem and motion, map the knowledge and competencies it needs, and run an AI-assisted evidence scan. Submission: G1.
 
 ## Preparation
 
-- Reading:
-- Video:
+- Reading: *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023), opinion and order on sanctions (`MataAvianca2023`).
+- Optional: Catalini, Hui and Wu (2026), Some simple economics of AGI, working paper, arXiv:2602.20946 (`Catalini2026`).
+- Video: posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 
