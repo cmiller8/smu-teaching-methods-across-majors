@@ -3,6 +3,20 @@
 % Load after presentation.sty (pmichaillat/latex-presentation, MIT). That file is
 % kept unmodified; everything INTS101-specific is overridden here.
 
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ---- Course facts shared by all decks (\classlocation, \instructorline) ----
+\InputIfFileExists{course-info.tex}{}{%
+  \PackageWarning{ints101}{course-info.tex not found}%
+  \providecommand{\classlocation}{\textcolor{red}{location TBA}}%
+  \providecommand{\instructorline}{\textcolor{red}{instructor TBA}}}
+% Each deck sets \weeklabel and \classdate in its preamble; these red fallbacks
+% only appear if a deck forgets to.
+\AtBeginDocument{%
+  \providecommand{\weeklabel}{\textcolor{red}{Week ??}}%
+  \providecommand{\classdate}{\textcolor{red}{date TBA}}}
+
 % ---- Part colours (one per class part; agenda and dividers must match) ----
 \definecolor{prep}{HTML}{0070C0}
 \definecolor{partA}{HTML}{00B050}
@@ -25,25 +39,25 @@
 
 % ---- Cover ----
 % Replaces presentation.sty's title page, which lowercases the title (breaking
-% "INTS101", "AI", "SMU") and ends in \vfill. Layout: bold title, rule,
-% name and title, date, then the large logo centred beneath.
+% "INTS101", "AI", "SMU"). Centred, top to bottom: \weeklabel (most prominent),
+% the week's theme (\title), the course name, \instructorline,
+% \classdate . \classlocation, then the large logo.
 \setbeamerfont{title}{size=\LARGE, shape=\upshape, series=\bfseries}
-\setbeamerfont{author}{size=\large}
-\setbeamerfont{date}{size=\normalsize}
 \setbeamertemplate{title page}{%
-  \vspace*{\ifsmulogo 0mm\else 1.5cm\fi}%
-  {\singlespacing\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
-  \vspace{1mm}%
-  {\color{BlackGray}\rule{\textwidth}{1.2pt}\par}%
-  \vspace{2mm}%
-  {\usebeamerfont{author}\insertauthor\par}%
-  \vspace{1mm}%
-  {\usebeamerfont{date}\color{DarkGray}\insertdate\par}%
+  \centering\singlespacing
+  {\Huge\bfseries\color{BlackGray}\weeklabel\par}%
+  \vspace{2.5mm}%
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+  \vspace{3mm}%
+  {\normalsize\color{BlackGray}INTS101 Methods Across Majors\par}%
+  \vspace{0.5mm}%
+  {\normalsize\color{BlackGray}\instructorline\par}%
+  \vspace{0.5mm}%
+  {\small\color{DarkGray}\classdate\ \textperiodcentered\ \classlocation\par}%
   \ifsmulogo
-    \vspace{5mm}%
-    {\centering\smulogoat{3.6cm}\par}% ~40% of the 9 cm slide
-  \fi
-  \vfill}
+    \vspace{4mm}%
+    {\smulogoat{2.6cm}\par}%
+  \fi}
 
 % ---- Frame titles: bold, normal case, left-aligned ----
 % presentation.sty sets shape=\scshape and wraps the title in \MakeLowercase.
@@ -82,6 +96,60 @@
 
 % ---- Six AI dimensions tag (Part C colour) ----
 \newcommand{\dimtag}[2]{\textcolor{partC}{\textbf{Dim #1: #2}}}
+
+% ---- Six AI dimensions wheel: \dimwheel[<scale>]{<N to highlight, 0 for none>} ----
+% Names follow course/dimensions.md. Segment 1 starts at twelve o'clock, clockwise.
+\NewDocumentCommand{\dimwheel}{O{1} m}{%
+  \begin{tikzpicture}[scale=#1]% text keeps its size; only the geometry scales
+    \foreach \i/\name in {1/Emotional\\investment, 2/Scales of\\context,
+        3/Accountability, 4/Liability, 5/Human\\connection, 6/Friction}{%
+      \pgfmathsetmacro{\a}{90-(\i-1)*60}%
+      \pgfmathsetmacro{\b}{90-\i*60}%
+      \pgfmathsetmacro{\m}{90-(\i-0.5)*60}%
+      \pgfmathsetmacro{\an}{\m+180}%
+      \ifnum\i=#2\relax
+        \def\fc{partC}\def\nc{white}\def\lc{partC}\def\lf{\bfseries}%
+      \else
+        \def\fc{gray!18}\def\nc{BlackGray}\def\lc{BlackGray}\def\lf{}%
+      \fi
+      \fill[\fc, draw=white, line width=1.5pt]
+        (\a:1.1) arc[start angle=\a, end angle=\b, radius=1.1]
+        -- (\b:2) arc[start angle=\b, end angle=\a, radius=2] -- cycle;
+      \node[text=\nc, font=\large\bfseries] at (\m:1.55) {\i};
+      \node[anchor=\an, text=\lc, font=\small\lf, align=center] at (\m:2.15) {\name};
+    }
+    \node[align=center, font=\small, text=DarkGray] at (0,0) {Six\\dimensions};
+  \end{tikzpicture}}
+
+% ---- Placeholders: a deck is finished only when none remain ----
+% (scripts/check-placeholders.sh WNN lists them)
+% \visual[<width>][<height>]{<description>}: dashed grey box standing in for a
+% planned figure. Height defaults to 0.36 x width, kept between 1.6 and 4.4 cm.
+\newlength{\visualwd}\newlength{\visualht}\newlength{\visualtw}
+\NewDocumentCommand{\visual}{O{0.85\textwidth} o m}{%
+  \setlength{\visualwd}{#1}%
+  \IfNoValueTF{#2}{%
+    \setlength{\visualht}{0.36\visualwd}%
+    \ifdim\visualht>4.4cm\setlength{\visualht}{4.4cm}\fi
+    \ifdim\visualht<1.6cm\setlength{\visualht}{1.6cm}\fi
+  }{\setlength{\visualht}{#2}}%
+  \addtolength{\visualwd}{-0.8pt}% the dashed border sits half outside the box
+  \setlength{\visualtw}{\visualwd}\addtolength{\visualtw}{-6mm}%
+  \begin{tikzpicture}[baseline=(vbox.center)]
+    \node[draw=DarkGray, dashed, line width=0.8pt, fill=gray!12, rounded corners=2pt,
+      minimum width=\visualwd, minimum height=\visualht, inner sep=3mm,
+      text width=\visualtw, align=center, font=\footnotesize\singlespacing, text=DarkGray]
+      (vbox) {{\normalsize\bfseries VISUAL}\par\smallskip #3};
+  \end{tikzpicture}}
+% \linkTBA{<label>}: a missing link, in red so it stands out.
+\newcommand{\linkTBA}[1]{\textcolor{red}{\textbf{#1: link TBA}}}
+% \qrTBA[<size>]: square placeholder for a QR code.
+\NewDocumentCommand{\qrTBA}{O{2.8cm}}{%
+  \begin{tikzpicture}[baseline=(qbox.center)]
+    \node[draw=red, dashed, line width=0.8pt, fill=gray!12, minimum width=#1,
+      minimum height=#1, align=center, font=\footnotesize\bfseries, text=red]
+      (qbox) {QR code\\TBA};
+  \end{tikzpicture}}
 
 % ---- Last slide: presentation.sty's grey end marker, without the footline ----
 \renewcommand{\lastslide}{{\setbeamercolor{normal text}{bg=LightGray}\begin{frame}[plain]\end{frame}}}

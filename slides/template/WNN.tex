@@ -4,19 +4,18 @@
 \hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
 %
 % Enter presentation title to populate PDF metadata:
-pdftitle={INTS101 Methods Across Majors -- WNN: <theme>}}
+pdftitle={INTS101 Methods Across Majors -- Week N: <theme>}}
 
 % Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
 % Copy to slides/WNN/WNN.tex and follow slides/README.md.
+% Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
 
-% Enter title (course and week):
-\title{INTS101 Methods Across Majors \textendash{} WNN: <theme>}
+% Enter the week and the class date:
+\newcommand{\weeklabel}{Week N}
+\newcommand{\classdate}{<Day DD Month YYYY>}
 
-% Enter author and position:
-\author{Clayton Miller \textendash{} Associate Professor of Urban Informatics}
-
-% Enter date:
-\date{<Day DD Month YYYY>}
+% Enter the week's theme:
+\title{<theme>}
 
 \begin{document}
 
@@ -29,7 +28,7 @@ pdftitle={INTS101 Methods Across Majors -- WNN: <theme>}}
 \begin{frame}
 What I assume you have already done:
 \begin{itemize}
-\agendaitem{prep}{Read <reading> and watched <video> (\textasciitilde 60 min)}
+\agendaitem{prep}{Read <reading> and watched <video>, with one or two comments or questions on each}
 \end{itemize}
 \medskip
 What I would like to cover today (times approximate):
@@ -52,6 +51,29 @@ What I would like to cover today (times approximate):
 \item One idea per frame; at most five short bullets
 \item Content slides stay black on white
 \item Use \al{alerts} sparingly for emphasis
+\end{itemize}
+% A planned figure that does not exist yet: \visual[0.6\textwidth]{<what it will show>}
+% A missing link: \linkTBA{Video}; a missing QR code: \qrTBA
+\note{Speaker notes go here.}
+\end{frame}
+
+% ---- Reading/video block (end of Parts B and C, about 25 min) ----
+% 1. Walk-through frames (8--10 min): question, method, key evidence, one figure or passage.
+% 2. Your comments (10--12 min): one frame with the prompt and the source it draws on.
+% 3. Takeaway (3--5 min): one frame, one or two points.
+\begin{frame}
+\frametitle{Your comments}
+<prompt>
+\bigskip
+
+{\small\color{DarkGray}Draws on: <reading or video>}
+\note{Two or three follow-up questions.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Takeaway}
+\begin{itemize}
+\item <one or two points to carry forward>
 \end{itemize}
 \note{Speaker notes go here.}
 \end{frame}

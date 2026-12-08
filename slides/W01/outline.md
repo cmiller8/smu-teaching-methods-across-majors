@@ -1,80 +1,86 @@
-# W01 Outline: What Counts as Evidence Across Majors?
+# W01 Outline: Why We're Here
 
-Status: **draft for approval.** Written before `course/weeks/W01/README.md`, `course/dimensions.md`, `course/projects.md` and `course/readings.md` had content. Items marked **TBC** in the deck are placeholders for those course facts.
+Week 1 · Thursday 14 January 2027 · SOSS/CIS Classroom 3-2. Theme: "Why we're here: motivation, methods and the human in the loop".
 
-Class length 150 min: A 20 + B 45 + Break 10 + C 45 + D 30. W1 adds course logistics inside Part A.
+Sources: `course/weeks/W01/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/dimensions.md`. Visual sources: **own** (Clayton's INTS701 decks), **recreate** (an idea redrawn from scratch in TikZ), **new** (built here). Every figure is logged in `figures/SOURCES.md`.
+
+Preparation (8:15–9:00, flipped): skim the course outline on eLearn; read Dell'Acqua et al. (2026), optionally Bastani et al. (2025); watch the risk video; note one or two comments or questions on each.
 
 ## Front (2 frames)
 
-1. Cover: "INTS101 Methods Across Majors – W01: What Counts as Evidence Across Majors?"
-2. Agenda (two-block form); preparation reading and video **TBC**.
+1. Cover: Week 1; "Why we're here: motivation, methods and the human in the loop".
+2. Agenda: already done (flipped slot); A Why we're here – 20; B The research toolkit – 45; Break – 10; C What AI is and isn't – 45; D Form your trio – 30.
 
-## Part A: Welcome, course logistics, and your degree as a question (20 min; divider + 5)
+## Part A: Why we're here (20 min; divider + 11)
+
+Frames 4–8 follow the introduction sequence in the INTS701 Week 1 deck (slides 3–9: divider, "A little bit about me", photos, lab website, two "getting to know you" prompts).
 
 3. Divider A.
-4. About me: title and urban informatics in one line; research path left for you to personalise.
-5. Why this course: you are building a major from several disciplines; your capstone will need methods from more than one.
-6. How every class runs: preparation, then Parts A–D (table).
-7. How you are assessed: proposal track (P#), group debate (W7), oral exam (W12–13); weights **TBC**.
-8. Turn to a neighbour (2 min): what question is your major built to answer?
+4. A little bit about me: headshot and the seven-step career timeline with flags (Nebraska, Leo A Daly, Fulbright, Optiras, ETH Zurich and Future Cities Lab, NUS, SMU). *Own: INTS701 images.*
+5. Along the way: photo collage. *Own; placeholders until consent is confirmed.*
+6. My research lab: BUDS Lab site capture. *Own.*
+7. About me, why the BIS: my path was an individualised major before one existed. *New: Venn.*
+8. Getting to know you: poll in two columns (about you: year, major in five words, where you grew up; your interests: an idea you care about, AI use, one thing you want). *`\qrTBA` + `\linkTBA{Poll}`.*
+9. What you told us: live results. *Placeholder.*
+10. The quote: Jobs to Cook (Schlender & Tetzeli, 2015). *New: typographic.*
+11. Intrinsic vs extrinsic: which lasts? *New: spectrum.*
+12. Where INTS101 sits: one of four Integrative Studies Core CUs. *New: stacked bar.*
+13. The semester: finding knowledge W1–7, recess, creating knowledge W9–13. *New: timeline.*
+14. Every class: Parts A–D, two projects, grading in one line. *New: blocks + grading bar.*
 
-## Part B: Research cultures and what counts as evidence (45 min; divider + 7 input + discussion)
+## Part B: The research toolkit (45 min; divider + 8)
 
-9. Divider B.
-10. One question, three disciplines: "Why are some neighbourhoods hotter?" (engineering, economics, history/geography) – table.
-11. Disciplines are cultures (Becher & Trowler 2001): shared problems, methods, standards of evidence, ways of writing.
-12. Three cultures (Snow 1959; Kagan 2009): natural sciences, social sciences, humanities – table of question, evidence, good answer.
-13. Kinds of claims: describe, explain, interpret, decide – TikZ figure.
-14. Start from the claim, then the evidence, then the method – TikZ flow (pragmatist workflow, echoes `foundation/methods-taxonomy.md`).
-15. Methods across majors: six-row summary of the methods taxonomy.
-16. When research meets decisions: Pielke's (2007) four roles – table.
-17. Discussion: a claim from your major that reached the public; which role, what evidence? Reflect 3 / Discuss 10 / Synthesise 10–12.
+15. Divider B.
+16. One question, many methods: urban heat in Singapore, four disciplines. *New: fan-out.*
+17. The toolkit map: quantitative ↔ qualitative, SMU schools placed along it. *New: range chart.*
+18. What counts as evidence: numbers, cases, texts, laws, code, designs. *New: label grid.*
+19. Science and decisions: Pielke's (2007) four roles. *Recreate: 2×2.*
+20. A case: the Delaney Clause. *Placeholder timeline.*
+21. Walk-through: the risk video (question, argument, one moment). *Placeholder still + `\linkTBA{Video}`.*
+22. Your comments: when to recommend vs lay out options; where did the speaker sit?
+23. Takeaway.
+
+Reading/video block: 21 walk-through (8–10 min), 22 comments (10–12), 23 takeaway (3–5).
 
 ## Break (1 frame)
 
-18. Break – 10 min.
+24. Break – 10 min.
 
-## Part C: AI in the research workflow: where it helps, where you judge (45 min; divider + 7 input + discussion)
+## Part C: What AI is and isn't (45 min; divider + 8)
 
-19. Divider C.
-20. Where AI shows up in a research workflow – TikZ pipeline.
-21. Same tool, different research cultures – table.
-22. Evidence: ChatGPT and creative ideas (Lee & Chung 2024): more incremental ideas, not more radical ones.
-23. Risk: illusions of understanding (Messeri & Crockett 2024): depth, breadth, objectivity.
-24. `\dimtag` frame: **Dim 1 name TBC.** Proposed question: "How much of the research task are you handing to AI?" Scale: I do it all → AI does it all.
-25. Three habits for this course: disclose, verify, own (draft; align with the course AI policy).
-26. Live demo: ask an AI "what counts as evidence in <your major>?" and check its sources.
-27. Discussion: where in your major's workflow would you trust AI, and where would you refuse it? Reflect 3 / Discuss 10 / Synthesise 10–12.
+25. Divider C.
+26. How you use AI now: poll results. *Placeholder.*
+27. Walk-through: the jagged frontier. *New: jagged-line diagram (after Dell'Acqua et al.).*
+28. Walk-through: the experiment (758 knowledge workers at BCG). *Placeholder bar chart; abstract numbers as text.*
+29. Walk-through: centaurs and cyborgs. *New: two-pattern comparison.*
+30. Six dimensions: Dim 1 highlighted. *New: wheel (`\dimwheel`, reusable).*
+31. Dim 1, emotional investment: Bastani et al. (2025). *Placeholder bar chart; abstract numbers as text.*
+32. Your comments: tasks inside the frontier; skills you would lose.
+33. Takeaway.
 
-## Part D: In-class studio (30 min; divider + 1)
+Reading block: 27–29 + 31 walk-through, 32 comments, 33 takeaway.
 
-28. Divider D.
-29. Studio, individual trios: map three majors (question, evidence, method), then write one question that needs all three. Submission **P1 (TBC)**, deadline **TBC**.
+## Part D: Form your trio (30 min; divider + 3)
 
-## Close (4 frames)
+34. Divider D.
+35. Your trio: choose two classmates; together all term. *New: three-person icons.*
+36. P1 brief: courses so far, 3–5 competencies, the one to build, what you care about. Due before W2.
+37. Studio rhythm: 10 min alone, then ~6–7 min peer feedback each. *New: timeline.*
 
-30. Next week: reading **TBC**, video **TBC**.
-31. Sources.
-32. `\lastslide`.
-33. Backup: the full methods taxonomy table.
+## Close (3 frames + backups)
 
-## Frame Count and Timing
+38. Next week: Autor (2014); the paradigms video (`\linkTBA{Video}`).
+39. Sources.
+40. `\lastslide`; backups: grading table, AI-use policy, consultations.
 
-| Part | Frames (incl. divider) | Planned time |
+## Frame Count
+
+| Part | Frames (incl. divider) | Time |
 | --- | --- | --- |
 | Front | 2 | – |
-| A | 6 | 20 min (~3 min per frame + 2 min pair turn) |
-| B | 9 | 20 min input + 25 min discussion |
+| A | 12 | 20 min |
+| B | 9 | ~20 input + ~25 reading/video |
 | Break | 1 | 10 min |
-| C | 9 | 20 min input + 25 min discussion |
-| D | 2 | 30 min |
-| Close | 4 | – |
-| **Total** | **33** | **150 min** |
-
-## Open Items for the Instructor
-
-- W01 theme, preparation reading and video (README is empty).
-- Six AI dimensions: names, and which one W1 introduces (`course/dimensions.md` is empty).
-- Assessment details: P# numbering, weights, W1 studio deliverable and deadline (`course/projects.md` is empty).
-- Whether Part A's 20 min is enough for welcome plus logistics, or should borrow time from Part B.
-- "Three habits" frame should match the official course AI policy.
+| C | 9 | ~20 input + ~25 reading |
+| D | 4 | 30 min |
+| Close | 3 + 3 backups | – |

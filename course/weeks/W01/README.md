@@ -6,6 +6,12 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 Why we're here: motivation, methods and the human in the loop
 
+## Class
+
+- Date: Thursday 14 January 2027
+- Location: SOSS/CIS Classroom 3-2
+- Timetabled 8:15–11:30: 8:15–9:00 is the flipped preparation slot (reading, video and written comments, done before class); in-class teaching runs 9:00–11:30.
+
 ## Part A: Your Degree and Your Capstone
 
 **Why integrative degrees matter.** What the Bachelor of Integrative Studies makes possible, why diverse competencies are powerful, and the difference between intrinsic and extrinsic motivation. Includes course logistics.
