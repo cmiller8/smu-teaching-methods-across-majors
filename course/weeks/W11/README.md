@@ -12,6 +12,10 @@ From proposal to capstone (recorded lecture; no class)
 
 A recorded lecture on how the proposal seeds the capstone or senior thesis, a worked example of a research project from start to finish, and how the oral examination works. The research proposal and a two-minute video pitch (P6) are due at the end of the week.
 
+## Preparation
+
+- No required reading or video. *Everything is a Remix Part 4* moved to W10 (Part C).
+
 ## Legacy Material to Reuse
 
 List topics only.

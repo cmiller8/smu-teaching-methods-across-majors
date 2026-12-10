@@ -1,10 +1,135 @@
 % INTS101 shared references (biblatex/biber; UTF-8).
 % Built from the readings in course/outline/INTS101_Course_Outline.tex.
-% Every entry was checked against Crossref (DOIs), the arXiv API, or the published
-% court reporter. Volume/issue/page fields appear only where the source lists them.
+% Every entry was checked against Crossref (DOIs), the arXiv API, the published
+% court reporter, the publisher's or news outlet's page, Open Library, or the
+% video's own page (YouTube metadata). Volume/issue/page fields appear only where
+% the source lists them. Slides cite these keys with \sref (slides/README.md).
 % Add new entries only after verifying them; never guess bibliographic details.
+% Every entry needs a doi or url, added only once verified. Entries still without
+% one are listed at the end of this header.
+% Labels: "Required" items are discussed in class; "Optional (for interest)" items
+% are never assumed (see course/readings.md).
+% Gaps (no verified doi/url yet): MataAvianca2023.
 
 % ---- Week 1 ----
+% Required video (the week's only preparation).
+@online{Makai2026,
+  author       = {{The Upgrade with Makai}},
+  title        = {What Curiosity Actually Does to Your Brain},
+  titleaddon   = {Video},
+  organization = {YouTube},
+  date         = {2026-09-10},
+  url          = {https://www.youtube.com/watch?v=W-LixDsGoXI}
+}
+
+% Optional (for interest).
+@article{Bastani2025,
+  author       = {Bastani, Hamsa and Bastani, Osbert and Sungu, Alp and Ge, Haosen and Kabak{\c{c}}{\i}, {\"O}zge and Mariman, Rei},
+  title        = {Generative {AI} without Guardrails Can Harm Learning: Evidence from High School Mathematics},
+  journaltitle = {Proceedings of the National Academy of Sciences},
+  year         = {2025},
+  volume       = {122},
+  number       = {26},
+  eid          = {e2422633122},
+  doi          = {10.1073/pnas.2422633122}
+}
+
+% ---- Week 1 deck sources (cited on slides, not readings) ----
+% The CIS brochure: file name and size match the copy used for the W01 tracks frames.
+@online{CIS2026,
+  author       = {{SMU College of Integrative Studies}},
+  title        = {Redefine the Possibilities Ahead: Undergraduate},
+  titleaddon   = {Brochure},
+  date         = {2026-02},
+  url          = {https://cis.smu.edu.sg/sites/cis.smu.edu.sg/files/2026-03/SMU%20CIS%20Brochure_web-compressed.pdf}
+}
+
+@book{OECD2023,
+  author       = {{OECD}},
+  title        = {{PISA} 2022 Results (Volume {I})},
+  subtitle     = {The State of Learning and Equity in Education},
+  publisher    = {OECD Publishing},
+  year         = {2023},
+  doi          = {10.1787/53f23881-en}
+}
+
+@book{Pielke2007,
+  author       = {Pielke, Jr., Roger A.},
+  title        = {The Honest Broker},
+  subtitle     = {Making Sense of Science in Policy and Politics},
+  publisher    = {Cambridge University Press},
+  year         = {2007},
+  doi          = {10.1017/CBO9780511818110}
+}
+
+@book{Schlender2015,
+  author       = {Schlender, Brent and Tetzeli, Rick},
+  title        = {Becoming Steve Jobs},
+  subtitle     = {The Evolution of a Reckless Upstart into a Visionary Leader},
+  publisher    = {Crown Business},
+  year         = {2015},
+  url          = {https://www.penguinrandomhouse.com/books/223401/becoming-steve-jobs-by-brent-schlender-and-rick-tetzeli-with-a-new-foreword-by-marc-andreessen/9780385347419/}
+}
+
+% PISA 2022 ranking summary (W01 frame 35, a screenshot of this section; COR3001 W7 slide 33).
+% Wikipedia has no fixed author or date; urldate is when the page and section were checked.
+@online{WikipediaPISA2026,
+  author       = {{Wikipedia contributors}},
+  title        = {Programme for International Student Assessment},
+  titleaddon   = {PISA 2022 ranking summary},
+  organization = {Wikipedia},
+  urldate      = {2026-12-10},
+  url          = {https://en.wikipedia.org/wiki/Programme_for_International_Student_Assessment}
+}
+
+% National Day Rally 2024 (W01 frame 37; COR3001 W7 slide 35). Channel and upload date
+% from the video's YouTube page (oEmbed and page metadata, checked December 2026).
+@online{CNA2024,
+  author       = {{CNA}},
+  title        = {[{LIVE HD}] National Day Rally 2024: {PM} {Lawrence} {Wong}'s Speech in {English}},
+  titleaddon   = {Video},
+  organization = {YouTube},
+  date         = {2024-08-18},
+  url          = {https://www.youtube.com/watch?v=UqdwK0vDkR0}
+}
+
+% Singapore exam-stakes coverage (W01 frame 38, all four in the footline; COR3001 W7
+% slide 36 links). Headlines, bylines and dates checked on the publishers' pages when added.
+@online{Tushara2026,
+  author       = {Tushara, Elisha},
+  title        = {Exam Difficulty, Use of {PSLE} Results Being Studied by {MOE} to Lower Exam Stakes: {Desmond Lee}},
+  organization = {The Straits Times},
+  date         = {2026-01-29},
+  url          = {https://www.straitstimes.com/singapore/parenting-education/reviewing-exam-difficulty-how-psle-results-are-used-among-ideas-to-lower-exam-stakes-desmond-lee}
+}
+
+@online{Ang2026,
+  author       = {Ang, Hwee Min},
+  title        = {`{Not} Closed Off to Any Ideas': {Desmond Lee} Says {MOE} to Study How to Reduce Exam Stakes Further},
+  organization = {CNA\@},
+  date         = {2026-01-29},
+  url          = {https://www.channelnewsasia.com/singapore/psle-singapore-exam-dsa-desmond-lee-5891926}
+}
+
+% Byline as printed on the page ("Alxis").
+@online{Thng2026,
+  author       = {Thng, Alxis and Pereira, Marcel},
+  title        = {More Students Seeking Help for Exam Stress, with Pressure Increasingly Self-Driven: Psychologists},
+  organization = {CNA\@},
+  date         = {2026-02-06},
+  url          = {https://www.channelnewsasia.com/singapore/more-students-seeking-help-exam-stress-moe-psychologists-5912371}
+}
+
+@online{Tan2026,
+  author       = {Tan, Jason},
+  title        = {Commentary: What's at Stake as {MOE} Mulls Exam Reforms?},
+  organization = {CNA\@},
+  date         = {2026-01-31},
+  url          = {https://www.channelnewsasia.com/commentary/singapore-education-reform-high-stakes-exam-psle-5896146}
+}
+
+% ---- Week to decide (W3 or W4) ----
+% TODO: Dell'Acqua et al. (2026) left W1; week to decide (W3 or W4).
 @article{DellAcqua2026,
   author       = {Dell'Acqua, Fabrizio and McFowland III, Edward and Mollick, Ethan and Lifshitz, Hila and Kellogg, Katherine C. and Rajendran, Saran and Krayer, Lisa and Candelon, Fran{\c{c}}ois and Lakhani, Karim R.},
   title        = {Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality},
@@ -16,16 +141,6 @@
   doi          = {10.1287/orsc.2025.21838}
 }
 
-@article{Bastani2025,
-  author       = {Bastani, Hamsa and Bastani, Osbert and Sungu, Alp and Ge, Haosen and Kabak{\c{c}}{\i}, {\"O}zge and Mariman, Rei},
-  title        = {Generative {AI} without Guardrails Can Harm Learning: Evidence from High School Mathematics},
-  journaltitle = {Proceedings of the National Academy of Sciences},
-  year         = {2025},
-  volume       = {122},
-  number       = {26},
-  eid          = {e2422633122},
-  doi          = {10.1073/pnas.2422633122}
-}
 
 % ---- Week 2 ----
 @report{Autor2014,
@@ -39,6 +154,70 @@
 }
 
 % ---- Week 3 ----
+% Required: chapters 7-8.
+@book{Agrawal2018,
+  author       = {Agrawal, Ajay and Gans, Joshua and Goldfarb, Avi},
+  title        = {Prediction Machines},
+  subtitle     = {The Simple Economics of Artificial Intelligence},
+  publisher    = {Harvard Business Review Press},
+  year         = {2018},
+  isbn         = {9781633695672},
+  url          = {https://openlibrary.org/books/OL26960401M}
+}
+
+% Optional (for interest).
+@book{Agrawal2022,
+  author       = {Agrawal, Ajay and Gans, Joshua and Goldfarb, Avi},
+  title        = {Power and Prediction},
+  subtitle     = {The Disruptive Economics of Artificial Intelligence},
+  publisher    = {Harvard Business Review Press},
+  year         = {2022},
+  url          = {https://store.hbr.org/product/power-and-prediction-the-disruptive-economics-of-artificial-intelligence/10580}
+}
+
+@online{AgrawalTalk2018,
+  author       = {{Talks at Google}},
+  title        = {Prediction Machines: The Simple Economics of {AI} | {Avi Goldfarb} \& {Ajay Agrawal} | Talks at {Google}},
+  titleaddon   = {Video},
+  organization = {YouTube},
+  date         = {2018-05-25},
+  url          = {https://www.youtube.com/watch?v=ByvPp5xGL1I}
+}
+
+@article{Doshi2024,
+  author       = {Doshi, Anil R. and Hauser, Oliver P.},
+  title        = {Generative {AI} Enhances Individual Creativity but Reduces the Collective Diversity of Novel Content},
+  journaltitle = {Science Advances},
+  year         = {2024},
+  volume       = {10},
+  number       = {28},
+  eid          = {eadn5290},
+  doi          = {10.1126/sciadv.adn5290}
+}
+
+@inproceedings{Lee2025,
+  author       = {Lee, Hao-Ping (Hank) and Sarkar, Advait and Tankelevitch, Lev and Drosos, Ian and Rintel, Sean and Banks, Richard and Wilson, Nicholas},
+  title        = {The Impact of Generative {AI} on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects from a Survey of Knowledge Workers},
+  booktitle    = {Proceedings of the 2025 {CHI} Conference on Human Factors in Computing Systems},
+  publisher    = {ACM},
+  year         = {2025},
+  pages        = {1--22},
+  doi          = {10.1145/3706598.3713778}
+}
+
+% Author list follows arXiv v4; the ICLR 2024 camera-ready list may differ slightly.
+@inproceedings{Sharma2024,
+  author       = {Sharma, Mrinank and Tong, Meg and Korbak, Tomasz and Duvenaud, David and Askell, Amanda and Bowman, Samuel R. and Cheng, Newton and Durmus, Esin and Hatfield-Dodds, Zac and Johnston, Scott R. and Kravec, Shauna and Maxwell, Timothy and McCandlish, Sam and Ndousse, Kamal and Rausch, Oliver and Schiefer, Nicholas and Yan, Da and Zhang, Miranda and Perez, Ethan},
+  title        = {Towards Understanding Sycophancy in Language Models},
+  booktitle    = {The Twelfth International Conference on Learning Representations ({ICLR} 2024)},
+  year         = {2024},
+  eprint       = {2310.13548},
+  eprinttype   = {arXiv},
+  url          = {https://arxiv.org/abs/2310.13548}
+}
+
+% ---- Week 4 ----
+% Required.
 @article{Brynjolfsson2025,
   author       = {Brynjolfsson, Erik and Li, Danielle and Raymond, Lindsey},
   title        = {Generative {AI} at Work},
@@ -50,7 +229,18 @@
   doi          = {10.1093/qje/qjae044}
 }
 
-% ---- Week 4 ----
+% Optional in W4 (ch. 1); required in W5 (ch. 2, "How Predictive AI Goes Wrong", pp. 36-59).
+@book{Narayanan2024,
+  author       = {Narayanan, Arvind and Kapoor, Sayash},
+  title        = {{AI} Snake Oil},
+  subtitle     = {What Artificial Intelligence Can Do, What It Can't, and How to Tell the Difference},
+  publisher    = {Princeton University Press},
+  year         = {2024},
+  doi          = {10.1515/9780691249643}
+}
+
+% ---- Week 5 ----
+% Required: Narayanan2024, ch. 2. Optional (for interest): the three below.
 @jurisdiction{MataAvianca2023,
   title        = {Mata v. Avianca, Inc.},
   citation     = {678 F. Supp. 3d 443},
@@ -65,10 +255,10 @@
   year         = {2026},
   eprint       = {2602.20946},
   eprinttype   = {arXiv},
+  url          = {https://arxiv.org/abs/2602.20946},
   note         = {Working paper}
 }
 
-% ---- Week 5 ----
 @article{Gilardi2023,
   author       = {Gilardi, Fabrizio and Alizadeh, Meysam and Kubli, Ma{\"e}l},
   title        = {{ChatGPT} Outperforms Crowd Workers for Text-Annotation Tasks},
@@ -81,6 +271,7 @@
 }
 
 % ---- Week 6 ----
+% Required. No optional readings this week.
 @article{Messeri2024,
   author       = {Messeri, Lisa and Crockett, M. J.},
   title        = {Artificial Intelligence and Illusions of Understanding in Scientific Research},
@@ -90,16 +281,6 @@
   number       = {8002},
   pages        = {49--58},
   doi          = {10.1038/s41586-024-07146-0}
-}
-
-% Author list follows arXiv v4; the ICLR 2024 camera-ready list may differ slightly.
-@inproceedings{Sharma2024,
-  author       = {Sharma, Mrinank and Tong, Meg and Korbak, Tomasz and Duvenaud, David and Askell, Amanda and Bowman, Samuel R. and Cheng, Newton and Durmus, Esin and Hatfield-Dodds, Zac and Johnston, Scott R. and Kravec, Shauna and Maxwell, Timothy and McCandlish, Sam and Ndousse, Kamal and Rausch, Oliver and Schiefer, Nicholas and Yan, Da and Zhang, Miranda and Perez, Ethan},
-  title        = {Towards Understanding Sycophancy in Language Models},
-  booktitle    = {The Twelfth International Conference on Learning Representations ({ICLR} 2024)},
-  year         = {2024},
-  eprint       = {2310.13548},
-  eprinttype   = {arXiv}
 }
 
 % ---- Week 9 ----
@@ -115,6 +296,7 @@
 }
 
 % ---- Week 10 ----
+% Optional (for interest): a model for the proposal's AI-use statement.
 % Crossref lists online publication on 24 January 2023; the print issue is dated 26 January 2023.
 @article{Nature2023,
   author       = {{Nature}},
@@ -126,4 +308,34 @@
   pages        = {612},
   doi          = {10.1038/d41586-023-00191-1},
   note         = {Editorial}
+}
+
+% Required video (Part C; moved from W11).
+@online{Ferguson2023,
+  author       = {Ferguson, Kirby},
+  title        = {Everything Is a Remix Part 4: Artificial Creativity},
+  titleaddon   = {Video},
+  year         = {2023},
+  url          = {https://www.everythingisaremix.info/everything-is-a-remix-part-4}
+}
+
+% W10 deck sources (Part C placeholders; COR3001 W7 slides 47-48).
+% Author and date from the post's page (checked December 2026).
+@online{Bailes2011,
+  author       = {Bailes, Allison},
+  title        = {Are You a Building Science Geek, Nerd, Dork, or Dweeb?},
+  organization = {Energy Vanguard Blog},
+  date         = {2011-10-28},
+  url          = {https://www.energyvanguard.com/blog/are-you-a-building-science-geek-nerd-dork-or-dweeb/}
+}
+
+% xkcd 747; date from the comic's JSON record. Licence: CC BY-NC 2.5 (credit required).
+@online{Munroe2010,
+  author       = {Munroe, Randall},
+  title        = {Geeks and Nerds},
+  titleaddon   = {xkcd 747},
+  organization = {xkcd},
+  date         = {2010-05-31},
+  url          = {https://xkcd.com/747/},
+  note         = {CC BY-NC 2.5}
 }

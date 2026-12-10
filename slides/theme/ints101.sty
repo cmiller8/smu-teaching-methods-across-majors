@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ints101}[2026/12/07 INTS101 lecture style on top of presentation.sty]
+\ProvidesPackage{ints101}[2026/12/09 INTS101 lecture style on top of presentation.sty]
 % Load after presentation.sty (pmichaillat/latex-presentation, MIT). That file is
 % kept unmodified; everything INTS101-specific is overridden here.
 
@@ -24,6 +24,15 @@
 \definecolor{breakgray}{HTML}{7F7F7F}
 \definecolor{partC}{HTML}{7030A0}
 \definecolor{partD}{HTML}{ED7D31}
+
+% ---- Course-structure colours (content figures only; see slides/README.md) ----
+% Individual vs group work: studios, submissions, projects and grading.
+\definecolor{indiv}{HTML}{1B7F79}
+\definecolor{group}{HTML}{B07D10}
+% Method families on Part B roadmaps: tints of the Part B colour.
+\colorlet{quant}{partB!80!black}
+\colorlet{mixed}{partB!45}
+\colorlet{qual}{partB!15}
 
 % ---- SMU logo: large on the cover, small in the footline; skipped if missing ----
 % \pgfdeclareimage avoids presentation.sty's redefined \includegraphics.
@@ -65,23 +74,29 @@
 \setbeamertemplate{frametitle}{\vskip3mm\insertframetitle}
 
 % ---- Content slides: small logo bottom-left, slide number bottom-right ----
-% [plain] frames (cover, dividers, last slide) have no footline.
-\setbeamertemplate{footline}{%
-  \leavevmode\hbox to \paperwidth{%
-    \hspace{5mm}\ifsmulogo\raisebox{0.9mm}{\smulogoat{0.55cm}}\fi
-    \hfill
-    \raisebox{2.7mm}{\color{DarkGray}\footnotesize\insertframenumber}%
-    \hspace{5mm}}}
+% [plain] frames (cover, dividers, last slide) have no footline. Frames that
+% cite sources with \sref or \srefnote also carry the numbered full citations
+% between the logo and the number (see "Per-slide citations" below).
+\setbeamertemplate{footline}{\ints@footline}
 
 % ---- Agenda line: coloured bullet + coloured text ----
 \newcommand{\agendaitem}[2]{\item[\textcolor{#1}{\textbullet}]\textcolor{#1}{#2}}
 
-% ---- Section divider in the part's colour: \partslide{B}{<this week's B title>}{45 min} ----
-\newcommand{\partslide}[3]{%
+% ---- Section divider in the part's colour ----
+% \partslide[<lead-in>][<subtitle>]{B}{<this week's B title>}{45 min}
+% The optional lead-in comes first on the part line: "<lead-in> . Part B . 45 min".
+% The optional subtitle is a one-line sentence under the part line. Every Part C
+% divider uses it to link that week's Part B to AI (slides/README.md); leave the
+% lead-in empty to give only a subtitle: \partslide[][<subtitle>]{C}{...}{45 min}.
+% Speaker notes for a divider go in a \note{} straight after \partslide.
+\NewDocumentCommand{\partslide}{o o m m m}{%
   \begin{frame}[plain]
     \centering\vfill
-    {\Huge\bfseries\singlespacing\textcolor{part#1}{#2}\par}\bigskip
-    {\Large\textcolor{part#1}{Part #1 \textperiodcentered\ #3}\par}
+    {\Huge\bfseries\singlespacing\textcolor{part#3}{#4}\par}\bigskip
+    {\Large\textcolor{part#3}{\IfValueT{#1}{\ifblank{#1}{}{#1 \textperiodcentered\ }}Part #3 \textperiodcentered\ #5}\par}
+    \IfValueT{#2}{\ifblank{#2}{}{%
+      \vspace{6mm}%
+      {\parbox{0.8\textwidth}{\centering\large\setstretch{1}\color{BlackGray}#2}\par}}}%
     \vfill
   \end{frame}}
 
@@ -94,15 +109,24 @@
     \vfill
   \end{frame}}
 
+% ---- Six AI dimensions: names in the order of course/dimensions.md ----
+% 1 Emotional investment (W1), 2 Scales of context (W2), 3 Friction and judgment
+% (W3), 4 Accountability (W4), 5 Liability (W5), 6 Human connection and trust (W6,
+% the most important; last before the debate). \dimname{N} prints the name.
+\newcommand{\dimname}[1]{\ifcase#1\or Emotional Investment\or Scales of Context\or
+  Friction and Judgment\or Accountability\or Liability\or Human Connection and Trust\fi}
+
 % ---- Six AI dimensions tag (Part C colour) ----
+% \dimtag{N}{<name>}; pass \dimname{N} as the name to keep it in sync.
 \newcommand{\dimtag}[2]{\textcolor{partC}{\textbf{Dim #1: #2}}}
 
 % ---- Six AI dimensions wheel: \dimwheel[<scale>]{<N to highlight, 0 for none>} ----
 % Names follow course/dimensions.md. Segment 1 starts at twelve o'clock, clockwise.
 \NewDocumentCommand{\dimwheel}{O{1} m}{%
   \begin{tikzpicture}[scale=#1]% text keeps its size; only the geometry scales
-    \foreach \i/\name in {1/Emotional\\investment, 2/Scales of\\context,
-        3/Accountability, 4/Liability, 5/Human\\connection, 6/Friction}{%
+    \foreach \i/\name in {1/Emotional\\Investment, 2/Scales of\\Context,
+        3/Friction and\\Judgment, 4/Accountability, 5/Liability,
+        6/Human Connection\\and Trust}{%
       \pgfmathsetmacro{\a}{90-(\i-1)*60}%
       \pgfmathsetmacro{\b}{90-\i*60}%
       \pgfmathsetmacro{\m}{90-(\i-0.5)*60}%
@@ -116,10 +140,227 @@
         (\a:1.1) arc[start angle=\a, end angle=\b, radius=1.1]
         -- (\b:2) arc[start angle=\b, end angle=\a, radius=2] -- cycle;
       \node[text=\nc, font=\large\bfseries] at (\m:1.55) {\i};
-      \node[anchor=\an, text=\lc, font=\small\lf, align=center] at (\m:2.15) {\name};
+      % Labels sit outside the ring, one per segment at its mid-angle, anchored
+      % on the side facing the centre so every label keeps the same gap.
+      \node[anchor=\an, text=\lc, font=\small\lf, align=center, inner sep=1pt]
+        at (\m:2.3) {\name};
     }
     \node[align=center, font=\small, text=DarkGray] at (0,0) {Six\\dimensions};
   \end{tikzpicture}}
+
+% ---- Small wheel tag: \dimicon{N} draws a mini wheel with segment N filled, then "Dim N" ----
+\newcommand{\dimicon}[1]{%
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \foreach \i in {1,...,6}{%
+      \pgfmathsetmacro{\a}{90-(\i-1)*60}\pgfmathsetmacro{\b}{90-\i*60}%
+      \ifnum\i=#1\relax\def\fc{partC}\else\def\fc{gray!25}\fi
+      \fill[\fc, draw=white, line width=0.4pt]
+        (\a:0.1) arc[start angle=\a, end angle=\b, radius=0.1]
+        -- (\b:0.22) arc[start angle=\b, end angle=\a, radius=0.22] -- cycle;}
+  \end{tikzpicture}\,\textcolor{partC}{\textbf{Dim #1}}}
+
+% =====================================================================
+% ---- Per-slide citations: \sref{<key>,...} and \srefnote{<text>} ----
+% =====================================================================
+% Sources come from course/references.bib through biblatex and biber (latexmk
+% runs biber). APA style when biblatex-apa is installed, otherwise authoryear.
+%   \sref{key1,key2}  small superscript numbers in the text; the full citations
+%                     go in this frame's footline. Numbers restart on every
+%                     frame; citing the same key again reuses its number.
+%   \srefnote{text}   the same for a free-text source ("Own photo", "After X").
+% Each superscript links to its footline entry; DOIs and URLs there are links
+% in the prep blue. The usable text area shrinks by the height of the footline
+% citations (measured on the previous run and stored in the .aux), so content
+% that would reach them shows up as an overfull \vbox instead of overlapping.
+% A frame may cite several sources; more than six gives a package warning.
+% Content that sizes itself to the text area (\imageframe) shrinks to make room.
+\IfFileExists{apa.bbx}{%
+  \RequirePackage[style=apa, backend=biber]{biblatex}}{%
+  \RequirePackage[style=authoryear, backend=biber, doi=true, url=true,
+    isbn=false, maxcitenames=2]{biblatex}}
+% Decks live in slides/WNN/ (template in slides/template/), two levels below the root.
+\addbibresource{../../course/references.bib}
+\definecolor{srclink}{HTML}{0070C0}
+% Links in citations: coloured text, no boxes (decks load hyperref with hidelinks).
+\csletcs{ints@ffd@doi}{abx@ffd@*@doi}
+\csletcs{ints@ffd@url}{abx@ffd@*@url}
+\DeclareFieldFormat{doi}{\textcolor{srclink}{\csuse{ints@ffd@doi}{#1}}}
+\DeclareFieldFormat{url}{\textcolor{srclink}{\csuse{ints@ffd@url}{#1}}}
+% Sources frame: \printbibliography in black, no beamer item icons.
+\setbeamertemplate{bibliography item}{}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black}
+\setbeamercolor{bibliography entry note}{fg=black}
+
+\newcount\ints@srcn            % citations so far on this slide
+\gdef\ints@srclist{}           % footline entries: \ints@srcitem{<n>}{<text>}
+\gdef\ints@srcids{}            % ids seen on this slide (cleared with the list)
+\newif\ifints@measuring        % true while beamer measures the footline height
+\newsavebox{\ints@srcbox}
+\newsavebox{\ints@logobox}
+\newlength{\ints@srcwd}
+
+% Clear the list: after each slide's footline, and at the start of every frame.
+\newcommand{\ints@resetsrc}{%
+  \def\do##1{\global\csundef{ints@srcid@##1}}%
+  \dolistloop\ints@srcids
+  \gdef\ints@srcids{}\gdef\ints@srclist{}\global\ints@srcn=0\relax}
+
+% \ints@addsrc{<id>}{<footline text>}: number the source once per slide and
+% leave its number in \ints@thisnum.
+\newcommand{\ints@addsrc}[2]{%
+  \ifcsdef{ints@srcid@#1}{}{%
+    \global\advance\ints@srcn\@ne
+    \csxdef{ints@srcid@#1}{\the\ints@srcn}%
+    \listxadd\ints@srcids{#1}%
+    \xappto\ints@srclist{\noexpand\ints@srcitem{\the\ints@srcn}{\unexpanded{#2}}}%
+    \ifnum\ints@srcn=7\relax
+      \PackageWarning{ints101}{Frame \the\c@framenumber\space cites more than 6
+        sources; the footline gets crowded. Cut or move some to the Sources frame}%
+    \fi}%
+  \edef\ints@thisnum{\csuse{ints@srcid@#1}}}
+
+% Superscript that links to the footline entry on this page.
+\newcommand{\ints@srcmark}{%
+  \hyperlink{ints@src.\the\c@page.\ints@thisnum}{\ints@thisnum}}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\sref}{m}{%
+  \nocite{#1}%
+  \unskip\textsuperscript{%
+    \bool_set_false:N \l_tmpa_bool
+    \clist_map_inline:nn {#1} {%
+      \bool_if:NT \l_tmpa_bool {,}%
+      \bool_set_true:N \l_tmpa_bool
+      \ints@addsrc{key:##1}{\fullcite{##1}}%
+      \ints@srcmark}}}
+\ExplSyntaxOff
+\NewDocumentCommand{\srefnote}{+m}{%
+  \ints@addsrc{note:\detokenize{#1}}{#1}%
+  \unskip\textsuperscript{\ints@srcmark}}
+
+% Deprecated: the grey \source{} line is replaced by \sref and \srefnote.
+\newcommand{\source}[1]{%
+  \PackageWarning{ints101}{\string\source\space is deprecated; use \string\sref\space
+    or \string\srefnote}\srefnote{#1}}
+
+% One footline entry: anchor, number, citation.
+\newcommand{\ints@srcitem}[2]{%
+  \hypertarget{ints@src.\the\c@page.#1}{}\textsuperscript{#1}\,#2\par}
+
+% Footline height from the previous run, per frame: \ints@srcht{<frame>}{<dim>}.
+\newcommand{\ints@srcht}[2]{%
+  \ifcsdef{ints@srcht@#1}{%
+    \ifdim#2>\csuse{ints@srcht@#1}\relax\csgdef{ints@srcht@#1}{#2}\fi}{%
+    \csgdef{ints@srcht@#1}{#2}}}
+\AtBeginDocument{%
+  \immediate\write\@auxout{\string\providecommand\string\ints@srcht[2]{}}}
+
+% Beamer typesets the footline once at the start of each frame to measure the
+% text area. Flag that pass and start the frame with an empty list.
+\pretocmd{\beamer@calculateheadfoot}{\global\ints@measuringtrue\ints@resetsrc}{}%
+  {\PackageWarning{ints101}{Could not patch \string\beamer@calculateheadfoot}}
+\apptocmd{\beamer@calculateheadfoot}{\global\ints@measuringfalse}{}%
+  {\PackageWarning{ints101}{Could not patch \string\beamer@calculateheadfoot}}
+
+\newcommand{\ints@footlogo}{\ifsmulogo\raisebox{0.9mm}{\smulogoat{0.6cm}}\fi}
+\newcommand{\ints@footnumber}{\raisebox{2.7mm}{\color{DarkGray}\footnotesize\insertframenumber}}
+% Citations sit between the logo and an 8 mm slot for the number, bottom-aligned
+% with the number.
+\newcommand{\ints@setsrcwd}{%
+  \sbox{\ints@logobox}{\ints@footlogo}%
+  \setlength{\ints@srcwd}{\dimexpr\paperwidth-10mm-\wd\ints@logobox-4mm-3mm-8mm\relax}}
+\newcommand{\ints@footline}{%
+  \leavevmode
+  \ifints@measuring
+    % Measuring pass: reserve the height this frame's citations took last run.
+    \hbox to \paperwidth{%
+      \hspace{5mm}\ints@footlogo
+      \ifcsdef{ints@srcht@\the\c@framenumber}{%
+        \vrule width 0pt height \csuse{ints@srcht@\the\c@framenumber}}{}%
+      \hfill\ints@footnumber\hspace{5mm}}%
+  \else
+    \ifx\ints@srclist\@empty
+      \hbox to \paperwidth{\hspace{5mm}\ints@footlogo\hfill\ints@footnumber\hspace{5mm}}%
+    \else
+      \ints@setsrcwd
+      \sbox{\ints@srcbox}{\raisebox{2.7mm}{\parbox[b]{\ints@srcwd}{%
+        \tiny\mdseries\upshape\color{black}\setstretch{1}\raggedright
+        \hbadness=10000 \emergencystretch=3em
+        \ints@srclist}}}%
+      % Height above the baseline plus a 1.5 mm gap to the content.
+      \protected@write\@auxout{}{\string\ints@srcht{\the\c@framenumber}{\the\dimexpr\ht\ints@srcbox+1.5mm\relax}}%
+      \hbox to \paperwidth{%
+        \hspace{5mm}\usebox{\ints@logobox}\hspace{4mm}%
+        \usebox{\ints@srcbox}\hfill\ints@footnumber\hspace{5mm}}%
+    \fi
+    \ints@resetsrc
+  \fi}
+
+% ---- Private images: \privateimage[<width>][<height>]{<file>}{<description>} ----
+% Shows slides/WNN/figures/private/<file> if it exists. That folder is git-ignored,
+% so the public build shows a \visual placeholder instead and still compiles.
+% With a height, the image is scaled to cover width x height and cropped centrally.
+% The description appears only in the placeholder: keep it generic (no names).
+\newsavebox{\ints@privbox}
+\newlength{\ints@privwd}\newlength{\ints@privht}
+\NewDocumentCommand{\privateimage}{O{0.45\textwidth} o m m}{%
+  \setlength{\ints@privwd}{#1}%
+  \IfFileExists{figures/private/#3}{%
+    \IfNoValueTF{#2}{\oldincludegraphics[width=\ints@privwd]{figures/private/#3}}{%
+      \setlength{\ints@privht}{#2}%
+      \sbox{\ints@privbox}{\oldincludegraphics[width=\ints@privwd]{figures/private/#3}}%
+      \ifdim\ht\ints@privbox<\ints@privht
+        \sbox{\ints@privbox}{\oldincludegraphics[height=\ints@privht]{figures/private/#3}}%
+      \fi
+      \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \path[use as bounding box, clip] (0,0) rectangle (\ints@privwd,\ints@privht);
+        \node[inner sep=0pt] at (0.5\ints@privwd,0.5\ints@privht) {\usebox{\ints@privbox}};
+      \end{tikzpicture}}}%
+    {\IfNoValueTF{#2}{\visual[\ints@privwd]{Private: #4}}{\visual[\ints@privwd][#2]{Private: #4}}}}
+
+% ---- Image frames: \imageframe[<title>]{<file>}{<sources>} ----
+% A whole frame for one image, slides/WNN/figures/<file>. With a title the image
+% sits under the frame title; without one it fills the frame. It is scaled to the
+% largest size that fits the text area above the footline citations, keeps its
+% aspect ratio and is centred. <sources> takes \sref{...} and/or \srefnote{...}
+% (or nothing): their numbers sit just right of the image's bottom corner and the
+% full citations go in the footline as usual. The text area already excludes the
+% footline citations, so a frame with many of them gets a smaller image rather
+% than an overlap. A missing file gives a \visual placeholder of the same size
+% (scripts/check-placeholders.sh lists it). Speaker notes: \note{} straight after.
+%   \imageframe[When I First Came to Singapore (2009)]{singapore-2009.png}{\srefnote{Own photos}}
+\newsavebox{\ints@imgsrcbox}
+\newsavebox{\ints@imgtitlebox}
+\newlength{\ints@imgwd}
+\newlength{\ints@imght}
+\newcommand{\ints@imggap}{1.5mm}% clearance under the title, or at the top and bottom without one
+\NewDocumentCommand{\imageframe}{o m +m}{%
+  \begin{frame}
+    \IfValueT{#1}{\frametitle{#1}}%
+    \ints@imagebody{#2}{#3}%
+  \end{frame}}
+\newcommand{\ints@imagebody}[2]{%
+  % Height left under the title: the title box is built exactly as beamer builds
+  % it (beamerbaseframe.sty), so the image gets the rest of \textheight.
+  \ifx\beamer@frametitle\@empty
+    \setlength{\ints@imght}{\dimexpr\textheight-2\dimexpr\ints@imggap\relax\relax}%
+  \else
+    \setbox\ints@imgtitlebox=\vbox{\vbox{}{\parskip0pt\usebeamertemplate***{frametitle}\vskip0.25em}}%
+    \setlength{\ints@imght}{\dimexpr\textheight-\ht\ints@imgtitlebox-\dp\ints@imgtitlebox-\ints@imggap\relax}%
+  \fi
+  % Citation numbers: typeset once, hung to the right of the image's bottom corner.
+  % The image is narrowed by twice their width so it stays centred on the frame.
+  \sbox{\ints@imgsrcbox}{#2}%
+  \setlength{\ints@imgwd}{\dimexpr\textwidth-2\wd\ints@imgsrcbox\relax}%
+  \par\nointerlineskip
+  \hbox to\textwidth{\hss
+    \IfFileExists{figures/#1}%
+      {\oldincludegraphics[width=\ints@imgwd, height=\ints@imght, keepaspectratio]{figures/#1}}%
+      {\visual[\ints@imgwd][\dimexpr\ints@imght-1pt\relax]{Image \texttt{figures/\detokenize{#1}} not added yet}}%
+    \rlap{\usebox{\ints@imgsrcbox}}\hss}%
+  \par}
 
 % ---- Placeholders: a deck is finished only when none remain ----
 % (scripts/check-placeholders.sh WNN lists them)
@@ -138,11 +379,13 @@
   \begin{tikzpicture}[baseline=(vbox.center)]
     \node[draw=DarkGray, dashed, line width=0.8pt, fill=gray!12, rounded corners=2pt,
       minimum width=\visualwd, minimum height=\visualht, inner sep=3mm,
-      text width=\visualtw, align=center, font=\footnotesize\singlespacing, text=DarkGray]
+      text width=\visualtw, align=center, font=\small\setstretch{1}, text=DarkGray]
       (vbox) {{\normalsize\bfseries VISUAL}\par\smallskip #3};
   \end{tikzpicture}}
 % \linkTBA{<label>}: a missing link, in red so it stands out.
 \newcommand{\linkTBA}[1]{\textcolor{red}{\textbf{#1: link TBA}}}
+% \textTBA{<what>}: missing text, such as a video's argument not yet summarised.
+\newcommand{\textTBA}[1]{\textcolor{red}{\textbf{#1: TBA}}}
 % \qrTBA[<size>]: square placeholder for a QR code.
 \NewDocumentCommand{\qrTBA}{O{2.8cm}}{%
   \begin{tikzpicture}[baseline=(qbox.center)]
@@ -151,7 +394,13 @@
       (qbox) {QR code\\TBA};
   \end{tikzpicture}}
 
-% ---- Last slide: presentation.sty's grey end marker, without the footline ----
-\renewcommand{\lastslide}{{\setbeamercolor{normal text}{bg=LightGray}\begin{frame}[plain]\end{frame}}}
+% ---- Closing slide: replaces presentation.sty's blank grey end marker ----
+\renewcommand{\lastslide}{%
+  \begin{frame}[plain]
+    \centering\vfill
+    {\Huge\bfseries\color{BlackGray}Questions or Comments?\par}
+    \ifsmulogo\vspace{8mm}{\smulogoat{1.6cm}\par}\fi
+    \vfill
+  \end{frame}}
 
 \endinput

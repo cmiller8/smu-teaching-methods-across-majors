@@ -18,9 +18,9 @@ Practical tools: spreadsheets and statistics software.
 
 ## Part C: Using AI for Research and Careers
 
-**When AI is wrong.** Invented sources, data you should never share with an AI tool, and how hard it can be to check AI output.
+**Who answers for AI.** Who gains most when AI enters a job, whose name is on the work and who answers for it, and what you will be hired for when AI can do part of the task.
 
-Dimension 4: liability, including data sensitivity and verifiability.
+Dimension 4: accountability. Whose name is on the work, and who answers for it? What will I be hired for if AI does part of the job? Scale: no accountability → a lot.
 
 ## Part D: In-Class Studio
 
@@ -28,9 +28,10 @@ Dimension 4: liability, including data sensitivity and verifiability.
 
 ## Preparation
 
-- Reading: *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023), opinion and order on sanctions (`MataAvianca2023`).
-- Optional: Catalini, Hui and Wu (2026), Some simple economics of AGI, working paper, arXiv:2602.20946 (`Catalini2026`).
-- Video: posted on eLearn (to be selected).
+- Required: Brynjolfsson, Li and Raymond (2025), Generative AI at work, *The Quarterly Journal of Economics* (`Brynjolfsson2025`).
+- Optional (for interest): Narayanan and Kapoor (2024), *AI Snake Oil*, Princeton University Press, ch. 1 (`Narayanan2024`).
+- TODO: Dell'Acqua et al. (2026) may move here (W3 or W4, to decide).
+- TODO: case briefs (EAB Navigate, HireVue, UnitedHealth, Epic, Allstate), see `course/readings.md`.
 
 ## Legacy Material to Reuse
 

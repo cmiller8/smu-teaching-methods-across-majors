@@ -28,8 +28,8 @@ Dimension 2: scales of context, from global to individual.
 
 ## Preparation
 
-- Reading: Autor (2014), Polanyi's paradox and the shape of employment growth, NBER Working Paper 20485 (`Autor2014`).
-- Video: posted on eLearn (to be selected).
+- Required: Autor (2014), Polanyi's paradox and the shape of employment growth, NBER Working Paper 20485 (`Autor2014`).
+- Required (video): posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

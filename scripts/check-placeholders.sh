@@ -1,5 +1,7 @@
 #!/bin/sh
-# List the placeholders left in a deck: \visual, \linkTBA and \qrTBA.
+# List the placeholders left in a deck: \visual, \linkTBA, \qrTBA, and any
+# \imageframe whose image is not yet in the deck's figures/ folder (it renders a
+# \visual placeholder until the file is added).
 # Usage: ./scripts/check-placeholders.sh W01   (or: template)
 # Prints file:line, the macro and its description; ignores LaTeX comments.
 # Exit status: 0 when none remain (the deck is finished), 1 when some remain.
@@ -20,7 +22,7 @@ esac
 
 # Strip comments (an unescaped % to end of line), then report each placeholder
 # with the text of its last {...} argument on the same line.
-awk -v f="${file#"$root"/}" '
+awk -v f="${file#"$root"/}" -v figdir="$(dirname "$file")/figures" '
 {
     line = $0
     out = ""; n = length(line)
@@ -42,6 +44,27 @@ awk -v f="${file#"$root"/}" '
         printf "%s:%d: %-8s %s\n", f, NR, macro, desc
         count++
         rest = substr(rest, index(rest, "\\" macro) + length(macro) + 1)
+    }
+    # \imageframe[<title>]{<file>}{<sources>}: a placeholder while figures/<file> is missing
+    rest = out
+    while (match(rest, /\\imageframe([^A-Za-z]|$)/)) {
+        tail = substr(rest, RSTART + 11)
+        rest = tail
+        if (substr(tail, 1, 1) == "[") {          # skip the optional title, brackets balanced
+            depth = 0
+            for (i = 1; i <= length(tail); i++) {
+                c = substr(tail, i, 1)
+                if (c == "[") depth++
+                if (c == "]" && --depth == 0) break
+            }
+            tail = substr(tail, i + 1)
+        }
+        if (!match(tail, /^[ \t]*\{[^}]*\}/)) continue
+        img = substr(tail, RSTART, RLENGTH); sub(/^[ \t]*\{/, "", img); sub(/\}$/, "", img)
+        if (system("test -f \"" figdir "/" img "\"") != 0) {
+            printf "%s:%d: %-8s %s\n", f, NR, "imageframe", "figures/" img " not added yet"
+            count++
+        }
     }
 }
 END {

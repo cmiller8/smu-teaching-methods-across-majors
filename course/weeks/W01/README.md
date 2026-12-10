@@ -22,19 +22,30 @@ Why we're here: motivation, methods and the human in the loop
 
 ## Part C: Using AI for Research and Careers
 
-**What AI is and isn't.** Where AI helps and where it quietly makes work worse, and why the human stays in the loop.
+**Curiosity, assessment and AI.** How school sorts by assessment (Singapore and PISA) and what that costs, why curiosity matters more now that AI can get almost anyone over a threshold, and the course's rules for using AI.
 
-Dimension 1: emotional investment, including the skills you must build by doing the work yourself.
+Divider subtitle (the B–C link): "What AI knows is built from the evidence people created with these methods, over decades and centuries."
+
+Dimension 1: emotional investment. What drives someone to pursue this at all, and which skills must they build themselves?
 
 ## Part D: In-Class Studio
 
-**Individual studio (peer trios).** A competency self-audit and a short statement of what you care about. Submission: P1.
+**Find your focus (individual studio, peer trios).** Form trios and start P1, "What are you curious about?":
+
+1. the courses you've taken so far and the ones you enjoyed most;
+2. a problem or question you'd explore even without a grade;
+3. what you want your individualised major to focus on (a working title is fine);
+4. one thing you're good at and one you want to get better at.
+
+About a page, due before W2. Submission: P1.
 
 ## Preparation
 
-- Reading: Dell'Acqua et al. (2026), Navigating the jagged technological frontier, *Organization Science* (`DellAcqua2026`).
-- Optional: Bastani et al. (2025), Generative AI without guardrails can harm learning, *PNAS* (`Bastani2025`).
-- Video: posted on eLearn (to be selected).
+- Required (video; the week's only preparation): "What Curiosity Actually Does to Your Brain", The Upgrade with Makai, YouTube, https://www.youtube.com/watch?v=W-LixDsGoXI (`Makai2026`). Discussed at the end of Part C. Students note one or two comments or questions on it.
+- Optional (for interest): Bastani et al. (2025), Generative AI without guardrails can harm learning, *PNAS* (`Bastani2025`).
+- No Part B reading or video: the Part B discussion draws on the Delaney Clause case.
+
+Dell'Acqua et al. (2026) has left W1; its week is still to decide (W3 or W4). The bib entry stays (`DellAcqua2026`).
 
 ## Legacy Material to Reuse
 

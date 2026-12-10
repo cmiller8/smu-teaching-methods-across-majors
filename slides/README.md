@@ -7,20 +7,20 @@ Every weekly deck follows this standard. It is written for anyone, human or AI a
 | Path | Contents |
 | --- | --- |
 | `theme/presentation.sty` | Upstream theme from [pmichaillat/latex-presentation](https://github.com/pmichaillat/latex-presentation), **unmodified** (MIT, see `theme/LICENSE-presentation.md`) |
-| `theme/ints101.sty` | INTS101 style and SMU branding: part colours, cover, footline, frame titles, `\agendaitem`, `\partslide`, `\breakslide`, `\dimtag`, `\dimwheel`, and the placeholders `\visual`, `\linkTBA`, `\qrTBA` |
+| `theme/ints101.sty` | INTS101 style and SMU branding: part colours, cover, footline, frame titles, `\agendaitem`, `\partslide`, `\breakslide`, `\dimname`, `\dimtag`, `\dimwheel`, `\dimicon`, per-slide citations (`\sref`, `\srefnote`; loads `biblatex`), image frames (`\imageframe`), and the placeholders `\visual`, `\linkTBA`, `\qrTBA` |
 | `theme/course-info.tex` | Course facts shared by every deck: `\classlocation` and `\instructorline` (loaded by `ints101.sty`) |
 | `theme/smu-logo.png` | SMU logo used on the cover and footline. Decks still compile without it; the logo slots are left empty |
-| `template/WNN.tex` | Starter deck: cover, agenda, dividers, a content frame, the reading/video frames and a `\dimtag` frame |
+| `template/WNN.tex` | Starter deck: cover, agenda, dividers (Part C with its subtitle), a content frame with `\sref`, an image frame (`\imageframe`), the "From the reading" frame, the discussion frames and a `\dimtag` frame |
 | `WNN/` | One folder per week: `outline.md`, `WNN.tex`, `figures/` |
 | `build/` | Compiled PDFs and auxiliary files (not tracked) |
 
-Build with `./scripts/build.sh W03` (or `template`, or `all`). List placeholders still in a deck with `./scripts/check-placeholders.sh W03`. Change only `ints101.sty` and `course-info.tex`; never edit `presentation.sty`.
+Build with `./scripts/build.sh W03` (or `template`, or `all`). `latexmk` runs `biber` for the citations and reruns until the footline heights settle; the build then runs `./scripts/check-boxes.sh` and fails on any overfull box over 2pt or any underfull box. List placeholders still in a deck with `./scripts/check-placeholders.sh W03`. Change only `ints101.sty` and `course-info.tex`; never edit `presentation.sty`.
 
 ## Inputs
 
 - `course/weeks/WNN/README.md`: the week's theme, part content, `Dim` and preparation. This is the primary source for the week.
 - `course/outline/INTS101_Course_Outline.tex`: the source of truth for course-level facts (assessment, submissions, readings, policies).
-- `course/`: `overview.md`, `dimensions.md`, `references.bib` (verified citations), `projects.md`, `readings.md`.
+- `course/`: `overview.md`, `dimensions.md`, `references.bib` (verified citations; the decks cite it directly), `projects.md`, `readings.md` (required vs optional items per week).
 - `foundation/`: methods taxonomy, glossary, course arc, selected readings.
 - `background-work/` (legacy corpus, not tracked) is **read-only inspiration**. Rewrite ideas in your own words and never copy its text, images or slide layouts.
   - Exception: images from Clayton's own INTS701 decks may be copied (read-only) into `slides/WNN/figures/` once he confirms he owns them and that anyone shown has consented. Log each one in `SOURCES.md` with its source deck and slide.
@@ -30,10 +30,10 @@ Build with `./scripts/build.sh W03` (or `template`, or `all`). List placeholders
 1. Write `slides/WNN/outline.md`: one line per frame, grouped by part, with the time per part. **Stop and wait for approval.**
 2. Copy `template/WNN.tex` to `slides/WNN/WNN.tex` and write the deck from the approved outline.
 3. Compile with `./scripts/build.sh WNN` until it is clean (see Checks).
-4. Render key pages (`pdftoppm -r 60 -png slides/build/WNN/WNN.pdf /tmp/WNN`) and look at them: the cover, the agenda, every divider, the dense frames and the comments frames.
+4. Render every frame (`pdftoppm -r 80 -png slides/build/WNN/WNN.pdf /tmp/WNN`) and look at them: the cover, the agenda, every divider, the dense frames, the discussion frames, and every frame with footline citations (nothing may touch them).
 5. Replace placeholders as figures, links and QR codes become available (see Placeholders).
 
-## Deck Structure (About 30–35 Frames)
+## Deck Structure (About 30–35 Frames; W1 Is Longer)
 
 1. **Cover** (`[plain]`, `\titlepage`). Each deck sets, in its preamble:
 
@@ -59,38 +59,59 @@ Build with `./scripts/build.sh W03` (or `template`, or `all`). List placeholders
    \agendaitem{partB}{<this week's Part B focus> -- 45 min}
    \agendaitem{breakgray}{Break -- 10 min}
    \agendaitem{partC}{<this week's Part C focus> -- 45 min}
-   \agendaitem{partD}{In-class studio (<individual trios | group teams>) -- 30 min}
+   \agendaitem{partD}{In-Class Studio (<individual trios | group teams>) -- 30 min}
    \end{itemize}
    \end{frame}
    ```
 
-   - Each agenda line describes **this week's actual content** (e.g. "Paradigms and what counts as knowledge -- 45 min"), not a generic part name.
+   - Each agenda line describes **this week's actual content** (e.g. "Paradigms and What Counts as Knowledge -- 45 min"), not a generic part name.
    - Colours are fixed per part (table below).
    - Times are set here, in the slide standard; the course documents name the parts but give no timings. Use the defaults (20 + 45 + 10 + 45 + 30 = 150 min) unless the instructor asks for a change, and keep the total at the class length.
    - Special weeks follow their README: **W1** adds course logistics inside Part A; **W7** is the debate; **W11** is a recorded lecture; **W12–13** are oral exams.
-3. `\partslide{A}{<Part A focus>}{20 min}`, then 3–5 frames. W1 runs longer (about 10 light, visual frames) because it adds the introductions and course logistics.
-4. `\partslide{B}{<Part B focus>}{45 min}`, then input frames (~20 min) on the week's methods **and the practical research tools that go with them** (e.g. library databases and archives in W2, survey platforms and reference managers in W3, spreadsheets and statistics software in W4, qualitative coding software in W5, preregistration and open-science tools in W6, recorders, transcription and mapping in W9). Then the **reading/video block** (below).
+3. `\partslide{A}{<Part A focus>}{20 min}`, then 3–5 frames. W1 runs longer (18 frames including the divider, most of them light and visual, three of them single images) because it adds the introductions and course logistics.
+4. `\partslide{B}{<Part B focus>}{45 min}`, then about 30 minutes of instruction on the week's methods **and the practical research tools that go with them** (e.g. library databases and archives in W2, survey platforms and reference managers in W3, spreadsheets and statistics software in W4, qualitative coding software in W5, preregistration and open-science tools in W6, recorders, transcription and mapping in W9), ending with the required reading or video. Then the 15-minute **discussion** (below).
 5. **Break**: `\breakslide{10 min}` (grey).
-6. `\partslide{C}{<Part C focus>}{45 min}` (**Using AI for research and careers**), then input frames on AI tools in general, following the week's Part C theme in `course/weeks/WNN/README.md`. Practical research tools belong in Part B, not here; Part C's link to Part B may be close or loose. In W1–W6 the frames include the week's `\dimtag` frame (`\dimtag{N}{<name>}` from `course/dimensions.md`, the question, and the scale); `\dimwheel{N}` draws the six dimensions with dimension N highlighted. Then the **reading/video block** (below).
+6. `\partslide[][<subtitle>]{C}{<Part C focus>}{45 min}` (**Using AI for research and careers**). Every Part C divider carries a **one-line subtitle linking that week's Part B to AI** (W1: "What AI knows is built from the evidence people created with these methods, over decades and centuries."). Then about 30 minutes of instruction on AI tools in general, following the week's Part C theme in `course/weeks/WNN/README.md`, ending with the required reading or video. Practical research tools belong in Part B, not here. In W1–W6 the frames include the week's `\dimtag` frame (`\dimtag{N}{\dimname{N}}`, the question and the scale from `course/dimensions.md`); `\dimwheel{N}` draws the six dimensions with dimension N highlighted. Then the 15-minute **discussion** (below).
 7. `\partslide{D}{<Part D focus>}{30 min}`, then usually **one frame** (W1 uses three to set up the trios):
    - individual work in peer trios, or group debate teams of five to six;
    - the task;
    - the P# or G# submission and its deadline (from `course/projects.md`).
 
-### The Reading/Video Block (Parts B and C)
+### Instruction and Discussion (Parts B and C)
 
-Parts B and C each end with about 25 minutes on that week's reading or video. The rhythm is the same every week so students can prepare:
+Parts B and C are each 45 minutes: about **30 minutes of instruction**, then a **15-minute discussion**. The rhythm is the same every week so students can prepare.
 
-1. **Walk-through (8–10 min).** The reading or video's question, method, key evidence, and one figure or passage worth arguing about. These are normal content frames titled "Walk-through: …".
-2. **Your comments (10–12 min).** One frame titled "Your comments" with the prompt and the source it draws on. Students bring one or two written comments or questions on each reading and video. Speaker notes give two or three follow-up questions.
-3. **Takeaway (3–5 min).** One frame titled "Takeaway" with one or two points to carry forward.
+1. **Instruction (~30 min).** Content frames on the week's ideas. The instruction **ends by presenting the required reading or video**, in frames titled "From the Reading: …" or "From the Video: …" (its question, method, key evidence, and one figure, passage or moment worth arguing about).
+2. **Discussion (15 min), two frames:**
+   - **"Your Comments" (~12 min).** The prompt, plus a source line ("Draws on: …", with `\sref` on any cited item). Students bring one or two written comments or questions on each required reading and video. Speaker notes give two or three follow-up questions.
+   - **"Takeaway" (~3 min).** One or two points to carry forward.
+3. **No required item?** When a part has no required reading or video that week (W1 Part B), the instruction ends with a case, and the discussion draws on that case instead.
 
-No pair work, games or "talk to your partner" activities in Parts B or C. Activities belong only in the Part D studio.
+"Required" means discussed in class; "Optional (for interest)" items are never assumed, so optional readings may appear in instruction but never carry the discussion. No pair work, games or "talk to your partner" activities in Parts B or C. Activities belong only in the Part D studio.
 
-8. **Next week**: the reading and the video, one line each.
-9. **Sources** frame, then `\lastslide`, then backup frames (use `\hyperlink`/`\beamergotobutton` to reach them).
+8. **Next week**: the required reading and video, one line each (`\sref` on each).
+9. **Sources** frame (`\printbibliography`; see Citations), then `\lastslide`, then backup frames (use `\hyperlink`/`\beamergotobutton` to reach them).
 
 Each part's agenda line and its `\partslide` divider use the same wording and the same colour.
+
+### The Six AI Dimensions
+
+Part C introduces one dimension a week in W1–6, in this order (`course/dimensions.md` holds the questions and scales; `\dimname{N}` prints the names):
+
+| # | Name | Week |
+| --- | --- | --- |
+| 1 | Emotional investment | W1 |
+| 2 | Scales of context | W2 |
+| 3 | Friction and judgment | W3 |
+| 4 | Accountability | W4 |
+| 5 | Liability | W5 |
+| 6 | Human connection and trust (the most important; last before the debate) | W6 |
+
+Trios and the oral-exam cluster round are "Dim 3 (friction) in practice".
+
+### The B–C Thread
+
+What a foundation model knows is an aggregation of the evidence people produced, over decades and centuries, with the methods Part B teaches. AI is a powerful way to find and extract it, which is why the Exploring and Utilising Knowledge half (W1–7) leans on it; it can only remix what was recorded, which is why Creating Knowledge (W9–13) asks students to add something new. The Part C divider subtitle states that week's version of this link.
 
 ## Colours
 
@@ -110,10 +131,10 @@ Each part's agenda line and its `\partslide` divider use the same wording and th
 
 ## Writing Rules
 
-- One idea per frame. Frame titles are short statements in normal case; acronyms such as AI, SMU and BIS keep their capitals.
+- One idea per frame. Frame titles are short and in **title case**, as are the cover theme, divider titles, agenda part names and column headings (e.g. "About Me: Why the BIS", "What AI Is and Isn't"). Capitalise major words and the first word after a colon; keep articles, short prepositions and "and"/"vs" lowercase; acronyms such as AI, SMU and BIS keep their capitals. Body text, bullets and speaker notes stay in sentence case.
 - At most 5 bullets per frame, about 12 words each. No paragraphs.
 - Prefer a figure or table when the content has a shape (a comparison, a process, a spectrum).
-- Type sizes: body text 11pt; labels inside figures at least `\small` (10pt). Use `\footnotesize` only for source lines, placeholders and the Sources frame. Sparse frames (comments, takeaways) may go up to `\Large`. If content doesn't fit, cut words or redesign the figure rather than shrinking type. Don't scale TikZ text with `transform shape`; scale the geometry only.
+- Type sizes: body text 11pt; labels inside figures at least `\small` (10pt). Footline citations are set automatically at `\tiny`; use `\footnotesize` only for placeholders, and `\tiny` for the Sources frame. Sparse frames (comments, takeaways) may go up to `\Large`. If content doesn't fit, cut words or redesign the figure rather than shrinking type. Don't scale TikZ text with `transform shape`; scale the geometry only.
 - Tables use `booktabs` (`\toprule`, `\midrule`, `\bottomrule`; no vertical rules).
 - Use overlays (`\pause`, `<2->`) only to reveal the steps of an argument.
 - Put speaker notes in `\note{}`.
@@ -124,23 +145,55 @@ When a planned figure, link or QR code doesn't exist yet, use a placeholder from
 
 | Macro | Renders |
 | --- | --- |
+| `\imageframe[<title>]{<file>}{<sources>}` with a missing file | A `\visual` box the size of the image area, naming the missing file |
 | `\visual[<width>][<height>]{<description>}` | A light-grey dashed box with "VISUAL" and the description in small text. Width defaults to `0.85\textwidth`; height defaults to 0.36 × width (1.6–4.4 cm) |
 | `\linkTBA{<label>}` | "<label>: link TBA" in red |
 | `\qrTBA[<size>]` | A square dashed box labelled "QR code TBA" (default 2.8 cm) |
 
 Say in the description what the figure will show and where it comes from (own, recreate, new). **A deck is finished only when no placeholders remain.** `./scripts/check-placeholders.sh WNN` lists any that are left (file, line, macro, description) and exits with status 1 until there are none.
 
-## Sources
+## Citations (Per-Slide Footline)
 
-- On slides, use short cites (Author Year). Give full citations on the Sources frame.
-- Cite only sources listed in `course/readings.md` or ones you have verified exist (author, year, title, venue). **Never invent a source.** If you cannot verify one, leave it out and flag it.
+Every source shown or used on a frame is cited on that frame. The grey `\source{}` line is retired (it still compiles, with a warning, as a `\srefnote`).
+
+- **Setup.** `ints101.sty` loads `biblatex` with `course/references.bib` (`style=apa` when `biblatex-apa` is installed, otherwise `authoryear` with DOIs and URLs on). `latexmk` runs `biber`. Decks keep `hidelinks` in `\hypersetup`, so links have no boxes.
+- **`\sref{key1,key2}`** prints small superscript numbers in the text and adds the full citations to that frame's footline. Numbers restart on every frame; citing the same key again on a frame reuses its number. Each superscript links to its footline entry.
+- **`\srefnote{text}`** does the same for a free-text source: "Own photo", "After X", "My placement of …".
+- **Footline.** Small logo left, slide number right, the numbered full citations between them: regular weight, black, `\tiny`; DOIs and URLs are clickable and coloured `0070C0`. Frames without citations keep the plain footline.
+- **Space.** The usable text area shrinks by the height of that frame's citations (measured on the previous run and stored in the `.aux`), so content that would reach them raises an overfull `\vbox` (caught by the box check) instead of overlapping. A frame may carry more than three citations (W1's exam-stakes headlines carry four); **more than six** gives a package warning. When a frame has many citations, make room by shrinking the image or the content, never by letting it overlap the footline: `\imageframe` does this automatically. Long links that overflow a little are fine.
+- **Placement.** Put `\sref` on body text, a figure label or a lead line, never inside `\frametitle`.
+- **Sources frame.** `\printbibliography[heading=none]` in two `multicols` columns with `\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}`: everything cited or `\nocite`d in the deck.
+- **Bib entries.** Cite only verified sources (author, year, title, venue). Every entry needs a `doi` or `url`, added only once verified; `references.bib` lists the gaps in its header. **Never invent a source.** If you cannot verify one, leave it out and flag it.
+
+## Image Frames
+
+A frame that is a single image (a photo, a screenshot, a scanned page) uses `\imageframe` from `ints101.sty`:
+
+```latex
+\imageframe[<title>]{<file>}{<sources>}
+\note{<optional speaker notes>}
+```
+
+- `<title>` is optional. With a title, the image sits under the frame title; without one, it fills the frame.
+- `<file>` is a file in the deck's `figures/` folder (`slides/WNN/figures/<file>`).
+- `<sources>` takes `\sref{...}` and/or `\srefnote{...}` (or is left empty). The citation numbers sit just right of the image's bottom corner, and the full citations go in the footline as on any frame.
+- The image is scaled to the largest size that fits the text area above the footline citations, keeps its aspect ratio and is centred. More citations mean a taller footline and a smaller image, never an overlap.
+- Put speaker notes in a `\note{}` straight after the macro.
+- If the file is not there yet, the frame shows a `\visual` placeholder of the same size, and `./scripts/check-placeholders.sh WNN` lists it.
+
+Workflow: (1) drop the file in `slides/WNN/figures/`; (2) add one `\imageframe` line to the deck; (3) log the file in `slides/WNN/figures/SOURCES.md` (file, frame, source or credit, licence). Example from W01:
+
+```latex
+\imageframe[Singapore Is Rethinking the Stakes]{exam-stakes-headlines.png}{\sref{Tushara2026,Ang2026,Thng2026,Tan2026}}
+\note{Play in class.}
+```
 
 ## Figures
 
 - Figures must be original (TikZ, or plots from code kept in `slides/WNN/figures/`) or openly licensed.
 - Log each one in `slides/WNN/figures/SOURCES.md`: file, origin (made here, or URL), licence, author, and the script that generated it.
 - PDFs are git-ignored repo-wide. Commit figure-generating code plus PNG/SVG output, or use TikZ.
-- No logos or branding beyond the theme's SMU logo. No screenshots of copyrighted material unless openly licensed.
+- No logos or branding beyond the theme's SMU logo. No screenshots of copyrighted material unless openly licensed, with one exception: images Clayton puts in a deck, or drops into a `figures/` folder, are his to use as they are and may be public. Credit each one on its frame (`\sref` or `\srefnote`) and log it in `SOURCES.md`.
 
 ## Privacy (The Repository Is Public)
 
@@ -150,7 +203,7 @@ Say in the description what the figure will show and where it comes from (own, r
 
 ## Checks Before Handing Over
 
-- Zero compile errors. Fix overfull boxes over 5pt (`grep Overfull slides/build/WNN/WNN.log`).
+- Zero compile errors, and `./scripts/check-boxes.sh WNN` passes (no overfull box over 2pt, no underfull box; the build runs it).
 - `./scripts/check-placeholders.sh WNN` run, and its list included in the report.
-- Rendered PNGs checked: nothing clipped, the agenda fits on one frame, divider colours match the agenda.
+- Every frame rendered at 80 dpi and checked: nothing clipped, nothing touching the footline citations, the agenda fits on one frame, divider colours match the agenda.
 - Report: frame count per part, estimated talk time per part against the agenda times, and any uncertainties (unverified sources, missing README fields, timing assumptions).

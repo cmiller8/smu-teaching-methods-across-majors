@@ -26,8 +26,8 @@ Practical tools: field tools such as recorders, transcription and mapping.
 
 ## Preparation
 
-- Reading: Dillion, Tandon, Gu and Gray (2023), Can AI language models replace human participants?, *Trends in Cognitive Sciences* (`Dillion2023`).
-- Video: posted on eLearn (to be selected).
+- Required: Dillion, Tandon, Gu and Gray (2023), Can AI language models replace human participants?, *Trends in Cognitive Sciences* (`Dillion2023`).
+- Required (video): posted on eLearn (to be selected).
 
 ## Legacy Material to Reuse
 

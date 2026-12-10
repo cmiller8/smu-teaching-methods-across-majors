@@ -7,6 +7,8 @@
 # Deck PDFs and auxiliary files go to slides/build/<target>/ (not tracked).
 # The outline builds in place in course/outline/ (PDF and aux files not tracked).
 # -g forces a rebuild so adding or removing theme/smu-logo.* is always picked up.
+# After each deck build, scripts/check-boxes.sh fails the build on overfull boxes
+# over 2pt or any underfull box.
 set -eu
 
 usage() {
@@ -45,6 +47,7 @@ build() (
     latexmk -norc -g -pdf -pdflatex='pdflatex -no-shell-escape %O %S' \
         -interaction=nonstopmode -halt-on-error -file-line-error \
         -outdir="$out" "$(src "$1")"
+    "$root/scripts/check-boxes.sh" "$1"
 )
 
 # Course outline: compiled in place, from inside course/outline/

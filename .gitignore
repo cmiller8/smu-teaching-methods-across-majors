@@ -2,6 +2,9 @@
 /background-work/
 /CLAUDE.local.md
 
+# Private photos: never tracked; decks show a placeholder when they are missing
+/slides/**/figures/private/
+
 # Course outline: private contact details and compiled PDF
 /course/outline/contact.tex
 /course/outline/*.[pP][dD][fF]

@@ -1,6 +1,7 @@
 \documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
 \usepackage{presentation}
 \usepackage{ints101}
+\usepackage{multicol}% Sources frame
 \hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
 %
 % Enter presentation title to populate PDF metadata:
@@ -37,7 +38,7 @@ What I would like to cover today (times approximate):
 \agendaitem{partB}{<this week's Part B focus> -- 45 min}
 \agendaitem{breakgray}{Break -- 10 min}
 \agendaitem{partC}{<this week's Part C focus> -- 45 min}
-\agendaitem{partD}{In-class studio (<individual trios | group teams>) -- 30 min}
+\agendaitem{partD}{In-Class Studio (<individual trios | group teams>) -- 30 min}
 \end{itemize}
 \end{frame}
 
@@ -45,29 +46,56 @@ What I would like to cover today (times approximate):
 \partslide{B}{<this week's Part B focus>}{45 min}
 
 % ---- Content slide (frame titles keep their case: AI, SMU, BIS) ----
+% Cite every source on the frame that uses it: \sref{<key>,...} for entries in
+% course/references.bib, \srefnote{<text>} for free-text sources ("Own photo").
+% The full citations appear in this frame's footline; more than six gives a warning.
 \begin{frame}
-\frametitle{How AI changes what counts as evidence}
+\frametitle{How AI Changes What Counts as Evidence}
 \begin{itemize}
 \item One idea per frame; at most five short bullets
 \item Content slides stay black on white
 \item Use \al{alerts} sparingly for emphasis
+\item A claim from a source\sref{Autor2014}, and a free-text one\srefnote{After a figure by X (redrawn)}
 \end{itemize}
 % A planned figure that does not exist yet: \visual[0.6\textwidth]{<what it will show>}
 % A missing link: \linkTBA{Video}; a missing QR code: \qrTBA
 \note{Speaker notes go here.}
 \end{frame}
 
-% ---- Reading/video block (end of Parts B and C, about 25 min) ----
-% 1. Walk-through frames (8--10 min): question, method, key evidence, one figure or passage.
-% 2. Your comments (10--12 min): one frame with the prompt and the source it draws on.
-% 3. Takeaway (3--5 min): one frame, one or two points.
+% ---- Image frame: one image, as large as fits above the footline citations ----
+% \imageframe[<title>]{<file>}{<sources>}: drop the file in slides/WNN/figures/, add
+% this one line, and log the file in figures/SOURCES.md. Without a title the image
+% fills the frame. <sources> takes \sref and/or \srefnote (or is left empty).
+% Speaker notes go in a \note{} straight after. A missing file shows a \visual
+% placeholder of the same size (as here: the template has no figures/ folder).
+\imageframe[A Photo or Screenshot]{example-photo.png}{\srefnote{Own photo}}
+\note{Speaker notes go here.}
+
+% ---- Parts B and C: 45 min each = ~30 min instruction + 15 min discussion ----
+% Instruction (~30 min) ends by presenting the required reading or video in frames
+%   titled "From the Reading: ..." or "From the Video: ...".
+% Discussion (15 min) is two frames:
+%   "Your Comments" (~12 min): the prompt and a source line ("Draws on: ...");
+%   "Takeaway" (~3 min): one or two points to carry forward.
+% With no required reading or video, the discussion draws on a case from the instruction.
+% Required = discussed in class; optional (for interest) items are never assumed.
+% No pair work in Parts B or C.
 \begin{frame}
-\frametitle{Your comments}
+\frametitle{From the Reading: <Its Question>}
+\begin{itemize}
+\item The question, the method and the key evidence\sref{Autor2014}
+\item One figure or passage worth arguing about
+\end{itemize}
+\note{Speaker notes go here.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Your Comments}
 <prompt>
 \bigskip
 
-{\small\color{DarkGray}Draws on: <reading or video>}
-\note{Two or three follow-up questions.}
+{\small Draws on: <reading or video>\sref{Autor2014}\par}
+\note{About 12 minutes. Two or three follow-up questions.}
 \end{frame}
 
 \begin{frame}
@@ -75,13 +103,16 @@ What I would like to cover today (times approximate):
 \begin{itemize}
 \item <one or two points to carry forward>
 \end{itemize}
-\note{Speaker notes go here.}
+\note{About 3 minutes.}
 \end{frame}
+
+% ---- Part C divider: a one-line subtitle links this week's Part B to AI ----
+\partslide[][<one sentence linking this week's Part B to AI>]{C}{<this week's Part C focus>}{45 min}
 
 % ---- Six AI dimensions frame ----
 \begin{frame}
-\frametitle{Where does this week sit on the AI dimensions?}
-\dimtag{N}{<dimension name>}
+\frametitle{Where Does This Week Sit on the AI Dimensions?}
+\dimtag{N}{<dimension name>}% in a week's deck: \dimtag{3}{\dimname{3}}
 \medskip
 \begin{itemize}
 \item Question: <the week's question for this dimension>
@@ -90,6 +121,16 @@ What I would like to cover today (times approximate):
 \end{frame}
 
 % ---- Part D divider ----
-\partslide{D}{In-class studio}{30 min}
+\partslide{D}{In-Class Studio}{30 min}
+
+% ---- Sources: everything cited (\sref) or \nocite'd in the deck ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\end{frame}
 
 \end{document}

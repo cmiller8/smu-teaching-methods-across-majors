@@ -4,7 +4,7 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 ## Theme
 
-Rigour and its limits: causal claims, reflexivity and what AI can't do
+Rigour and trust: causal claims, reflexivity and what only people can earn
 
 ## Part A: Your Degree and Your Capstone
 
@@ -18,9 +18,9 @@ Practical tools: preregistration and open-science tools.
 
 ## Part C: Using AI for Research and Careers
 
-**AI that agrees with you.** Sycophancy, overconfidence in AI and the sameness of AI-assisted ideas.
+**Trust and human connection.** Illusions of understanding when AI enters research, and why outcomes that depend on people trusting each other still need people: an AI can read a transcript but cannot earn an interviewee's trust.
 
-Dimension 6: friction, or why good work needs someone to push back.
+Dimension 6: human connection and trust, the most important dimension and the last before the debate. Does the outcome depend on people trusting each other, and who earns that trust? Scale: not needed → absolutely necessary.
 
 ## Part D: In-Class Studio
 
@@ -28,9 +28,8 @@ Dimension 6: friction, or why good work needs someone to push back.
 
 ## Preparation
 
-- Reading: Messeri and Crockett (2024), Artificial intelligence and illusions of understanding in scientific research, *Nature* (`Messeri2024`).
-- Optional: Sharma et al. (2024), Towards understanding sycophancy in language models, ICLR 2024 (`Sharma2024`).
-- Video: posted on eLearn (to be selected).
+- Required: Messeri and Crockett (2024), Artificial intelligence and illusions of understanding in scientific research, *Nature* (`Messeri2024`).
+- No optional readings this week (Sharma et al. 2024 moved to W3).
 
 ## Legacy Material to Reuse
 
