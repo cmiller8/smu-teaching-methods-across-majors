@@ -14,7 +14,7 @@ The course delivers its registered description (quoted verbatim in the outline) 
 
 ## First Half: Exploring and Utilising Knowledge (W1–7)
 
-Weeks 1–7 focus on **exploring and utilising knowledge**. Weeks 1–3 build individual proposal steps in peer trios (P1–P3). Weeks 4–6 prepare the group debate in assigned teams (G1–G3). Week 7 is the Oxford-style AI debate: "Will AI revolutionise your field?" Week 8 is recess.
+Weeks 1–7 focus on **exploring and utilising knowledge**. Week 1 is "Why we're here: motivation, methods and human curiosity". Weeks 1–3 build individual proposal steps in peer trios (P1–P3). Weeks 4–6 prepare the group debate in assigned teams (G1–G3). Week 7 is the Oxford-style AI debate: "Will AI revolutionise your field?" Week 8 is recess.
 
 ## Second Half: Creating Knowledge (W9–13)
 
@@ -39,7 +39,7 @@ Each regular class has four parts:
 - **Part C: Using AI for research and careers.** AI tools in general, not overviews of research tools. Its link to Part B is close in some weeks and loose in others. Weeks 1–6 each introduce one of the [six AI dimensions](dimensions.md).
 - **Part D: In-class studio.** Guided work with a short weekly submission: individual proposal steps in peer trios (W1–3, W9–10) or group debate preparation in teams of five to six (W4–6).
 
-Parts B and C each run about 30 minutes of instruction, ending with the required reading or video, then a 15-minute whole-class discussion: students' comments, then a takeaway. With no required item, the discussion draws on a case from the instruction. There is no pair work in Parts B or C. "Required" readings and videos are discussed in class; "Optional (for interest)" items are never assumed. Students bring one or two written comments or questions on each required reading and video. Detailed timings are kept in the slide standard (`slides/README.md`).
+Parts B and C each run about 30 minutes of instruction, ending with the required reading or video, then a 15-minute whole-class discussion: students' comments, then a takeaway. With no required item, the discussion draws on a case from the instruction. The exception is W1: no Part B discussion that week, because Part B sets out the semester and why we create evidence (adding to knowledge vs informing decisions, and how AI draws on the world's evidence). There is no pair work in Parts B or C. "Required" readings and videos are discussed in class; "Optional (for interest)" items are never assumed. Students bring one or two written comments or questions on each required reading and video. Detailed timings are kept in the slide standard (`slides/README.md`).
 
 | Week | Part C theme | Dimension |
 | --- | --- | --- |

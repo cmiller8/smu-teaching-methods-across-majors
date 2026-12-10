@@ -85,7 +85,8 @@ Parts B and C are each 45 minutes: about **30 minutes of instruction**, then a *
 2. **Discussion (15 min), two frames:**
    - **"Your Comments" (~12 min).** The prompt, plus a source line ("Draws on: …", with `\sref` on any cited item). Students bring one or two written comments or questions on each required reading and video. Speaker notes give two or three follow-up questions.
    - **"Takeaway" (~3 min).** One or two points to carry forward.
-3. **No required item?** When a part has no required reading or video that week (W1 Part B), the instruction ends with a case, and the discussion draws on that case instead.
+3. **No required item?** When a part has no required reading or video that week, the instruction ends with a case, and the discussion draws on that case instead.
+4. **Exception: W1 Part B** has no discussion. It is 45 minutes of instruction that sets out the semester and why we create evidence, ending on the Takeaway frame.
 
 "Required" means discussed in class; "Optional (for interest)" items are never assumed, so optional readings may appear in instruction but never carry the discussion. No pair work, games or "talk to your partner" activities in Parts B or C. Activities belong only in the Part D studio.
 

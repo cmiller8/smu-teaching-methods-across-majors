@@ -9,7 +9,7 @@ Weekly preparation for INTS101. The course outline (`outline/INTS101_Course_Outl
 
 | Week | Required | Optional (for interest) |
 | --- | --- | --- |
-| W1 | Video: "What Curiosity Actually Does to Your Brain", The Upgrade with Makai (2026) [`Makai2026`]. The week's only preparation. | Bastani et al. (2025), *PNAS* [`Bastani2025`] |
+| W1 | Video: "What Curiosity Actually Does to Your Brain", The Upgrade with Makai (2026) [`Makai2026`]. The week's only preparation. | – |
 | W2 | Autor (2014), NBER Working Paper 20485 [`Autor2014`]; video to be selected | – |
 | W3 | Agrawal, Gans & Goldfarb (2018), *Prediction Machines*, Harvard Business Review Press, ch. 7–8 [`Agrawal2018`] | Agrawal, Gans & Goldfarb (2022), *Power and Prediction* [`Agrawal2022`]; the *Prediction Machines* talk, Talks at Google (2018) [`AgrawalTalk2018`]; Sharma et al. (2024) [`Sharma2024`]; Doshi & Hauser (2024), *Science Advances* [`Doshi2024`]; Lee et al. (2025), CHI 2025 [`Lee2025`] |
 | W4 | Brynjolfsson, Li & Raymond (2025), *QJE* [`Brynjolfsson2025`] | Narayanan & Kapoor (2024), *AI Snake Oil*, ch. 1 [`Narayanan2024`] |

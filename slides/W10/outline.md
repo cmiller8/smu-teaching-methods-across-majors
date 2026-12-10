@@ -4,7 +4,7 @@ Week 10 · Thursday 18 March 2027 (W1 plus nine weeks, recess counted as W8; con
 
 **Status: stub.** The structure and timings are set; most content frames are placeholders (`\visual`, or `\imageframe` with a missing file, which shows a `\visual`). Fill them as images and text arrive; list what is left with `./scripts/check-placeholders.sh W10`. The deck is `W10.tex` (stub; builds clean).
 
-Sources: `course/weeks/W10/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/references.bib`. Part C follows COR3001 Big Questions W7 (welfare and meritocracy in Singapore), slides 41–55, which go deeper than W1's short version of the curiosity thread (W01 frames 33–46). Images go in `figures/` (see `figures/README.md`) and are logged in `figures/SOURCES.md`.
+Sources: `course/weeks/W10/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/references.bib`. Part C follows COR3001 Big Questions W7 (welfare and meritocracy in Singapore), slides 41–55, which go deeper than W1's short version of the curiosity thread (W01 frames 34–48). Images go in `figures/` (see `figures/README.md`) and are logged in `figures/SOURCES.md`.
 
 Preparation: watch *Everything is a Remix Part 4: Artificial Creativity* (Ferguson, 2023) and note one or two comments or questions on it. Optional (for interest): the *Nature* (2023) editorial, a model for the proposal's AI-use statement. No Part B reading or video.
 
@@ -60,7 +60,7 @@ No required item in Part B, so the discussion draws on the case from the instruc
 22. S050. *`\imageframe` without a title.* TODO: image.
 23. S051. *`\imageframe` without a title.* TODO: image.
 24. Genuine curiosity. *Placeholder (S052).*
-25. Assessment-based thinking. *Placeholder (S053; W1 frame 44 had the short version).*
+25. Assessment-based thinking. *Placeholder (S053; W1 frame 45 had the short version).*
 26. The dark side of "assessment-based" career motivation. *Placeholder (S054); any income figures need a verified source.*
 27. Providing value in your career. *Placeholder (S055).*
 28. Your AI-use statement. *Placeholder; the Nature (2023) ground rules as an optional model, `\sref{Nature2023}`.*
