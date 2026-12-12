@@ -1,86 +1,110 @@
 # W02 Outline: Fields of Knowledge
 
-Week 2 · Thursday 21 January 2027 · SOSS/CIS Classroom 3-2. Theme: "Fields of Knowledge: How Disciplines Know and What AI Has Seen". 46 frames.
+Week 2 · Thursday 21 January 2027 · SOSS/CIS Classroom 3-2. Theme: "Fields of Knowledge: How Disciplines Know and What AI Has Seen". 59 frames.
 
-Sources: `background-work/plans/W02_lesson_plan.md` (snapshot 12 December 2026), `course/weeks/W02/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/dimensions.md`, `course/references.bib`. Part B is adapted from the instructor's INTS701 Studying Cities Week 2 lecture ("Types of Data and Knowledge in Cities", 27 August 2026), slides S015–S030, with the original screenshots in their original positions (`\origimage`, `\origtext`, `\origitem`). Citations appear only in the footline.
+Sources: `background-work/plans/W02_lesson_plan.md` (refreshed 12 December 2026), `course/weeks/W02/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/dimensions.md`, `course/references.bib`. Part A follows the plan's Part A table, with Alex Tan, a synthetic student from the IM Build demo (`im-build` repository, `examples/student-demo/`). Part B is adapted from the instructor's INTS701 Studying Cities Week 2 lecture ("Types of Data and Knowledge in Cities", 27 August 2026), slides S015–S030, with the original screenshots in their original positions (`\origimage`, `\origtext`, `\origitem`). Citations appear only in the footline.
 
-Preparation: read The Economist, "AI firms will soon exhaust most of the internet's data" (Schools brief, 23 July 2024; PDF on eLearn), and watch Edan Meyer, "The AI Scaling Problem" (YouTube), with one or two comments on each. Optional: Autor (2014).
+Preparation: read The Economist, "AI firms will soon exhaust most of the internet's data" (Schools brief, 23 July 2024; PDF on eLearn), and watch Edan Meyer, "The AI Scaling Problem" (YouTube), with one or two comments on each; both are discussed in Part C, each straight after its item. Optional: Autor (2014).
 
 ## Timing (Run Sheet)
 
 | Block | Frames | Time |
 | --- | --- | --- |
 | Front | 1–2 | before 9:00 |
-| Part A: Your Courses as Evidence | 3–7 | 9:00–9:20, 20 min (taught; no in-class activity) |
-| Part B: Research Cultures (1) | 8–28: instruction 9–26 (about 30 min); discussion of the Economist article 27–28 (about 15 min) | 9:20–10:05, 45 min |
-| Break | 29 | 10:05–10:15 |
-| Part C: What AI Has Seen | 30–40: instruction 31–38 (about 30 min); discussion of the Meyer video 39–40 (about 15 min) | 10:15–11:00, 45 min |
-| Part D: Challenge Statement | 41–43 | 11:00–11:30, 30 min (alone 10, trio feedback 20) |
-| Close | 44–46 | by 11:30 |
+| Part A: Your Competency Mix | 3–16 (14 frames; 11 is optional) | 9:00–9:25, 25 min (taught; no in-class activity; about 2 min a frame) |
+| Part B: Research Cultures (1) | 17–34 (lecture, no discussion) | 9:25–9:55, 30 min |
+| Break | 35 | 9:55–10:05 |
+| Part C: What AI Has Seen | 36–52 (storyboard C1–C17): scales 37–44, the article 45–48, its discussion 49 (12 min), Polanyi and the video 50–51, its discussion 52 (12 min) | 10:05–11:00, 55 min |
+| Part D: Your Competency Mix (Individual Studio, Trios) | 53–56 | 11:00–11:30, 30 min (alone 10, trio 20) |
+| Close | 57–59 | by 11:30 |
 
 ## Front
 
 1. Cover.
-2. Agenda: already done (the Economist article and the Meyer video, with comments); A Your Courses as Evidence – 20; B Research Cultures (1): Fields of Knowledge and How They Differ – 45; Break – 10; C What AI Has Seen – 45; D Challenge Statement (Individual, With Your Trio) – 30.
+2. Agenda: already done (the Economist article and the Meyer video, with comments); A Your Competency Mix – 25; B Research Cultures (1): Fields of Knowledge and How They Differ – 30; Break – 10; C What AI Has Seen – 55; D Your Competency Mix (Individual Studio, Trios) – 30.
 
-## Part A: Your Courses as Evidence (frames 3–7)
+## Part A: Your Competency Mix (frames 3–16)
 
-3. Divider A.
-4. Where We Are: W1–W3 strip with P1–P3 and kit items 1–3; P2 due before W3; kit item 2 (your courses in themes, each with the discipline it brings and one line in industry language). TODO: one line of P1 patterns (no names).
-5. What Question Are You Pursuing?: the Research Track's organising question; a thesis builds on disciplines, so courses are its raw material; the Professional Track's question comes next week. `\srefnote` to the CIS advising guide (2026), paraphrased.
-6. The Competency Snapshot (worked example): heat-map layout, themes × Year 1 / Year 2 / Planned. TODO: the fictional student is not written yet; the shading is a layout, not data (`\textTBA`).
-7. From Course Titles to Industry Language: table (course title, the discipline it brings, one line in industry language); one illustrative row, two TBA rows. TODO: the fictional student's courses.
+Taught, about 25 minutes, no in-class activity. Screenshots of Alex Tan's snapshot are logged in `figures/SOURCES.md`; every Alex frame credits the IM Build demo (synthetic data) in the footline. The demo calls his 19 courses "completed"; for Alex we count this term's courses too. The speaker notes on frames 7, 9, 12 and 13 say so, and the word stays off the slides (the crops leave it out).
 
-The old stubs (Where We Are, SMU's Seven Schools, How Each School Knows, Example Majors as Combinations, Connect It to Your Major) are in the Extras block at the end of `W02.tex`, unprinted (`\iffalse`).
+3. Divider A: "Your Competency Mix" (25 min).
+4. Where We Are: W1–W3 strip with Proposal Steps 1–3 only (Step 1 what are you curious about?, Step 2 your competency mix and where it points, Step 3 draft research question); Proposal Step 2 due before W3. TODO: one line of Proposal Step 1 patterns (no names; `\textTBA`).
+5. Your Proposal Starts From Your Competency Mix: the capstone or thesis proposal is built around the mix of competencies your courses and path give you; the two organising questions, one line each (Research Track: "What question is this student pursuing?"; Professional Track: "What can this student do, for whom, and where is the evidence?"). `\srefnote` to the CIS advising guide (2026), paraphrased.
+6. Every Course Has a Competency List: each SMU course lists official competencies, set by its instructor in the course outline; that list is the raw evidence. Screenshot: `alex-course-dsa201.png` (DSA201 Data Analytics: data analysis, data storytelling, data visualisation).
+7. Meet Alex Tan: `alex-snapshot-header.png`; synthetic student from the IM Build demo (no real student's data); Year 2, finishing it; 19 courses, including this term's; we follow his courses, competencies, scores and evidence profile.
+8. A Few Courses and Their Competencies (typeset table, no screenshot): COR-STAT1202 Introductory Statistics (statistical analysis, data analytics); FNCE101 Principles of Finance (financial analysis, valuation); ESG201 ESG and Sustainable Business (sustainability reporting, ESG analysis); LGST101 Business Law (regulatory compliance).
+9. All 19 Courses Together: `alex-course-list-1.png` and `alex-course-list-2.png` side by side.
+10. Seven Competency Areas, Four Pillars (TikZ, in the snapshot's colours): A Technical & Data Capabilities (1 Technology & Digital, 2 Data & Analytics); B Business, Strategy & Brand (3 Business, Finance & Strategy, 4 Marketing & Communications); C People, Policy & Organisation (5); D Sustainability & ESG (6 Sustainability & ESG, 7 Law, Compliance & Ethics). Footnote line: methods count across all areas and are not scored; critical core skills sit apart.
+11. Alex's Seven Areas (optional, the plan's 8b): `alex-seven-area-scores.png` (areas, pillars, scores, raw counts, contributing courses). `%% OPTIONAL`.
+12. Alex's Competency Scores: `alex-radar-scores.png`; score = competencies per course ÷ the rate reached by the top 10% of the cohort × 10; Data & Analytics: 12 ÷ 19 = 0.632; 0.632 ÷ 0.720 × 10 ≈ 8.77 → 9; "Scores compare you with peers; they are not grades."
+13. How Alex's Scores Are Calculated (the plan's 9b, moved in from the backup frame): `alex-score-table.png`, the full score table area by area, so students can trace the worked example to every row before they read their own snapshot in Part D.
+14. Alex's Evidence Profile: `alex-pillar-bar.png`; strongest Data & Analytics (9), Sustainability & ESG (8); thinnest People, Policy & Organisation (5), Marketing & Communications (4); pillar shares 33 / 33 / 18 / 16%.
+15. Why It Matters, Year by Year (two boxes, left to right): Years 2–3, plan your competency mix (the courses, internships and capstone or thesis that fill it out); Years 3–4, use it to position yourself for work (job descriptions, STAR stories and proof clauses, coming in W4–6 and W10).
+16. Your Own Snapshot: each of you has your INTS101 competency snapshot on eLearn, released before class (your courses, their competencies, scores compared with this class, your evidence profile); you'll open it in Part D today.
 
-## Part B: Research Cultures (1): Fields of Knowledge and How They Differ (frames 8–28)
+The earlier Part A frames ("Your Courses as Evidence": Where We Are, What Question Are You Pursuing?, The Competency Snapshot, From Course Titles to Industry Language) and the older "How Disciplines Know" stubs are in the Extras block at the end of `W02.tex`, unprinted (`\iffalse`).
 
-8. Divider B.
-9. Our Context: Cities (new): research cultures side by side on a shared subject; this week how fields differ, next week how they study heat; the W1 question in a box.
-10. What Is a City? Why Do We Study It? (S015)
-11. Who Is Involved in the Analysis of Cities? (S016)
-12. Let's Start Talking About Fields of Academia (S017; `ElsevierSciValTopics`)
-13. SciVal Topics (S018; definition paraphrased)
-14. Topic-Generation Methodology (S019)
-15. Topic Clusters at SMU (S020; `ElsevierSciVal`)
-16. Topic Clusters at NUS (S021)
-17. SMU vs NUS (S022)
-18. CIS Topic Clusters (S023)
-19. SciVal Platform: Topic Cluster Drill-Down (S024)
-20. Categories of Academic Fields (S025)
-21. Physical Systems (S026)
-22. Natural World (S027)
-23. Human Health (S028)
-24. Human Behaviour (S029)
-25. Comparing the Big-Picture Verbs (S030). `%% OPTIONAL`.
-26. Running Out of Internet (moved from Part C): the Economist article's title and date; `\sref{Economist2024Data}`. TODO: one-line argument and main chart, paraphrased from the PDF (body is a placeholder).
-27. Discussion: "If AI runs out of internet to learn from, what knowledge in your field was never online in the first place?" Follow-ups: the SMU and NUS maps (do the fields that publish most mean AI knows them best?); which family keeps most of its knowledge offline.
-28. Takeaway: "The published record is huge but partial. What was never written down is where your own evidence can matter most."
+## Part B: Research Cultures (1): Fields of Knowledge and How They Differ (frames 17–34)
 
-## Break (frame 29)
+17. Divider B.
+18. Our Context: Cities (new): research cultures side by side on a shared subject; this week how fields differ, next week how they study heat; the W1 question in a box.
+19. What Is a City? Why Do We Study It? (S015)
+20. Who Is Involved in the Analysis of Cities? (S016)
+21. Let's Start Talking About Fields of Academia (S017; `ElsevierSciValTopics`)
+22. SciVal Topics (S018; definition paraphrased)
+23. Topic-Generation Methodology (S019)
+24. Topic Clusters at SMU (S020; `ElsevierSciVal`)
+25. Topic Clusters at NUS (S021)
+26. SMU vs NUS (S022)
+27. CIS Topic Clusters (S023)
+28. SciVal Platform: Topic Cluster Drill-Down (S024)
+29. Categories of Academic Fields (S025)
+30. Physical Systems (S026)
+31. Natural World (S027)
+32. Human Health (S028)
+33. Human Behaviour (S029)
+34. Comparing the Big-Picture Verbs (S030). `%% OPTIONAL`.
+Part B is a lecture this week, with no discussion. The Economist article and its discussion moved to Part C (Dec 2026).
 
-## Part C: What AI Has Seen (frames 30–40)
+## Break (frame 35)
 
-30. Divider C, bridge line: "Every field leaves a record, and SciVal maps the published part. AI learned from the part of that record that was written down and put online."
-31. Six Dimensions: wheel, Dim 2 highlighted; all six weigh the same.
-32. What AI Learned From, and What It Didn't: in broad terms only (no unverified specifics).
-33. Polanyi's Paradox: "we know more than we can tell"; `\sref{Autor2014}` (optional reading, presented here).
-34. Only What Millions of Examples Exist For: the required video, link, one-line argument, "one AI researcher's argument, not settled fact", the three moments (about 3:15–5:40, 10:25–12:00, 13:20–14:05); `\sref{Meyer2025}`.
-35. Scales of Context: The Climate Question: global (the climate record), regional (Southeast Asian cities), city (Singapore's heat maps), group (outdoor workers), individual (one resident's day).
-36. Asking AI vs Searching a Source: provenance, date, detail. TODO: the demo question.
-37. A Southeast Asian Example: regional language models such as AI Singapore's SEA-LION; no specifications. TODO: verify details.
-38. Dim 2 Questions: the six questions from the plan.
-39. Discussion (Meyer only): the prompt and two follow-ups from the plan.
-40. Takeaway: "AI knows the written, global and recent best; the local, tacit and unwritten is where people still hold the evidence."
+## Part C: What AI Has Seen (frames 36–52; storyboard C1–C17)
 
-## Part D: Challenge Statement (frames 41–43)
+About 55 minutes, 10:05–11:00, following the W02 plan's Part C storyboard. The climate question walks down five scales, then Part C turns to where AI's knowledge comes from. Each discussion sits straight after the item it is about. Minutes are from the storyboard.
 
-41. Divider D ("Individual studio with your trio").
-42. P2: Challenge Statement: the problem in one sentence; who it matters to; the kinds of knowledge it needs, and at which scales; one thing AI probably knows about it and one it probably doesn't. About half a page, due before W3 with kit item 2.
-43. Studio Rhythm: alone 10 min, then trio feedback (about 6–7 min each); each partner names one scale or kind of knowledge the writer has missed.
+36. C1 Divider C, bridge line: "How does Singapore's heat affect the people who live here? And how much of the answer can AI see?"
+37. C2 Six Dimensions (1 min): wheel, Dim 2 highlighted; all six weigh the same.
+38. C3 The Climate Question (2 min): the W1 question in a box; a five-step ladder (global → regional → city → group → individual) with the arrow "the closer to people, the less AI can see".
+39. C4 Global (2 min): very well studied (temperature records, climate models, international assessment reports); a huge written record. Gauge: high. Image placeholder (`\textTBA`): the globe, or a world temperature map.
+40. C5 Regional: Southeast Asia (2 min): projections refined for the region and its monsoon; still published, but thinner and more in reports than on the open web. Gauge: medium-high. Image placeholder: a map of Southeast Asia and the monsoon.
+41. C6 City: Singapore (2 min): the urban heat island, HDB flats, air-con habits, shade and cool; cultural, social and tacit, specific to Singapore. Gauge: medium. Image placeholder: an HDB estate, a hawker centre or an urban heat map of Singapore.
+42. C7 Group: A Specific Group of Outdoor Workers (2 min): the general topic is in the literature, a specific group is not; where AI starts to go blind. Gauge: low. Image placeholder: outdoor workers in the sun.
+43. C8 Individual (2 min): one person's heat in time and place; no dataset has this. Gauge: near zero. Image placeholder: one person's day, a clock and a street.
+44. C9 Scales of Context: The Climate Question (2 min): the summary diagram, five scales, "more written down" to "less written down". Line: "Where AI goes blind is where your own evidence counts most."
+45. C10 Dim 2 Questions (2 min): the six questions, now asked about the climate question.
+46. C11 What AI Learned From, and What It Didn't (3 min): in broad terms only.
+47. C12 Running Out of Internet (3 min): `econ-w02-headline.png` beside a four-bullet outline in our own words (AI's leap came from mining the internet; appetite for text outgrowing the supply, the "data wall"; better-chosen data and paid licences; human feedback and synthetic data). `\sref{Economist2024Data}`.
+48. C13 Hitting the Data Wall (2 min): `econ-w02-data-wall-chart.png`; the estimated stock of human-written text against the size of training datasets; the catch (machine-made data works where winning is clear, games and maths; in health care or education, judging what is good still needs experts). Footline: "Source: Epoch AI, via The Economist (2024)".
+49. C14 Discussion: The Economist Article (12 min): the plan's four anchored questions, word for word; source line.
+50. C15 Polanyi's Paradox (3 min): two halves. Left, an image placeholder (light-grey framed box, about 45% width, `\textTBA`: "Image: from the Wikipedia article on Polanyi's paradox (instructor to supply)"), with a commented `\includegraphics{figures/polanyi.png}` ready to swap in. Right, "we know more than we can tell" and the question to the room: something you know how to do but couldn't write instructions for. `\sref{Autor2014}`.
+51. C16 The AI Scaling Problem (3 min): the whole `meyer-video-real-intelligence.png`, uncropped, with the link; four key points in plain words (AI can learn almost anything given millions of examples; so it can only learn what millions of examples exist for; much of what people know is never written down that many times; the rarer and more local the knowledge, the less AI has seen). No timeline or timestamps. `\sref{Meyer2025}`.
+52. C17 Discussion: The Meyer Video (12 min): the plan's four anchored questions, without timestamps (the moments are in the speaker note); source line. Part C ends here.
 
-## Close (frames 44–46)
+Each discussion has one frame, with no follow-ups block. In the Extras block, unprinted: A Southeast Asian Example (SEA-LION), the earlier Running Out of Internet and Meyer frames, the two earlier discussion frames, and "Asking AI vs Searching a Source" (the instructor demo, out of the plan).
 
-44. Before Next Week: P2 with kit item 2; *Prediction Machines* ch. 7–8 (presented in class); The Economist, "Does AI stop children from learning?" (discussed in Part C); the two friction clips (discussed in Part C); comments on each.
-45. Sources.
-46. Questions or Comments?
+## Part D: Your Competency Mix (Individual Studio, Trios) (frames 53–56)
+
+Following the W2 plan: every student's INTS101 competency snapshot is on eLearn before class.
+
+53. Divider D: "Your Competency Mix (Individual Studio, Trios)" (30 min).
+54. Read Your Snapshot (alone, 10 min): your two strongest and two thinnest areas; which courses put them there; one thing that surprised you.
+55. Talk It Through With Your Trio (20 min, about 6–7 min each): where your coursework is heading; one research direction it could support; partners name one gap and one way to fill it (a course, an internship, a project).
+56. Proposal Step 2: Your Competency Mix and Where It Points (about one page, due before W3; submit on eLearn): (1) your strongest and thinnest areas, and the surprise; (2) where your degree is heading: a working title for your major and the next courses you'd take; (3) one research direction this mix could support, and which track it points to; (4) one gap your trio named and your plan for it.
+
+The old "Proposal Step 2: Challenge Statement" divider and frame are in the Extras block, unprinted; the challenge-statement prompts now sit in W3's Proposal Step 3.
+
+## Close (frames 57–59)
+
+57. Before Next Week (one block): Proposal Step 2 due before W3 on eLearn; the W3 preparation: *Prediction Machines* ch. 7–8 (presented in class); The Economist, "Does AI stop children from learning?" (discussed in Part C); the two friction clips (discussed in Part C); comments on each.
+58. Sources.
+59. Questions or Comments?

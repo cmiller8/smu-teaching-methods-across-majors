@@ -16,12 +16,11 @@ What you bring: competencies, research cultures and human judgment
 
 **Two questions, two proposals.** Taught, with no in-class activity.
 
-- Where we are: P2 patterns across the class (no names; TODO once P2 is in); P3 due before W4; debate teams announced at the end of class; group studios start in W4.
+- Where we are: Proposal Step 2 patterns across the class (no names; TODO once Proposal Step 2 is in); Proposal Step 3 due before W4; debate teams announced at the end of class; group studios start in W4.
 - The two organising questions (CIS advising guide): the Research Track asks "What question is this student pursuing?" (built on disciplines, ending in a senior thesis); the Professional Track asks "What can this student do, for whom, and where is the evidence?" (built on competencies, ending in a capstone).
 - The two proposal formats: the senior thesis proposal (abstract 150, motivation 500, methodology 500, research plan) and the capstone proposal (executive summary 250, partner and industry summary 150, project description 500). The INTS101 proposal copies them, so it is a real first draft.
 - The job-description exercise (IM Build): choose one or two sectors you genuinely care about and save three to five real postings for roles you would apply for. We analyse them in W4.
-- Anchor plus accelerator: a domain (e.g. healthcare) plus a skill set (e.g. data analytics), set in a sector, a role and an industry problem. The fictional student's version (TODO: the persona is not written yet).
-- Kit item 3, done after class with P3: your chosen sectors and saved postings, and your anchor plus accelerator in one line.
+- Anchor plus accelerator: a domain (e.g. healthcare) plus a skill set (e.g. data analytics), set in a sector, a role and an industry problem. Alex Tan's version (the synthetic student from W2's Part A), paraphrased from the IM Build demo's advisor report (`im-build/examples/student-demo/04_im-build_advisor-report.html`): anchor, sustainable finance; primary accelerator, Data & Analytics; secondary accelerator, Sustainability & ESG.
 
 ## Part B: Research Culture and Methods
 
@@ -51,17 +50,19 @@ Discussion 2 (the Economist piece, about 15 min, from students' prepared comment
 
 - Prompt: "When does the struggle AI saves you also save you the learning?"
 - Follow-ups: "In a decision you'll face in your field, which part is prediction and which is judgment?" · "When should you push back on a confident prediction?" · Optional: "When did an AI answer last give you the feeling of knowing without the work?"
-- Takeaway: "Prediction is getting cheap; judgment, and the nerve to push back, is what stays yours."
 
 ## Part D: In-Class Studio
 
-**Draft research question (individual studio, peer trios).** Kinds of research questions (descriptive, explanatory, exploratory; what makes one answerable), then alone 8 min and trio pushback 17 min (about 5–6 min each): each partner must challenge one thing (is it answerable? is it scoped? who would care?), not just praise it. Submission: P3 (about half a page, due before W4, with kit item 3):
+**Draft research question (individual studio, peer trios).** Kinds of research questions (descriptive, explanatory, exploratory; what makes one answerable), then alone 8 min (reopen your INTS101 competency snapshot and Proposal Step 2, then draft Proposal Step 3) and trio pushback 17 min (about 5–6 min each): each partner must challenge one thing (is it answerable? is it scoped? who would care?), not just praise it. Submission: Proposal Step 3 (about half a page, due before W4 on eLearn):
 
-1. a draft research question;
-2. which track it fits (capstone or thesis), and why;
-3. the disciplines and competencies it needs;
-4. which research culture(s) it draws on;
-5. one way to design it, and one sampling choice.
+1. your research question;
+2. the problem it addresses, and who it matters to;
+3. the kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales;
+4. the competency areas you bring, and the disciplines it needs;
+5. which track it fits (capstone or thesis), and why;
+6. which research culture(s) it draws on; one way to design it, and one sampling choice.
+
+Items 2 and 3 fold in the challenge-statement prompts that used to be W2's Part D; W2 now ends with Proposal Step 2, "Your competency mix and where it points".
 
 **Debate teams (5 min).** Formed from the course competency evidence (IM Build), grouping students whose two strongest areas match, balanced by year. The team list goes on eLearn (names not on the slide); team size to be confirmed after add/drop (TODO). First group studio in W4. The motion template: "This house believes that by 2035, AI will change the work of a [job role] in Singapore beyond recognition", with seed roles for each team (TODO).
 
@@ -83,7 +84,6 @@ Discussion 2 (the Economist piece, about 15 min, from students' prepared comment
 ## Open Items
 
 - The Economist article's PDF text: the chart and one-line argument.
-- The fictional student for Part A's anchor plus accelerator.
 - The decision diagram: check the terms against *Prediction Machines* ch. 7; check the self-driving case against ch. 9 and 11.
 - The full Big Questions W13 "pushing forward, pushing back" text (only the first line is on the slide).
 - Preview both friction clips (length, language; the South Park clip may be crude) and note where to stop each.

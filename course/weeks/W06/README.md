@@ -24,7 +24,7 @@ Dimension 6: human connection and trust, the last before the debate (all six dim
 
 ## Part D: In-Class Studio
 
-**Group studio (debate teams).** Identify what AI couldn't do for your problem, and prepare both sides of the motion. Submission: G3.
+**Group studio (debate teams).** Identify what AI couldn't do for your problem, and prepare both sides of the motion. Submission: Team Log 3.
 
 ## Preparation
 

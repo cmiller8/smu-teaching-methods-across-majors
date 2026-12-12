@@ -24,7 +24,7 @@ Dimension 5: liability. What happens, and to whom, if this is wrong? Can anyone 
 
 ## Part D: In-Class Studio
 
-**Group studio (debate teams).** Verify what AI found against the sources. Submission: G2.
+**Group studio (debate teams).** Verify what AI found against the sources. Submission: Team Log 2.
 
 ## Preparation
 

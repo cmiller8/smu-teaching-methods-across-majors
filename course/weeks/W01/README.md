@@ -16,7 +16,7 @@ Why we're here: motivation, methods and human curiosity
 
 **Welcome and why the BIS.** What the Bachelor of Integrative Studies makes possible, why combining disciplines around your own interests is powerful, and the difference between intrinsic and extrinsic motivation. Includes course logistics.
 
-Start at the end (taught, no in-class activity): the senior thesis and the capstone side by side (length, supervision, final output, the CIS Colloquium's 30 minutes plus 30 minutes of questions); backward design (CIS advises settling the direction by the end of Year 2, where most of this class is); what IM Build is (a competency snapshot, an AI-assisted advising session, a Competency Map report), which Part A walks through by hand over the semester. Kit item 1, done after class with P1: your track (provisional), your final-year term, and the term you need to start planning.
+Start at the end (taught, no in-class activity): the senior thesis and the capstone side by side (length, supervision, final output, the CIS Colloquium's 30 minutes plus 30 minutes of questions); backward design (CIS advises settling the direction by the end of Year 2, where most of this class is); what IM Build is (a competency snapshot, an AI-assisted advising session, a Competency Map report), which Part A walks through by hand over the semester.
 
 ## Part B: Research Culture and Methods
 
@@ -32,7 +32,7 @@ Divider subtitle (the B–C link): "What AI knows is built from the evidence peo
 
 Dimension 1: emotional investment. What drives someone to pursue this at all, and which skills must they build themselves? This week's evidence is the curiosity video. Part C ends with a short disclosure of how AI was used to build the course, a model for the proposal's AI-use statement.
 
-Timing (deck frames): Part B is instruction only, frames 24–32, ending on 32. Part C: the story and the video 35–47, about 18 min; the discussion on 48, 15–20 min, straight after the video; then the close, 49–54, about 8 min (the craving pathway, the dimensions, the AI rules and how AI was used to build the course). Part C ends on 54; there is no separate Your Comments or Takeaway frame.
+Timing (deck frames): Part B is instruction only, frames 24–32, ending on 32. Part C: the story and the video 35–47, about 18 min; the discussion on 48, 15–20 min, straight after the video; then the close, 49–54, about 8 min (the craving pathway, the dimensions, the AI rules and how AI was used to build the course). Part C ends on 54; the discussion has one frame (48).
 
 Discussion (frame 48, "Open Questions from the Video"; W1's only discussion): four short, open questions; students choose any question and use their prepared comments.
 
@@ -43,14 +43,14 @@ Discussion (frame 48, "Open Questions from the Video"; W1's only discussion): fo
 
 ## Part D: In-Class Studio
 
-**Find your focus (individual studio, peer trios).** Form trios and start P1, "What are you curious about?":
+**Find your focus (individual studio, peer trios).** Form trios and start Proposal Step 1: What Are You Curious About?
 
 1. the courses you've taken so far and the ones you enjoyed most;
 2. a problem or question you'd explore even without a grade;
 3. what you want your individualised major to focus on (a working title is fine);
 4. one thing you're good at and one you want to get better at.
 
-About a page, due before W2. Submission: P1.
+About a page, due before W2. Ten minutes alone, then about 20 minutes of rotating trio feedback. Submission: Proposal Step 1, on eLearn.
 
 ## Preparation
 

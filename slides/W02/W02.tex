@@ -12,12 +12,14 @@ pdftitle={INTS101 Methods Across Majors -- Week 2: Fields of Knowledge: How Disc
 % Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
 % Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
 % Built from background-work/plans/W02_lesson_plan.md (snapshot 12 Dec 2026); frame list in
-% outline.md (46 frames); figures are logged in figures/SOURCES.md.
-% Part B (frames 10-25) is adapted from the instructor's INTS701 Week 2 lecture (27 Aug 2026),
+% outline.md (59 frames); figures are logged in figures/SOURCES.md.
+% Part A (frames 3-16) follows the plan's Part A table (Alex Tan, IM Build demo).
+% Part B (frames 19-34) is adapted from the instructor's INTS701 Week 2 lecture (27 Aug 2026),
 % slides S015-S030, with the original screenshots in their original places
 % (\origimage, \origtext and \origitem in ints101.sty map the PowerPoint positions).
-% Run sheet: A 9:00-9:20; B 9:20-10:05 (instruction, then the Economist discussion);
-% break 10:05-10:15; C 10:15-11:00 (instruction, then the Meyer video discussion);
+% Run sheet: A 9:00-9:25; B 9:25-9:55 (lecture, no discussion); break 9:55-10:05;
+% C 10:05-11:00 (storyboard C1-C17; the Economist discussion after the article, the Meyer
+% discussion after the video);
 % D 11:00-11:30. Citations print only in the footline (\sref and \srefnote add no markers).
 
 \newcommand{\weeklabel}{Week 2}
@@ -35,13 +37,54 @@ pdftitle={INTS101 Methods Across Majors -- Week 2: Fields of Knowledge: How Disc
   chip/.style={rounded corners=2pt, inner sep=2pt, font=\small\bfseries, text=white,
     minimum height=0.45cm}
 }
+% The four competency pillars, in the IM Build snapshot's own colours (from its CSS), so the
+% TikZ diagram (frame 10) matches the Alex Tan screenshots.
+\definecolor{pillarA}{HTML}{378ADD}% A Technical & Data Capabilities
+\definecolor{pillarB}{HTML}{BA7517}% B Business, Strategy & Brand
+\definecolor{pillarC}{HTML}{E24B4A}% C People, Policy & Organisation
+\definecolor{pillarD}{HTML}{1D9E75}% D Sustainability & ESG
+% Credit for the Alex Tan screenshots and figures (frames 6-14)
+\newcommand{\alexsrc}{\srefnote{IM Build student demo: Alex Tan, a synthetic student (no real student's data)}}
 % Lead line under a frame title: \lead{<text>}
 \newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
-% The W1 question, boxed (frames 9 and 35): \heatquestion
+% The W1 question, boxed (frames 18, 38 and 44): \heatquestion
 \newcommand{\heatquestion}{\begin{tikzpicture}
   \node[card, text width=12cm, font=\normalsize\bfseries, fill=gray!12]
     {How does Singapore's hot, humid climate affect the people who live here?};
 \end{tikzpicture}}
+
+% "How much can AI see?" gauge (Part C, C4-C8): \aigauge{<fill 0-1>}{<level>}
+\newcommand{\aigauge}[2]{\begin{tikzpicture}
+  \node[anchor=south west, font=\small\bfseries, inner sep=0pt] at (0,0.62) {How much can AI see?};
+  \fill[DarkGray] (0,0) rectangle (#1*4,0.42);
+  \draw[DarkGray, line width=0.6pt] (0,0) rectangle (4,0.42);
+  \foreach \t in {1,2,3}{\draw[LightGray, line width=0.4pt] (\t,0) -- (\t,0.42);}
+  \node[anchor=west, font=\small\bfseries] at (4.15,0.21) {#2\vphantom{Mgh}};
+\end{tikzpicture}}
+% One scale of the climate question (C4-C8), all in the same layout:
+% \scaleframe{<title>}{<\item lines>}{<image description>}{<gauge fill 0-1>}{<gauge level>}{<step 1-5>}
+\newcommand{\scaleframe}[6]{%
+\begin{frame}[t]
+\frametitle{#1\vphantom{Igp}}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{minipage}[t][5.9cm]{\linewidth}
+{\small\color{DarkGray} Scale #6 of 5\par}
+\begin{itemize}\setstretch{1.05}
+#2
+\end{itemize}
+\vfill
+\aigauge{#4}{#5}
+\end{minipage}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}
+  \draw[DarkGray, dashed, line width=0.6pt, fill=gray!6] (0,0) rectangle (6.9,5.9);
+  \node[text width=6cm, align=center, font=\small] at (3.45,2.95) {\textTBA{#3}};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}}
 
 \begin{document}
 
@@ -60,46 +103,886 @@ What I assume you have already done:
 \medskip
 What I would like to cover today (times approximate):
 \begin{itemize}
-\agendaitem{partA}{Your Courses as Evidence -- 20 min}
-\agendaitem{partB}{Research Cultures (1): Fields of Knowledge and How They Differ -- 45 min}
+\agendaitem{partA}{Your Competency Mix -- 25 min}
+\agendaitem{partB}{Research Cultures (1): Fields of Knowledge and How They Differ -- 30 min}
 \agendaitem{breakgray}{Break -- 10 min}
-\agendaitem{partC}{What AI Has Seen -- 45 min}
-\agendaitem{partD}{Challenge Statement (Individual, With Your Trio) -- 30 min}
+\agendaitem{partC}{What AI Has Seen -- 55 min}
+\agendaitem{partD}{Your Competency Mix (Individual Studio, Trios) -- 30 min}
 \end{itemize}
-\note{Before 9:00. Two discussions today: the Economist article at the end of Part B, and the Meyer video at the end of Part C. P2 is due before W3.}
+\note{Before 9:00. Two discussions today, both in Part C, each straight after its item: the Economist article first, then the Meyer video. Part B is a lecture. Proposal Step 2 is due before W3.}
 \end{frame}
 
 % =========================================================== Part A
-% Taught, with no in-class activity: kit item 2 is done after class with P2.
+% Your Competency Mix: taught, about 25 min (9:00-9:25), no in-class activity.
+% Worked example: Alex Tan, a synthetic student from the IM Build demo (im-build repository,
+% examples/student-demo/IM-Build_Step-1_Read-Your-Competency-Snapshot_Alex-Tan.html).
+% The demo calls his 19 courses "completed"; for Alex we count this term's courses too.
+% Keep the word "completed" off the slides (the screenshots are cropped to avoid it).
 % ---- 3. Divider A ----
-\partslide{A}{Your Courses as Evidence}{20 min}
+\partslide{A}{Your Competency Mix}{25 min}
 
-% ---- 4. Where we are ----
-%% TODO: one line of P1 patterns across the class (no names) once P1 is in.
+% ---- 4. Where we are (Proposal Steps 1-3 only) ----
 \begin{frame}
 \frametitle{Where We Are}
 \centering
 \vfill
 \begin{tikzpicture}[x=4.3cm]
-  \foreach \i/\w/\sub/\kit/\c in {0/W1/P1/{Kit item 1: your track, final-year term and planning term}/indiv!45,
-                                  1/W2/P2/{Kit item 2: your courses in themes}/indiv,
-                                  2/W3/P3/{Kit item 3: job postings, anchor plus accelerator}/indiv!45}{
+  \foreach \i/\w/\sub/\what/\c in {0/W1/{Proposal Step 1}/{What are you curious about?}/indiv!45,
+                                   1/W2/{Proposal Step 2}/{Your competency mix and where it points}/indiv,
+                                   2/W3/{Proposal Step 3}/{Draft research question}/indiv!45}{
     \node[draw=DarkGray, fill=gray!12, font=\small\bfseries, minimum width=3.9cm, minimum height=0.55cm] at (\i,1.2) {\w};
     \node[chip, fill=\c, minimum width=3.9cm] at (\i,0.45) {\sub};
-    \node[anchor=north, text width=3.7cm, align=center, font=\small] at (\i,0) {\kit};
+    \node[anchor=north, text width=3.7cm, align=center, font=\small] at (\i,0) {\what};
   }
   \node[font=\small\bfseries, text=indiv] at (1,1.85) {This week};
 \end{tikzpicture}
 \vfill
 \raggedright
 \begin{itemize}
-\item \textbf{P2 due before W3}: your challenge statement (Part D)
-\item \textbf{Kit item 2}, with P2: your courses in themes, each with the discipline it brings and one line in industry language
+\item \textbf{Proposal Step 2 due before W3}: your competency mix and where it points (Part D)
+\item \textbf{From Proposal Step 1}: \textTBA{One line of patterns across the class}
 \end{itemize}
-\note{Part A, 9:00--9:20. About two minutes. P1 feedback in one line: patterns across the class, no names (TODO once P1 is in). This week's practical step is the competency snapshot; the kit item is done after class with P2, not in class.}
+\note{Part A, 9:00--9:25. About a minute. Proposal Step 1 feedback in one line: patterns across the class, no names (TODO once it is in). Proposal Step 2 is due before W3.}
 \end{frame}
 
-% ---- 5. What question are you pursuing? (CIS advising guide, 2026, paraphrased) ----
+% ---- 5. Your proposal starts from your competency mix (CIS advising guide, 2026, paraphrased) ----
+\begin{frame}
+\frametitle{Your Proposal Starts From Your Competency Mix}
+\lead{Your capstone or thesis proposal is built around the mix of competencies your courses and path give you}
+\centering
+\vfill
+\begin{tikzpicture}[tq/.style={card, text width=9.4cm, minimum height=1.3cm, font=\large\bfseries},
+                    tl/.style={card, text width=3.2cm, minimum height=1.3cm, font=\normalsize\bfseries}]
+  \node[tl, fill=gray!32] (r) at (0,1.6) {Research Track};
+  \node[tq, fill=white, anchor=west] at ([xshift=2mm]r.east) {``What question is this student pursuing?''};
+  \node[tl, fill=gray!18] (p) at (0,0) {Professional Track};
+  \node[tq, fill=white, anchor=west] at ([xshift=2mm]p.east) {``What can this student do, for whom, and where is the evidence?''};
+\end{tikzpicture}
+\vfill
+\raggedright
+{\small\color{DarkGray} Either way, the evidence starts with your courses\par}
+\srefnote{CIS Professional Track Competencies Advising Guide, 2026 (paraphrased)}
+\note{Part A. About two minutes. CIS frames each track around one organising question. Research Track: what question is this student pursuing? Professional Track: what can this student do, for whom, and where is the evidence? Either way, your proposal is built around the mix of competencies your courses (and later your internships) give you. W3 shows the two proposal formats.}
+\end{frame}
+
+% ---- 6. Every course has a competency list ----
+\begin{frame}
+\frametitle{Every Course Has a Competency List}
+\begin{itemize}
+\item Each SMU course lists official competencies
+\item Its instructor sets them in the course outline
+\item That list is the raw evidence for your competency mix
+\end{itemize}
+\vfill
+\centering
+\oldincludegraphics[width=0.72\textwidth]{figures/alex-course-dsa201.png}
+\par\smallskip
+{\small\color{DarkGray} One course, three competencies\par}
+\vfill
+\alexsrc
+\note{Part A. About two minutes. Every SMU course lists its official competencies, set by the instructor in the course outline. Example: DSA201 Data Analytics gives data analysis, data storytelling and data visualisation. Those lists are the evidence the rest of Part A adds up.}
+\end{frame}
+
+% ---- 7. Meet Alex Tan ----
+\begin{frame}
+\frametitle{Meet Alex Tan}
+\centering
+\oldincludegraphics[width=\textwidth]{figures/alex-snapshot-header.png}
+\par\medskip
+\raggedright
+\begin{itemize}
+\item A synthetic student from the IM Build demo: no real student's data
+\item Year 2, and finishing it
+\item 19 courses, including the ones he is taking this term
+\item We follow his courses, competencies, scores and evidence profile
+\end{itemize}
+\alexsrc
+\note{Part A. About two minutes. Alex Tan is fully synthetic, from the IM Build demo. He is in Year 2 and finishing it. Note: the IM Build demo calls his 19 courses ``completed'' courses; for Alex we count this term's courses too, so the 19 include the ones he is taking now. Keep the word off the slides.}
+\end{frame}
+
+% ---- 8. A few courses and their competencies (typeset from the demo's course list) ----
+\begin{frame}
+\frametitle{A Few Courses and Their Competencies}
+\lead{Four of Alex's 19 courses}
+\centering
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}>{\bfseries}l>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+\textbf{Code} & \textbf{Course} & \textbf{Competencies} \\
+\midrule
+COR-STAT1202 & Introductory Statistics & Statistical analysis, data analytics \\
+FNCE101 & Principles of Finance & Financial analysis, valuation \\
+ESG201 & ESG and Sustainable Business & Sustainability reporting, ESG analysis \\
+LGST101 & Business Law & Regulatory compliance \\
+\bottomrule
+\end{tabular}\par}
+\alexsrc
+\note{Part A. About two minutes. Four courses from different schools, each with its own competency list. Ask: which of these would an employer recognise first?}
+\end{frame}
+
+% ---- 9. All 19 courses together (two crops of the demo's course list) ----
+\begin{frame}
+\frametitle{All 19 Courses Together}
+\centering
+\oldincludegraphics[height=0.86\textheight]{figures/alex-course-list-1.png}\hspace{6mm}%
+\oldincludegraphics[height=0.86\textheight]{figures/alex-course-list-2.png}
+\alexsrc
+\note{Part A. About two minutes. All 19 of Alex's courses, each with its competencies: the evidence adds up. Note: the IM Build demo labels this list ``completed'' courses; for Alex we count this term's courses too. Both crops leave that word out; keep it that way.}
+\end{frame}
+
+% ---- 10. Seven competency areas, four pillars (TikZ, in the snapshot's colours) ----
+\begin{frame}
+\frametitle{Seven Competency Areas, Four Pillars}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.25cm,
+    pil/.style={rounded corners=2pt, text=white, font=\small\bfseries, text width=2.95cm,
+      align=center, minimum height=1.15cm, inner sep=3pt},
+    area/.style={rounded corners=2pt, line width=0.8pt, font=\small, text width=2.95cm,
+      align=center, minimum height=0.95cm, inner sep=3pt}]
+  \foreach \i/\c/\p in {0/pillarA/{A\\Technical \& Data Capabilities},
+                        1/pillarB/{B\\Business, Strategy \& Brand},
+                        2/pillarC/{C\\People, Policy \& Organisation},
+                        3/pillarD/{D\\Sustainability \& ESG}}{
+    \node[pil, fill=\c] at (\i,0) {\p};}
+  \foreach \i/\y/\c/\a in {0/-1.25/pillarA/{1\quad Technology \& Digital},
+                           0/-2.35/pillarA/{2\quad Data \& Analytics},
+                           1/-1.25/pillarB/{3\quad Business, Finance \& Strategy},
+                           1/-2.35/pillarB/{4\quad Marketing \& Communications},
+                           2/-1.25/pillarC/{5\quad People, Policy \& Organisation},
+                           3/-1.25/pillarD/{6\quad Sustainability \& ESG},
+                           3/-2.35/pillarD/{7\quad Law, Compliance \& Ethics}}{
+    \node[area, draw=\c, fill=\c!12] at (\i,\y) {\a};}
+  \node[font=\small\bfseries, text=DarkGray, anchor=east] at (-0.55,0) {Pillars};
+  \node[font=\small\bfseries, text=DarkGray, anchor=east] at (-0.55,-1.8) {Areas};
+\end{tikzpicture}
+\vfill
+\raggedright
+{\small\color{DarkGray} Methods count across all areas and are not scored; critical core skills sit apart\par}
+\alexsrc
+\note{Part A. About three minutes. SMU's course competencies roll up into seven competency areas, grouped into four pillars, in the same colours as Alex's snapshot. Research and analytical methods support every area, so they are listed but not scored; critical core skills (the transferable skills) are shown separately.}
+\end{frame}
+
+% ---- 11. Alex's seven areas (snapshot table; optional) ----
+%% OPTIONAL: drop this frame if Part A runs long; nothing else refers to it.
+\imageframe[Alex's Seven Areas]{alex-seven-area-scores.png}{\alexsrc}
+\note{Part A. Optional, about a minute. The same seven areas and four pillars for Alex: the courses behind each area and the raw count of competencies. The scores are explained on the next frame.}
+
+% ---- 12. Alex's competency scores ----
+\begin{frame}
+\frametitle{Alex's Competency Scores}
+\centering
+\oldincludegraphics[width=0.78\textwidth]{figures/alex-radar-scores.png}
+\par\medskip
+\raggedright
+{\small\setstretch{1.1}
+\textbf{Score} = competencies per course $\div$ the rate reached by the top 10\% of the cohort $\times$ 10\par
+\textbf{Data \& Analytics:} $12 \div 19 = 0.632$;\quad $0.632 \div 0.720 \times 10 \approx 8.77 \rightarrow 9$\par}
+\smallskip
+\al{Scores compare you with peers; they are not grades.}
+\alexsrc
+\note{Part A. About three minutes. Each score counts the distinct competencies in an area, divides by the number of courses (19 for Alex), then compares that rate with the rate reached by the top 10\% of the cohort, times 10. Worked example, Data \& Analytics: 12 competencies over 19 courses is 0.632 per course; the cohort reference is 0.720, so 8.77, which rounds to 9. Because it is per course, taking more courses does not by itself raise a score. Note: the IM Build demo divides by ``completed'' courses; for Alex we count this term's courses too. The full table is on the next frame.}
+\end{frame}
+
+% ---- 13. How Alex's scores are calculated (the plan's 9b; moved in from the backup frame) ----
+\imageframe[How Alex's Scores Are Calculated]{alex-score-table.png}{\alexsrc}
+\note{Part A. About two minutes. The full score table, area by area, so students can trace the worked example on the previous frame to every row before they read their own snapshot in Part D. Each row: competencies in the area, the per-course rate (divided by 19), the cohort reference (the rate reached by the top 10\% of the cohort), the rate divided by the reference times 10, and the rounded score. Note: the IM Build demo divides by ``completed'' courses; for Alex we count this term's courses too.}
+
+% ---- 14. Alex's evidence profile ----
+\begin{frame}
+\frametitle{Alex's Evidence Profile}
+\centering
+\oldincludegraphics[width=\textwidth]{figures/alex-pillar-bar.png}
+\par\bigskip
+\raggedright
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}
+\textbf{Strongest}
+\begin{itemize}
+\item Data \& Analytics (9)
+\item Sustainability \& ESG (8)
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Thinnest}
+\begin{itemize}
+\item People, Policy \& Organisation (5)
+\item Marketing \& Communications (4)
+\end{itemize}
+\end{column}
+\end{columns}
+\medskip
+Pillar shares: A 33\%, B 33\%, C 18\%, D 16\% of his competency evidence
+\alexsrc
+\note{Part A. About two minutes. Where Alex's evidence is strongest (Data \& Analytics 9, Sustainability \& ESG 8) and thinnest (People, Policy \& Organisation 5, Marketing \& Communications 4). The bar shows each pillar's share of his observed competency evidence: 33, 33, 18 and 16\%. Ask: if Alex wanted a role in sustainable finance, which gap matters?}
+\end{frame}
+
+% ---- 15. Why it matters, year by year ----
+\begin{frame}
+\frametitle{Why It Matters, Year by Year}
+\centering
+\vfill
+\begin{tikzpicture}[yr/.style={card, text width=6.1cm, minimum height=0.9cm, font=\normalsize\bfseries},
+                    dt/.style={anchor=north, text width=6.1cm, align=left, font=\normalsize}]
+  \node[yr, fill=gray!18] (a) at (0,0) {Years 2--3: Plan Your Competency Mix};
+  \node[yr, fill=gray!32] (b) at (7.1,0) {Years 3--4: Use It to Position Yourself for Work};
+  \draw[arrow] (a) -- (b);
+  \node[dt] at (0,-0.75) {The courses, internships and capstone or thesis that fill it out};
+  \node[dt] at (7.1,-0.75) {Job descriptions, STAR stories and proof clauses, coming in W4--6 and W10};
+\end{tikzpicture}
+\vfill
+\note{Part A. About two minutes. In Years 2--3 the snapshot helps you plan your competency mix: which courses, internships and capstone or thesis fill out the thin areas. In Years 3--4 you use it to position yourself for work: job descriptions, STAR stories and proof clauses, which come in W4--6 and W10.}
+\end{frame}
+
+% ---- 16. Your own snapshot ----
+%% TODO: decide whether students' own INTS101 snapshots also count this term's courses (W02 plan, open item).
+\begin{frame}
+\frametitle{Your Own Snapshot}
+\lead{Each of you has your own INTS101 competency snapshot on eLearn, released before class}
+\begin{itemize}
+\item Your courses
+\item Their competencies
+\item Your scores, compared with this class
+\item Your evidence profile
+\end{itemize}
+\vfill
+\al{You'll open it in Part D today.}
+\vfill
+\note{Part A, by 9:25. About a minute. Each student's snapshot is released individually on eLearn before class, with the same parts as Alex's: courses, competencies, scores compared with this class (not a wider cohort), and the evidence profile. Students open it in today's Part D studio and write Proposal Step 2 from it.}
+\end{frame}
+
+% =========================================================== Part B
+% Adapted from INTS701 W2 (27 Aug 2026), S015-S030. Positions in \origimage, \origtext and
+% \origitem are the original slide's (% of width and height, from the .pptx and the PDF).
+% Footline: S017-S019 SciVal Topics page; S020-S029 SciVal; S015, S016 and S030 none.
+% Lecture, about 30 min (frames 18-34); no discussion in Part B this week.
+
+% ---- 17. Divider B ----
+\partslide{B}{Research Cultures (1): Fields of Knowledge and How They Differ}{30 min}
+
+% ---- 18. Our context: cities (new) ----
+\begin{frame}
+\frametitle{Our Context: Cities}
+\vfill
+{\large\setstretch{1.2}
+Research cultures are easiest to see side by side on a shared subject.\par
+\bigskip
+For the next two weeks, that subject is cities:\par
+\begin{itemize}
+\item This week: how fields of knowledge differ
+\item Next week: how they study one urban problem, heat
+\end{itemize}}
+\vfill
+\centering
+\heatquestion
+\vfill
+\note{Part B, 9:25--9:55. About a minute. Cities are the lens, not the topic: every family of fields studies cities, which makes them a good shared context for comparing research cultures. The W1 question comes back as the reminder; next week narrows the context to heat.}
+\end{frame}
+
+% ---- 19. What is a city? (S015) ----
+\begin{frame}
+\frametitle{What Is a City? Why Do We Study It?}
+{\large
+\origtext{5.1}{17.9}{92}{A city is a \textbf{spatial} context with a relatively high density of people}
+\origtext{5.1}{28.5}{92}{A city is a \textbf{collection of indoor and outdoor environments}}
+\origtext{5.1}{39.0}{92}{A city is a \textbf{set of architectural and planning philosophies}}
+\origtext{5.1}{49.4}{92}{A city is a \textbf{concentration of economic activities}}
+\origtext{5.1}{59.9}{92}{A city has \textbf{specific cultural/human behaviours and histories}}
+\origtext{5.1}{70.3}{92}{A city is a \textbf{concentration of policies and systems} to support people}
+\origtext{5.1}{80.8}{92}{A city is a set of \textbf{environments that impact human health}}
+\origtext{5.1}{90.5}{92}{What else?}}
+\end{frame}
+
+% ---- 20. Who is involved? (S016) ----
+\begin{frame}
+\frametitle{Who Is Involved in the Analysis of Cities?}
+{\large
+\origtext{5.1}{17.9}{92}{Philosophers and Theorists}
+\origtext{5.1}{28.5}{92}{Urban Planners and Analysts}
+\origtext{5.1}{39.0}{92}{Architects, Engineers, Material Scientists, Project Managers}
+\origtext{5.1}{49.4}{92}{Economists, Accountants, Business Leaders, Financial Analysts}
+\origtext{5.1}{59.9}{92}{Social Scientists, Sociologists, Historians, Theologians}
+\origtext{5.1}{70.3}{92}{Public Policy, Political Science, Lawyers}
+\origtext{5.1}{80.8}{92}{Public Health, Medicine}
+\origtext{5.1}{90.5}{92}{What else?}}
+\end{frame}
+
+% ---- 21. Fields of academia (S017) ----
+\begin{frame}
+\frametitle{Let's Start Talking About Fields of Academia}
+\origbox{3.4}{19.4}{93.2}{64.8}{\makebox[\origw][c]{%
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-topics-overview.png}\rlap{\sref{ElsevierSciValTopics}}}}
+\end{frame}
+
+% ---- 22. SciVal Topics (S018; Elsevier's definition paraphrased, not pasted) ----
+\begin{frame}
+\frametitle{SciVal Topics}
+\origtext{7.2}{19.2}{80}{\large\setstretch{1.25}%
+A \textbf{Topic} is a cluster of publications that share an intellectual interest, found through direct citations between papers.
+Together, Topics represent research fields worldwide.
+They can be large or small, new or old, growing or shrinking, and they change as fields evolve.
+Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref{ElsevierSciValTopics}}
+\end{frame}
+
+% ---- 23. Topic-generation methodology (S019) ----
+\begin{frame}
+\frametitle{Topic-Generation Methodology}
+\origbox{12.3}{17.3}{71.8}{73.8}{\makebox[\origw][c]{%
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-topic-methodology.png}\rlap{\sref{ElsevierSciValTopics}}}}
+\end{frame}
+
+% ---- 24. Topic clusters at SMU (S020) ----
+% The two legend halves start at the top of the slide, beside the title, as in the original.
+\begin{frame}
+\frametitle{Topic Clusters at SMU}
+\origimage{4.4}{15.5}{44.4}{78.9}{scival-smu-topic-wheel.png}
+\origimage{52.9}{1.9}{33.7}{48.6}{scival-legend-a.png}
+\origbox{52.8}{50.1}{33.4}{44.3}{\makebox[\origw][c]{%
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
+\end{frame}
+
+% ---- 25. Topic clusters at NUS (S021) ----
+\begin{frame}
+\frametitle{Topic Clusters at NUS}
+\origimage{4.4}{15.4}{44.8}{77.0}{scival-nus-topic-wheel.png}
+\origimage{52.9}{1.9}{33.7}{48.6}{scival-legend-a.png}
+\origbox{52.8}{50.1}{33.4}{44.3}{\makebox[\origw][c]{%
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
+\end{frame}
+
+% ---- 26. SMU vs NUS (S022; captions added under each wheel) ----
+\begin{frame}
+\frametitle{SMU vs NUS}
+\origbox{4.5}{15.7}{44.4}{72}{\parbox{\origw}{\centering
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-smu-topic-wheel.png}\\[1mm]
+  {\small\bfseries SMU}}}
+\origbox{47.9}{15.7}{46.7}{72}{\parbox{\origw}{\centering
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-nus-topic-wheel.png}\\[1mm]
+  {\small\bfseries NUS}\sref{ElsevierSciVal}}}
+\end{frame}
+
+% ---- 27. CIS topic clusters (S023) ----
+\begin{frame}
+\frametitle{CIS Topic Clusters}
+\origimage{4.0}{17.0}{46.0}{75.9}{scival-cis-topic-wheel.png}
+\origimage{52.9}{1.9}{33.7}{48.6}{scival-legend-a.png}
+\origbox{52.8}{50.1}{33.4}{44.3}{\makebox[\origw][c]{%
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
+\end{frame}
+
+% ---- 28. SciVal drill-down (S024) ----
+\begin{frame}
+\frametitle{SciVal Platform: Topic Cluster Drill-Down}
+\origimage{3.7}{15.4}{94.6}{29.2}{scival-drilldown-header.png}
+\origimage{8.3}{46.6}{31.9}{39.7}{scival-drilldown-wheel.png}
+\origbox{33.6}{49.7}{60.2}{41.4}{\makebox[\origw][c]{%
+  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-drilldown-table.png}\rlap{\sref{ElsevierSciVal}}}}
+\end{frame}
+
+% ---- 29. Categories of academic fields (S025) ----
+% The original framed four groups of the legend in thin red boxes; here each group is its
+% own crop in its own red frame. MULT (multidisciplinary) sits unboxed under the right
+% column, trimmed from the bottom of scival-legend-b.png (rows 580-632 of 632 px; 144 dpi).
+\newcommand{\legendbox}[1]{{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.8pt}%
+  \fcolorbox{red}{white}{\includegraphics[width=\dimexpr\origw-2pt-1.6pt\relax]{figures/#1}}}}
+\begin{frame}
+\frametitle{Categories of Academic Fields}
+\origbox{5.1}{19.4}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
+  \legendbox{scival-legend-physical-systems.png}\par\nointerlineskip
+  \legendbox{scival-legend-natural-world.png}}}
+\origbox{52.1}{20.7}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
+  \legendbox{scival-legend-human-health.png}\par\nointerlineskip
+  \legendbox{scival-legend-human-behavior.png}\par\nointerlineskip
+  \hspace*{1.8pt}\includegraphics[width=\dimexpr\origw-3.6pt\relax, trim=0 0 0 290bp, clip]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
+\end{frame}
+
+% ---- 30. Physical systems (S026) ----
+\begin{frame}
+\frametitle{Physical Systems}
+\origbox{5.1}{17.3}{44.5}{36.9}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-physical-systems.png}\par\sref{ElsevierSciVal}}}
+{\large\setstretch{1.15}
+\origtext{40.3}{17.6}{57}{Typical Data/Methods (Field-Based):}
+\origitem{40.3}{26.3}{57}{Fixed Temporal (System Sensor Data)}
+\origitem{40.3}{34.9}{57}{Geospatial/Spatial (BIM/BEM/GIS)}
+\origitem{40.3}{42.9}{54}{Simulation-based synthetic data and machine learning}
+\origtext{5.1}{59.1}{40}{General Goals:}
+\origitem{6.2}{66.7}{88}{\textbf{Optimise} the systems and physical constructions of the built environment toward efficient, effective, safe, healthy, etc.}
+\origitem{6.2}{80.8}{88}{\textbf{Model} these elements using data-driven models to support automation and often decision-support}}
+\end{frame}
+
+% ---- 31. Natural world (S027) ----
+\begin{frame}
+\frametitle{Natural World}
+\origbox{5.1}{24.3}{34.1}{20.6}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-natural-world.png}\par\sref{ElsevierSciVal}}}
+{\large\setstretch{1.15}
+\origtext{42.0}{17.8}{55}{Typical Data/Methods:}
+\origitem{42.0}{26.5}{55}{Fixed Temporal (System Sensor Data)}
+\origitem{42.0}{35.0}{55}{Geospatial/Spatial (GIS)}
+\origitem{42.0}{43.1}{55}{A lot of lab-based research also!}
+\origtext{5.1}{59.1}{40}{General Goals:}
+\origitem{6.2}{66.7}{90}{\textbf{Characterise} the \emph{natural world} and use that evidence to support the understanding and detection of anything \emph{bad}}
+\origitem{6.2}{80.8}{88}{\textbf{Predict} how these characterisations will continue and speculate/test ways to mitigate anything \emph{bad}}}
+\end{frame}
+
+% ---- 32. Human health (S028) ----
+\begin{frame}
+\frametitle{Human Health}
+\origbox{5.1}{23.4}{34.9}{21.5}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-human-health.png}\par\sref{ElsevierSciVal}}}
+{\large\setstretch{1.15}
+\origtext{43.0}{17.8}{54}{Typical Data/Methods:}
+\origitem{43.0}{26.5}{54}{Lab-based (maybe the biggest one\ldots)}
+\origitem{43.0}{35.0}{54}{Clinical research (unique here)}
+\origitem{43.0}{43.1}{54}{Often field-based in the city context}
+\origtext{5.1}{52.2}{40}{General Goals:}
+\origitem{6.2}{59.7}{88}{\textbf{Characterise} the \emph{health of humans} and use that evidence to support the understanding and detection of anything \emph{bad}}
+\origitem{6.2}{73.9}{88}{\textbf{Test/Validate} interventions to treat anything \emph{bad}, usually using expensive \emph{gold standard} methods}}
+\end{frame}
+
+% ---- 33. Human behaviour (S029) ----
+\begin{frame}
+\frametitle{Human Behaviour}
+\origbox{5.1}{22.9}{38.2}{23.4}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-human-behavior.png}\par\sref{ElsevierSciVal}}}
+{\large\setstretch{1.15}
+\origtext{43.0}{17.8}{54}{Typical Data/Methods:}
+\origitem{43.0}{26.5}{54}{Surveys and Interviews}
+\origitem{43.0}{35.0}{54}{Money-related data!}
+\origitem{43.0}{43.1}{54}{Often field-based in the city context}
+\origtext{5.1}{52.2}{40}{General Goals:}
+\origitem{6.2}{59.7}{90}{\textbf{Characterise} the \emph{behaviour of humans} and use that evidence to support the understanding and detection of anything \emph{bad}}
+\origitem{6.2}{75.2}{88}{\textbf{Predict} how these characterisations will continue and speculate/test ways to mitigate anything \emph{bad}}}
+\end{frame}
+
+%% OPTIONAL: frame 34 can be dropped without renumbering anything else in Part B's content.
+% ---- 34. Comparing the big-picture verbs (S030) ----
+\begin{frame}
+\frametitle{Comparing the Big-Picture Verbs}
+{\large
+\origtext{6.8}{21.1}{90}{\textbf{Important note: these are gross simplifications and my opinions}}
+\origtext{6.8}{30.6}{90}{Physical Systems -- \textbf{OPTIMISE} and \textbf{MODEL}}
+\origtext{6.8}{41.1}{90}{Natural World -- \textbf{CHARACTERISE} and \textbf{PREDICT}}
+\origtext{6.8}{51.7}{90}{Human Health -- \textbf{CHARACTERISE} and \textbf{TEST/VALIDATE}}
+\origtext{6.8}{62.2}{90}{Human Behaviour -- \textbf{CHARACTERISE} and \textbf{PREDICT}}
+\origtext{6.8}{72.9}{90}{\textbf{What's your opinion/perspective?}}}
+\end{frame}
+
+% ---- 35. Break ----
+\breakslide{10 min}
+
+% =========================================================== Part C
+% Storyboard C1-C17 (W02 plan, refreshed 12 Dec 2026), about 55 min, 10:05-11:00. The climate
+% question walked down five scales (C3-C9), then where AI's knowledge comes from (C10-C13) and the
+% Economist discussion (C14), then Polanyi and the Meyer video (C15-C16) and its discussion (C17).
+% Each discussion sits straight after the item it is about.
+% ---- 36. C1 Divider C ----
+\partslide[][How does Singapore's heat affect the people who live here? And how much of the answer can AI see?]{C}{What AI Has Seen}{55 min}
+\note{Part C, 10:05--11:00. Read the bridge line. We start from a question everyone in the room lives with and walk it down five scales; at each step, ask how much AI can see.}
+
+% ---- 37. C2 Six dimensions (Dim 2 highlighted; all six weigh the same) ----
+\begin{frame}
+\frametitle{Six Dimensions}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\centering
+\dimwheel[0.8]{2}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{itemize}
+\item One a week, W1--6
+\item All six weigh the same
+\item All six in the W7 debate
+\item Today: \dimtag{2}{\dimname{2}}
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part C. About a minute. Last week: Dim 1, emotional investment. Today: Dim 2, scales of context: at what scale does a question live, and how much of that context has been written down for AI to learn from?}
+\end{frame}
+
+% ---- 38. C3 The climate question: five scales as a ladder ----
+\begin{frame}
+\frametitle{The Climate Question}
+\centering
+\heatquestion
+
+\medskip
+\begin{tikzpicture}[x=1cm, y=1cm,
+    rung/.style={draw=DarkGray, fill=gray!14, rounded corners=2pt, minimum width=2.6cm,
+      minimum height=0.62cm, font=\small\bfseries}]
+  \foreach \i/\s in {0/Global, 1/Regional, 2/City, 3/Group, 4/Individual}{
+    \node[rung] at (\i*2.35, -\i*0.72) {\s};}
+  \draw[-{Stealth[length=2.5mm]}, line width=1pt, DarkGray] (-0.4,-1.05) -- (8.0,-3.65);
+  \node[anchor=north east, font=\small, text=DarkGray, text width=4.6cm, align=left] at (3.9,-2.05)
+    {The closer to people, the less AI can see};
+\end{tikzpicture}
+\note{Part C. About two minutes. The W1 question, walked down five scales: global, regional, city, group, individual. At each step the context gets tighter and the written record gets thinner, so what AI can see shrinks. The next five frames take one step each.}
+\end{frame}
+
+% ---- 39. C4 Global ----
+\scaleframe{Global}{%
+  \item Singapore's place in the global climate is very well studied
+  \item Global temperature records, climate models, international assessment reports
+  \item A huge written record: AI can piece much of it together}%
+  {Image: the globe, or a world temperature map}{0.92}{High}{1}
+\note{Part C. About two minutes. The global scale is where the written record is largest, so this is where AI can see most.}
+
+% ---- 40. C5 Regional: Southeast Asia ----
+\scaleframe{Regional: Southeast Asia}{%
+  \item The context tightens: climate projections refined for the region and its monsoon
+  \item Still published, and still in what models learn from
+  \item But thinner, and more of it sits in reports than on the open web}%
+  {Image: a map of Southeast Asia and the monsoon}{0.72}{Medium-high}{2}
+\note{Part C. About two minutes. Regional projections exist and are published, but there is less of them, and more sits in reports than on the open web.}
+
+% ---- 41. C6 City: Singapore ----
+\scaleframe{City: Singapore}{%
+  \item Tighter again: the urban heat island, HDB flats, air-con habits, moving between shade and cool
+  \item Much of it is cultural, social and tacit, and specific to Singapore
+  \item It doesn't generalise from the world's internet or literature}%
+  {Image: an HDB estate, a hawker centre or an urban heat map of Singapore}{0.5}{Medium}{3}
+\note{Part C. About two minutes. At the city scale much of what matters is cultural, social and tacit: how people in Singapore actually live with heat. Little of that generalises from the world's internet or literature.}
+
+% ---- 42. C7 Group: a specific group of outdoor workers ----
+\scaleframe{Group: A Specific Group of Outdoor Workers}{%
+  \item ``Outdoor workers and heat'' is in the literature
+  \item A specific group is not: one trade, one site, one season, one set of routines
+  \item This is where AI starts to go blind}%
+  {Image: outdoor workers in the sun}{0.22}{Low}{4}
+\note{Part C. About two minutes. The general topic is published; a specific group, with its own trade, site, season and routines, is not. This is where AI starts to go blind.}
+
+% ---- 43. C8 Individual ----
+\scaleframe{Individual}{%
+  \item One person's heat, in time and place
+  \item Where they walk and when, what they wear, how their body copes, what they do about it
+  \item No dataset has this}%
+  {Image: one person's day, a clock and a street}{0.04}{Near zero}{5}
+\note{Part C. About two minutes. One person's heat, in time and place. No dataset holds it, so AI is nearly blind here; this is the scale where students' own evidence counts most.}
+
+% ---- 44. C9 Scales of context: the climate question ----
+\begin{frame}
+\frametitle{Scales of Context: The Climate Question}
+\centering
+\heatquestion
+
+\medskip
+\begin{tikzpicture}
+  \foreach \i/\s/\e/\c in {0/Global/{The climate record}/35, 1/Regional/{Southeast Asian cities}/27,
+                           2/City/{Singapore's heat maps}/19, 3/Group/{Outdoor workers}/11, 4/Individual/{One resident's day}/5}{
+    \node[draw=DarkGray, fill=partC!\c, rounded corners=2pt, minimum width=2.5cm, minimum height=0.8cm,
+      font=\small\bfseries] (s\i) at (\i*2.8,0) {\s};
+    \node[anchor=north, text width=2.5cm, align=center, font=\small] at (\i*2.8,-0.55) {\e};
+  }
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=0.8pt, DarkGray] (-1.25,-1.75) -- (12.45,-1.75);
+  \node[anchor=north west, font=\small, text=DarkGray] at (-1.25,-1.85) {More written down};
+  \node[anchor=north east, font=\small, text=DarkGray] at (12.45,-1.85) {Less written down};
+\end{tikzpicture}
+
+\medskip
+\al{Where AI goes blind is where your own evidence counts most.}
+\note{Part C. About two minutes. The summary: all five scales on one diagram, with the written record thinning as the context gets closer to people. The arrow is the question to argue about, not a measurement. Read the line: where AI goes blind is where your own evidence counts most.}
+\end{frame}
+
+% ---- 45. C10 Dim 2 questions ----
+\begin{frame}
+\frametitle{Dim 2 Questions}
+\dimtag{2}{\dimname{2}}: Global $\rightarrow$ Regional $\rightarrow$ City $\rightarrow$ Group $\rightarrow$ Individual
+
+\medskip
+\begin{enumerate}
+\item At what scale does my question live?
+\item How much has been written down, and in which languages?
+\item What is tacit?
+\item Whose context is missing?
+\item Does the answer change from the global average to this place?
+\item Where does this claim actually come from?
+\end{enumerate}
+\note{Part C. About two minutes. The six questions, now asked about the climate question: take one scale and run it through all six. Students should be able to ask them of any task by the end of the week.}
+\end{frame}
+
+% ---- 46. C11 What AI learned from, and what it didn't (general; no unverified specifics) ----
+\begin{frame}
+\frametitle{What AI Learned From, and What It Didn't}
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}
+\textbf{Learned from}
+\begin{itemize}
+\item Text people wrote down and put online, in huge amounts
+\item So: the written, the widely shared, the much repeated
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Mostly missing}
+\begin{itemize}
+\item Tacit know-how: held in heads, hands and habits
+\item Local and non-English sources
+\item Archives that were never digitised
+\item Paywalled and very recent material
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\al{What AI knows is a sample of the record, not the record.}
+\note{Part C. About three minutes. From the scales to the source: why AI sees what it sees. In broad terms only: a language model learns from text that was written down and put online. What that leaves out: tacit know-how, local and non-English sources, archives never digitised, paywalled and very recent material. Check any specific claim about a model's training data before saying it.}
+\end{frame}
+
+% ---- 47. C12 Running out of internet (the required Economist reading; discussed at C14) ----
+\begin{frame}
+\frametitle{Running Out of Internet}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth]{figures/econ-w02-headline.png}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\item AI's leap came from mining the internet
+\item Models' appetite for text is outgrowing the supply: the ``data wall''
+\item Firms respond with better-chosen data and paid licences
+\item \ldots and with human feedback and synthetic data
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Economist2024Data}
+\note{Part C. About three minutes. The required reading, outlined in our own words (no sentences from the article on the slide): AI's leap came from mining the internet; models' appetite for text is outgrowing the supply; firms respond with better-chosen data, paid licences, human feedback and synthetic data. The bridge from the scales: what AI can see is what was written down and put online, and that supply is running short.}
+\end{frame}
+
+% ---- 48. C13 Hitting the data wall (the article's chart; Epoch AI via The Economist) ----
+\begin{frame}
+\frametitle{Hitting the Data Wall}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\centering
+\oldincludegraphics[height=0.86\textheight]{figures/econ-w02-data-wall-chart.png}
+\end{column}
+\begin{column}{0.52\textwidth}
+The estimated stock of human-written text, against the size of the datasets used to train large language models
+
+\bigskip
+\textbf{The catch:} machine-made data works where ``winning'' is clear (games, maths)
+
+\medskip
+In health care or education, judging what is good still needs experts
+\end{column}
+\end{columns}
+\srefnote{Source: Epoch AI, via The Economist (2024)}
+\note{Part C. About two minutes. The black line is the estimated stock of human-written text; the red line is the size of the datasets used to train notable language models, with their 95\% confidence bands. Read the chart's own labels only; don't add numbers or dates that aren't on it. The catch: machine-made (synthetic) data works where winning is clear, as in games and maths, but in health care or education, judging what is good still needs experts. The discussion follows.}
+\end{frame}
+
+% ---- 49. C14 Discussion: the Economist article (four anchored questions, from the plan) ----
+\begin{frame}
+\frametitle{Discussion: The Economist Article}
+\begin{enumerate}\setstretch{1.05}
+\item The article compares the internet to an oilfield that AI firms have drilled almost dry. Which part of your field's knowledge never made it into that oilfield?
+\item Machine-made data works for Go because winning is clear. In your field, who decides what a good answer is, and could that ever be automated?
+\item Newspapers and websites now charge AI firms for their content. If knowledge about Singapore's heat had a price, who would own it?
+\item Back to the climate scales: which scale will the data wall hit first, and which one was never on the internet anyway?
+\end{enumerate}
+\vfill
+{\small Draws on: The Economist, ``AI firms will soon exhaust most of the internet's data''\sref{Economist2024Data}\par}
+\note{Part C, about 12 minutes, straight after the article and its chart. Start from students' prepared comments; each question picks one specific from the article for them to build on.}
+\end{frame}
+
+% ---- 50. C15 Polanyi's paradox (Autor 2014; optional reading, presented here) ----
+% Left: image placeholder until the instructor supplies the picture from the Wikipedia
+% article on Polanyi's paradox. To swap it in, replace the tikzpicture with the line below.
+\begin{frame}
+\frametitle{Polanyi's Paradox}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+% \includegraphics[width=\linewidth]{figures/polanyi.png}
+\begin{tikzpicture}
+  \draw[DarkGray, line width=0.6pt, fill=gray!10] (0,0) rectangle (0.95\linewidth,5cm);
+  \node[text width=0.8\linewidth, align=center, font=\small] at (0.475\linewidth,2.5cm)
+    {\textTBA{Image: from the Wikipedia article on Polanyi's paradox (instructor to supply)}};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.51\textwidth}
+{\LARGE\bfseries\setstretch{1} ``We know more than we can tell''\par}
+\bigskip
+To the room: something you know how to do but couldn't write instructions for?
+\vfill
+{\small Autor (2014), optional reading: the introduction and the sections on the paradox\sref{Autor2014}\par}
+\end{column}
+\end{columns}
+\note{Part C. About three minutes. Autor names Polanyi's paradox, ``we know more than we can tell'': much of what people know is tacit (they can do it but can't write the rules down), and tasks that rely on tacit knowledge resisted automation. One question to the room: something you know how to do but couldn't write instructions for. If time allows: does generative AI change that, or only shift the boundary? The paper is optional; its core idea is presented here. The video on the next frame takes up the same question.}
+\end{frame}
+
+% ---- 51. C16 The AI Scaling Problem (the required video; the instructor's full screenshot, uncropped) ----
+\begin{frame}
+\frametitle{The AI Scaling Problem}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth]{figures/meyer-video-real-intelligence.png}
+\par\smallskip
+{\small\href{https://www.youtube.com/watch?v=COOAssGkF6I}{\color{srclink}youtube.com/watch?v=COOAssGkF6I}\par}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}\setstretch{1.05}
+\item AI can learn almost anything given millions of examples
+\item So it can only learn what millions of examples exist for
+\item Much of what people know is never written down that many times
+\item The rarer and more local the knowledge, the less AI has seen
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Meyer2025}
+\note{Part C. About three minutes. The required video in four plain points. The still is Meyer's sketch of ``real intelligence'': the ability to learn. Link back to the Economist's data wall from a few minutes ago, and to the scales: the rarer and more local the knowledge, the less AI has seen.}
+\end{frame}
+
+% ---- 52. C17 Discussion: the Meyer video (four anchored questions, from the plan) ----
+\begin{frame}
+\frametitle{Discussion: The Meyer Video}
+\begin{enumerate}\setstretch{1.05}
+\item Meyer says intelligence is fundamentally about the ability to learn, and draws a dog, a cat and a person. What did you learn from one or two experiences that AI would need millions of examples for?
+\item The niche coding library: where in your field is the niche library, something with too few examples written down for AI to learn?
+\item One person's stream of experience: what does your own experience of Singapore's heat hold that no dataset does?
+\item Companies running out of data while people learn without it: put this next to the Economist's data wall. Is the problem too little data, or the way AI learns?
+\end{enumerate}
+\vfill
+{\small Draws on: Edan Meyer, ``The AI Scaling Problem''\sref{Meyer2025}\par}
+\note{Part C, about 12 minutes, straight after the video; Part C ends here. Start from students' prepared comments. Question 3 links back to the individual scale (C8). Moments in the video, if you want to replay one (check them before class): the niche coding library at about 3:15--5:40; one person's stream of experience at about 10:25--12:00; companies running out of data at about 13:20--14:05.}
+\end{frame}
+
+% =========================================================== Part D
+% Your competency mix (individual studio, trios), following the W2 plan: alone 10 min with
+% the snapshot, then 20 min with the trio; Proposal Step 2 due before W3.
+% ---- 53. Divider D ----
+\partslide{D}{Your Competency Mix (Individual Studio, Trios)}{30 min}
+\note{Part D, 11:00--11:30. Every student's INTS101 competency snapshot is on eLearn, released before class: open it now. Alone 10 minutes, then 20 minutes with the trio.}
+
+% ---- 54. Read your snapshot (alone, 10 min) ----
+\begin{frame}
+\frametitle{Read Your Snapshot}
+\lead{Alone, 10 minutes. Your INTS101 competency snapshot is on eLearn}
+\begin{itemize}\setstretch{1.1}
+\item Find your two strongest and two thinnest areas
+\item Which courses put them there?
+\item Note one thing that surprised you
+\end{itemize}
+\vfill
+{\small\color{DarkGray} Read it the way we read Alex's: courses, competencies, scores, evidence profile\par}
+\vfill
+\note{Part D, 11:00--11:10. Students read their own snapshot alone, as Part A read Alex's: the two strongest and two thinnest areas, the courses behind them, and one surprise. Circulate; scores compare them with this class and are not grades.}
+\end{frame}
+
+% ---- 55. Talk it through with your trio (20 min) ----
+\begin{frame}
+\frametitle{Talk It Through With Your Trio}
+\lead{20 minutes, about 6--7 minutes each}
+\begin{itemize}\setstretch{1.1}
+\item Say where your coursework is heading
+\item Name one research direction it could support
+\item Partners: name one gap, and one way to fill it (a course, an internship, a project)
+\end{itemize}
+\vfill
+\note{Part D, 11:10--11:30. Keep time visibly: about 6--7 minutes per person. Each partner names one gap they see and one course, internship or kind of project that would fill it.}
+\end{frame}
+
+% ---- 56. Proposal Step 2: your competency mix and where it points ----
+\begin{frame}
+\frametitle{Proposal Step 2: Your Competency Mix and Where It Points}
+\begin{enumerate}\setstretch{1.05}
+\item Your strongest and thinnest areas, and the surprise
+\item Where your degree is heading: a working title for your major and the next courses you'd take
+\item One research direction this mix could support, and which track it points to
+\item One gap your trio named and your plan for it
+\end{enumerate}
+\bigskip
+About one page. Due before W3.\par
+Submit it on eLearn.
+\note{Part D. The brief for after class. Item 3 names the track (capstone or thesis); item 4 comes from the trio. In W3, students reopen the snapshot and this step to draft Proposal Step 3, the research question.}
+\end{frame}
+
+% =========================================================== Close
+% ---- 57. Before next week (Proposal Step 2 and the W3 preparation only) ----
+\begin{frame}
+\frametitle{Before Next Week}
+\begin{itemize}\setstretch{1.1}
+\item Proposal Step 2: your competency mix and where it points, due before W3 on eLearn
+\item Read Agrawal, Gans \& Goldfarb, \emph{Prediction Machines}, ch.~7--8 (presented in class)\sref{Agrawal2018}
+\item Read The Economist, ``Does AI stop children from learning?'' (Graphic detail, 18 Aug 2026; PDF on eLearn; discussed in Part C)\sref{Economist2026Children}
+\item Watch the two friction clips (discussed in Part C): \href{https://youtube.com/shorts/5klhOEkdCQ4}{\color{srclink}youtube.com/shorts/5klhOEkdCQ4} and \href{https://youtu.be/sDf_TgzrAv8}{\color{srclink}youtu.be/sDf\_TgzrAv8}\sref{NoRules2025,JimAI2025}
+\item Bring one or two comments on each
+\end{itemize}
+\note{By 11:30. W3: Part B continues research cultures, narrowing from cities to heat; Part C is prediction vs judgment. Debate teams are announced at the end of W3.}
+\end{frame}
+
+% ---- 58. Sources ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide.}
+\end{frame}
+
+% ---- 59. Questions ----
+\lastslide
+
+% =========================================================== Extras
+% Unprinted (\iffalse). Moved out of Part A (Dec 2026): the old "How Disciplines Know"
+% stubs (empty, title only), then the "Your Courses as Evidence" frames (12 Dec 2026), both
+% replaced by "Your Competency Mix". "Connect It to Your Major" was an in-class activity;
+% Part A has none now.
+\iffalse
+\appendix
+\begin{frame}
+\frametitle{Where We Are}
+\end{frame}
+\begin{frame}
+\frametitle{SMU's Seven Schools}
+\end{frame}
+\begin{frame}
+\frametitle{How Each School Knows}
+\end{frame}
+\begin{frame}
+\frametitle{Example Majors as Combinations}
+\end{frame}
+\begin{frame}
+\frametitle{Connect It to Your Major}
+\end{frame}
+% Old Part B discussion (replaced Dec 2026 by the Economist discussion)
+\begin{frame}
+\frametitle{Discussion}
+\vfill
+{\large\setstretch{1.1} Which family of fields does your major draw on most, and what is the verb of a question in your field?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}
+\item What does SMU publish little on, and what would it take to answer one question from your major?
+\item Which families does the W1 climate question cross?
+\item Which verb would you argue with?
+\end{itemize}
+\vfill
+\note{Part B discussion, 9:50--10:05.}
+\end{frame}
+
+
+% Old Part A, "Your Courses as Evidence" (moved here 12 Dec 2026, replaced by "Your Competency Mix").
+% ---- Old Part A: Where we are ----
+\begin{frame}
+\frametitle{Where We Are}
+\centering
+\vfill
+\begin{tikzpicture}[x=4.3cm]
+  \foreach \i/\w/\sub/\c in {0/W1/{Proposal Step 1}/indiv!45, 1/W2/{Proposal Step 2}/indiv, 2/W3/{Proposal Step 3}/indiv!45}{
+    \node[draw=DarkGray, fill=gray!12, font=\small\bfseries, minimum width=3.9cm, minimum height=0.55cm] at (\i,1.2) {\w};
+    \node[chip, fill=\c, minimum width=3.9cm] at (\i,0.45) {\sub};
+  }
+  \node[font=\small\bfseries, text=indiv] at (1,1.85) {This week};
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}
+\item \textbf{Proposal Step 2 due before W3}: your challenge statement (Part D)
+\end{itemize}
+\note{Old Part A. Proposal Step 1 feedback in one line: patterns across the class, no names.}
+\end{frame}
+
+% ---- Old Part A: What question are you pursuing? (CIS advising guide, 2026, paraphrased) ----
 \begin{frame}
 \frametitle{What Question Are You Pursuing?}
 \centering
@@ -119,13 +1002,10 @@ What I would like to cover today (times approximate):
 \vfill
 {\small\color{DarkGray} Next week: the Professional Track's question, built on competencies\par}
 \srefnote{CIS Professional Track Competencies Advising Guide, 2026 (paraphrased)}
-\note{Part A, 9:00--9:20. About three minutes. CIS frames the Research Track around one question: what question is this student pursuing? A major on the Research Track is designed around the disciplines that question needs, so your courses are the raw material of the thesis. This pairs with Part B's map of fields. W3 adds the Professional Track's question.}
+\note{Old Part A. About three minutes. CIS frames the Research Track around one question: what question is this student pursuing? A major on the Research Track is designed around the disciplines that question needs, so your courses are the raw material of the thesis. This pairs with Part B's map of fields. W3 adds the Professional Track's question.}
 \end{frame}
 
-% ---- 6. The competency snapshot (worked example) ----
-%% TODO: the fictional student (Part A open item) is not written yet. Replace the theme
-%% labels and the cell shading with that student's courses once the persona is defined;
-%% the shading below only shows the layout and is not data.
+% ---- Old Part A: The competency snapshot (worked example) ----
 \begin{frame}
 \frametitle{The Competency Snapshot}
 \lead{IM Build's first step: your completed and planned courses, grouped into three or four themes}
@@ -149,12 +1029,11 @@ What I would like to cover today (times approximate):
 
 \medskip
 \raggedright
-{\small\textTBA{The fictional student's themes and courses}\par}
-\note{Part A, 9:00--9:20. About five minutes. The competency snapshot is IM Build's first step: group the courses you have taken and plan to take into three or four sector-relevant themes (your academic inputs), then see where the evidence is strongest and thinnest. Walk through the fictional student's snapshot (TODO: persona not written yet; the shading on the slide is a layout only, not data). Why now: CIS wants the direction settled by the end of Year 2, and the snapshot shows what you already have to build on.}
+{\small Worked example: themes and courses (not written)\par}
+\note{Old Part A. About five minutes. The competency snapshot is IM Build's first step: group the courses you have taken and plan to take into three or four sector-relevant themes (your academic inputs), then see where the evidence is strongest and thinnest. The shading on the slide is a layout only, not data. Why now: CIS wants the direction settled by the end of Year 2, and the snapshot shows what you already have to build on.}
 \end{frame}
 
-% ---- 7. From course titles to industry language ----
-%% TODO: replace the illustrative row with the fictional student's courses once the persona is defined.
+% ---- Old Part A: From course titles to industry language ----
 \begin{frame}
 \frametitle{From Course Titles to Industry Language}
 \centering
@@ -165,8 +1044,6 @@ What I would like to cover today (times approximate):
 \textbf{Course Title} & \textbf{The Discipline It Brings} & \textbf{One Line in Industry Language} \\
 \midrule
 A statistics course (illustrative) & Statistics & ``Analyses survey and sensor data to support decisions'' \\
-\textTBA{Course} & & \\
-\textTBA{Course} & & \\
 \bottomrule
 \end{tabular}\par}
 
@@ -174,226 +1051,27 @@ A statistics course (illustrative) & Statistics & ``Analyses survey and sensor d
 \raggedright
 \begin{itemize}
 \item Employers and researchers read what you can do, not what a course was called
-\item Kit item 2, with P2: every course in your themes, translated this way
 \end{itemize}
-\note{Part A, 9:00--9:20. About five minutes. Translate each course title into the language an employer or a researcher would use: what the course let you do. One row per course, grouped by theme. The first row is illustrative only; the fictional student's rows come once the persona is written (TODO). No in-class activity: kit item 2 goes in with P2.}
+\note{Old Part A. About five minutes. Translate each course title into the language an employer or a researcher would use: what the course let you do. One row per course, grouped by theme. The row is illustrative only.}
 \end{frame}
 
-% =========================================================== Part B
-% Adapted from INTS701 W2 (27 Aug 2026), S015-S030. Positions in \origimage, \origtext and
-% \origitem are the original slide's (% of width and height, from the .pptx and the PDF).
-% Footline: S017-S019 SciVal Topics page; S020-S029 SciVal; S015, S016 and S030 none.
-% Instruction about 30 min (frames 9-26), then the Economist discussion (27-28).
-
-% ---- 8. Divider B ----
-\partslide{B}{Research Cultures (1): Fields of Knowledge and How They Differ}{45 min}
-
-% ---- 9. Our context: cities (new) ----
+% Moved out of Part C (Dec 2026, storyboard C1-C17): the SEA-LION frame, and the earlier
+% versions of Running Out of Internet, the Meyer frame and the two discussion frames.
+% ---- Old Part C: A Southeast Asian example (SEA-LION) ----
+%% TODO: verify SEA-LION's current details before teaching; state no model specs on the slide.
 \begin{frame}
-\frametitle{Our Context: Cities}
+\frametitle{A Southeast Asian Example}
 \vfill
-{\large\setstretch{1.2}
-Research cultures are easiest to see side by side on a shared subject.\par
-\bigskip
-For the next two weeks, that subject is cities:\par
 \begin{itemize}
-\item This week: how fields of knowledge differ
-\item Next week: how they study one urban problem, heat
-\end{itemize}}
+\item Global models can under-serve a region's languages and contexts
+\item One response: regional language models, such as AI Singapore's SEA-LION
+\item What would a model built for the region know that a global one might not?
+\end{itemize}
 \vfill
-\centering
-\heatquestion
-\vfill
-\note{Part B, 9:20--10:05. About a minute. Cities are the lens, not the topic: every family of fields studies cities, which makes them a good shared context for comparing research cultures. The W1 question comes back as the reminder; next week narrows the context to heat.}
+\note{Part C. About two minutes. Regional language models are built because global ones under-serve the region; SEA-LION from AI Singapore is one. TODO: check its current details before class, and don't quote numbers or specifications from memory.}
 \end{frame}
 
-% ---- 10. What is a city? (S015) ----
-\begin{frame}
-\frametitle{What Is a City? Why Do We Study It?}
-{\large
-\origtext{5.1}{17.9}{92}{A city is a \textbf{spatial} context with a relatively high density of people}
-\origtext{5.1}{28.5}{92}{A city is a \textbf{collection of indoor and outdoor environments}}
-\origtext{5.1}{39.0}{92}{A city is a \textbf{set of architectural and planning philosophies}}
-\origtext{5.1}{49.4}{92}{A city is a \textbf{concentration of economic activities}}
-\origtext{5.1}{59.9}{92}{A city has \textbf{specific cultural/human behaviours and histories}}
-\origtext{5.1}{70.3}{92}{A city is a \textbf{concentration of policies and systems} to support people}
-\origtext{5.1}{80.8}{92}{A city is a set of \textbf{environments that impact human health}}
-\origtext{5.1}{90.5}{92}{What else?}}
-\end{frame}
-
-% ---- 11. Who is involved? (S016) ----
-\begin{frame}
-\frametitle{Who Is Involved in the Analysis of Cities?}
-{\large
-\origtext{5.1}{17.9}{92}{Philosophers and Theorists}
-\origtext{5.1}{28.5}{92}{Urban Planners and Analysts}
-\origtext{5.1}{39.0}{92}{Architects, Engineers, Material Scientists, Project Managers}
-\origtext{5.1}{49.4}{92}{Economists, Accountants, Business Leaders, Financial Analysts}
-\origtext{5.1}{59.9}{92}{Social Scientists, Sociologists, Historians, Theologians}
-\origtext{5.1}{70.3}{92}{Public Policy, Political Science, Lawyers}
-\origtext{5.1}{80.8}{92}{Public Health, Medicine}
-\origtext{5.1}{90.5}{92}{What else?}}
-\end{frame}
-
-% ---- 12. Fields of academia (S017) ----
-\begin{frame}
-\frametitle{Let's Start Talking About Fields of Academia}
-\origbox{3.4}{19.4}{93.2}{64.8}{\makebox[\origw][c]{%
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-topics-overview.png}\rlap{\sref{ElsevierSciValTopics}}}}
-\end{frame}
-
-% ---- 13. SciVal Topics (S018; Elsevier's definition paraphrased, not pasted) ----
-\begin{frame}
-\frametitle{SciVal Topics}
-\origtext{7.2}{19.2}{80}{\large\setstretch{1.25}%
-A \textbf{Topic} is a cluster of publications that share an intellectual interest, found through direct citations between papers.
-Together, Topics represent research fields worldwide.
-They can be large or small, new or old, growing or shrinking, and they change as fields evolve.
-Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref{ElsevierSciValTopics}}
-\end{frame}
-
-% ---- 14. Topic-generation methodology (S019) ----
-\begin{frame}
-\frametitle{Topic-Generation Methodology}
-\origbox{12.3}{17.3}{71.8}{73.8}{\makebox[\origw][c]{%
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-topic-methodology.png}\rlap{\sref{ElsevierSciValTopics}}}}
-\end{frame}
-
-% ---- 15. Topic clusters at SMU (S020) ----
-% The two legend halves start at the top of the slide, beside the title, as in the original.
-\begin{frame}
-\frametitle{Topic Clusters at SMU}
-\origimage{4.4}{15.5}{44.4}{78.9}{scival-smu-topic-wheel.png}
-\origimage{52.9}{1.9}{33.7}{48.6}{scival-legend-a.png}
-\origbox{52.8}{50.1}{33.4}{44.3}{\makebox[\origw][c]{%
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
-\end{frame}
-
-% ---- 16. Topic clusters at NUS (S021) ----
-\begin{frame}
-\frametitle{Topic Clusters at NUS}
-\origimage{4.4}{15.4}{44.8}{77.0}{scival-nus-topic-wheel.png}
-\origimage{52.9}{1.9}{33.7}{48.6}{scival-legend-a.png}
-\origbox{52.8}{50.1}{33.4}{44.3}{\makebox[\origw][c]{%
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
-\end{frame}
-
-% ---- 17. SMU vs NUS (S022; captions added under each wheel) ----
-\begin{frame}
-\frametitle{SMU vs NUS}
-\origbox{4.5}{15.7}{44.4}{72}{\parbox{\origw}{\centering
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-smu-topic-wheel.png}\\[1mm]
-  {\small\bfseries SMU}}}
-\origbox{47.9}{15.7}{46.7}{72}{\parbox{\origw}{\centering
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-nus-topic-wheel.png}\\[1mm]
-  {\small\bfseries NUS}\sref{ElsevierSciVal}}}
-\end{frame}
-
-% ---- 18. CIS topic clusters (S023) ----
-\begin{frame}
-\frametitle{CIS Topic Clusters}
-\origimage{4.0}{17.0}{46.0}{75.9}{scival-cis-topic-wheel.png}
-\origimage{52.9}{1.9}{33.7}{48.6}{scival-legend-a.png}
-\origbox{52.8}{50.1}{33.4}{44.3}{\makebox[\origw][c]{%
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
-\end{frame}
-
-% ---- 19. SciVal drill-down (S024) ----
-\begin{frame}
-\frametitle{SciVal Platform: Topic Cluster Drill-Down}
-\origimage{3.7}{15.4}{94.6}{29.2}{scival-drilldown-header.png}
-\origimage{8.3}{46.6}{31.9}{39.7}{scival-drilldown-wheel.png}
-\origbox{33.6}{49.7}{60.2}{41.4}{\makebox[\origw][c]{%
-  \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-drilldown-table.png}\rlap{\sref{ElsevierSciVal}}}}
-\end{frame}
-
-% ---- 20. Categories of academic fields (S025) ----
-% The original framed four groups of the legend in thin red boxes; here each group is its
-% own crop in its own red frame. MULT (multidisciplinary) sits unboxed under the right
-% column, trimmed from the bottom of scival-legend-b.png (rows 580-632 of 632 px; 144 dpi).
-\newcommand{\legendbox}[1]{{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.8pt}%
-  \fcolorbox{red}{white}{\includegraphics[width=\dimexpr\origw-2pt-1.6pt\relax]{figures/#1}}}}
-\begin{frame}
-\frametitle{Categories of Academic Fields}
-\origbox{5.1}{19.4}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
-  \legendbox{scival-legend-physical-systems.png}\par\nointerlineskip
-  \legendbox{scival-legend-natural-world.png}}}
-\origbox{52.1}{20.7}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
-  \legendbox{scival-legend-human-health.png}\par\nointerlineskip
-  \legendbox{scival-legend-human-behavior.png}\par\nointerlineskip
-  \hspace*{1.8pt}\includegraphics[width=\dimexpr\origw-3.6pt\relax, trim=0 0 0 290bp, clip]{figures/scival-legend-b.png}\rlap{\sref{ElsevierSciVal}}}}
-\end{frame}
-
-% ---- 21. Physical systems (S026) ----
-\begin{frame}
-\frametitle{Physical Systems}
-\origbox{5.1}{17.3}{44.5}{36.9}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-physical-systems.png}\par\sref{ElsevierSciVal}}}
-{\large\setstretch{1.15}
-\origtext{40.3}{17.6}{57}{Typical Data/Methods (Field-Based):}
-\origitem{40.3}{26.3}{57}{Fixed Temporal (System Sensor Data)}
-\origitem{40.3}{34.9}{57}{Geospatial/Spatial (BIM/BEM/GIS)}
-\origitem{40.3}{42.9}{54}{Simulation-based synthetic data and machine learning}
-\origtext{5.1}{59.1}{40}{General Goals:}
-\origitem{6.2}{66.7}{88}{\textbf{Optimise} the systems and physical constructions of the built environment toward efficient, effective, safe, healthy, etc.}
-\origitem{6.2}{80.8}{88}{\textbf{Model} these elements using data-driven models to support automation and often decision-support}}
-\end{frame}
-
-% ---- 22. Natural world (S027) ----
-\begin{frame}
-\frametitle{Natural World}
-\origbox{5.1}{24.3}{34.1}{20.6}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-natural-world.png}\par\sref{ElsevierSciVal}}}
-{\large\setstretch{1.15}
-\origtext{42.0}{17.8}{55}{Typical Data/Methods:}
-\origitem{42.0}{26.5}{55}{Fixed Temporal (System Sensor Data)}
-\origitem{42.0}{35.0}{55}{Geospatial/Spatial (GIS)}
-\origitem{42.0}{43.1}{55}{A lot of lab-based research also!}
-\origtext{5.1}{59.1}{40}{General Goals:}
-\origitem{6.2}{66.7}{90}{\textbf{Characterise} the \emph{natural world} and use that evidence to support the understanding and detection of anything \emph{bad}}
-\origitem{6.2}{80.8}{88}{\textbf{Predict} how these characterisations will continue and speculate/test ways to mitigate anything \emph{bad}}}
-\end{frame}
-
-% ---- 23. Human health (S028) ----
-\begin{frame}
-\frametitle{Human Health}
-\origbox{5.1}{23.4}{34.9}{21.5}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-human-health.png}\par\sref{ElsevierSciVal}}}
-{\large\setstretch{1.15}
-\origtext{43.0}{17.8}{54}{Typical Data/Methods:}
-\origitem{43.0}{26.5}{54}{Lab-based (maybe the biggest one\ldots)}
-\origitem{43.0}{35.0}{54}{Clinical research (unique here)}
-\origitem{43.0}{43.1}{54}{Often field-based in the city context}
-\origtext{5.1}{52.2}{40}{General Goals:}
-\origitem{6.2}{59.7}{88}{\textbf{Characterise} the \emph{health of humans} and use that evidence to support the understanding and detection of anything \emph{bad}}
-\origitem{6.2}{73.9}{88}{\textbf{Test/Validate} interventions to treat anything \emph{bad}, usually using expensive \emph{gold standard} methods}}
-\end{frame}
-
-% ---- 24. Human behaviour (S029) ----
-\begin{frame}
-\frametitle{Human Behaviour}
-\origbox{5.1}{22.9}{38.2}{23.4}{\parbox[t]{\origw}{\includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/scival-legend-human-behavior.png}\par\sref{ElsevierSciVal}}}
-{\large\setstretch{1.15}
-\origtext{43.0}{17.8}{54}{Typical Data/Methods:}
-\origitem{43.0}{26.5}{54}{Surveys and Interviews}
-\origitem{43.0}{35.0}{54}{Money-related data!}
-\origitem{43.0}{43.1}{54}{Often field-based in the city context}
-\origtext{5.1}{52.2}{40}{General Goals:}
-\origitem{6.2}{59.7}{90}{\textbf{Characterise} the \emph{behaviour of humans} and use that evidence to support the understanding and detection of anything \emph{bad}}
-\origitem{6.2}{75.2}{88}{\textbf{Predict} how these characterisations will continue and speculate/test ways to mitigate anything \emph{bad}}}
-\end{frame}
-
-%% OPTIONAL: frame 25 can be dropped without renumbering anything else in Part B's content.
-% ---- 25. Comparing the big-picture verbs (S030) ----
-\begin{frame}
-\frametitle{Comparing the Big-Picture Verbs}
-{\large
-\origtext{6.8}{21.1}{90}{\textbf{Important note: these are gross simplifications and my opinions}}
-\origtext{6.8}{30.6}{90}{Physical Systems -- \textbf{OPTIMISE} and \textbf{MODEL}}
-\origtext{6.8}{41.1}{90}{Natural World -- \textbf{CHARACTERISE} and \textbf{PREDICT}}
-\origtext{6.8}{51.7}{90}{Human Health -- \textbf{CHARACTERISE} and \textbf{TEST/VALIDATE}}
-\origtext{6.8}{62.2}{90}{Human Behaviour -- \textbf{CHARACTERISE} and \textbf{PREDICT}}
-\origtext{6.8}{72.9}{90}{\textbf{What's your opinion/perspective?}}}
-\end{frame}
-
-% ---- 26. Running out of internet (the required Economist reading; moved from Part C) ----
+% ---- Old Part C: Running out of internet (the required Economist reading; presented here, discussed at frame 45) ----
 %% TODO: the body needs the PDF text: the article's one-line argument, paraphrased, and
 %% its main chart. Don't fill it from memory.
 \begin{frame}
@@ -401,112 +1079,15 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
 \lead{The required reading: The Economist, ``AI firms will soon exhaust most of the internet's data'' (Schools brief, 23 July 2024)}
 \vfill
 \centering
-\visual[0.7\textwidth][3.2cm]{The article's main chart and its argument in one line, paraphrased from the PDF}
+% (archived placeholder) \visual[0.7\textwidth][3.2cm]{The article's main chart and its argument in one line, paraphrased from the PDF}
 \vfill
 \raggedright
 {\small\textTBA{One-line argument}\par}
 \sref{Economist2024Data}
-\note{Part B, before the discussion. About two minutes. Present the article's main chart and its argument (from the PDF; TODO), as the bridge from SciVal's published record to what AI learned from. Then straight into the discussion.}
+\note{Part C. About two minutes. Present the article's main chart and its argument (from the PDF; TODO), as the bridge from Part B's published record (SciVal) to what AI learned from. It is discussed at the end of Part C, after the Meyer video.}
 \end{frame}
 
-% ---- 27. Discussion (Part B): the Economist article ----
-\begin{frame}
-\frametitle{Discussion}
-\vfill
-{\large\setstretch{1.1} If AI runs out of internet to learn from, what knowledge in your field was never online in the first place?\par}
-\bigskip
-Follow-ups:
-\begin{itemize}
-\item Look at the SMU and NUS maps. The fields that publish most: does that mean AI knows them best?
-\item Which family of fields keeps most of its knowledge offline, in labs, archives or people's heads?
-\end{itemize}
-\vfill
-{\small Draws on: The Economist, ``AI firms will soon exhaust most of the internet's data''\sref{Economist2024Data}\par}
-\note{Part B discussion. Start from students' prepared comments on the article.}
-\end{frame}
-
-% ---- 28. Takeaway (Part B) ----
-\begin{frame}
-\frametitle{Takeaway}
-\vfill
-{\Large\setstretch{1} The published record is huge but partial. What was never written down is where your own evidence can matter most.\par}
-\vfill
-\end{frame}
-
-% ---- 29. Break ----
-\breakslide{10 min}
-
-% =========================================================== Part C
-% Instruction about 30 min (frames 31-38), then the Meyer video discussion (39-40).
-% ---- 30. Divider C ----
-\partslide[][Every field leaves a record, and SciVal maps the published part. AI learned from the part of that record that was written down and put online.]{C}{What AI Has Seen}{45 min}
-\note{Part C, 10:15--11:00. Read the bridge line: what AI knows is built from the part of the record that was written down and put online.}
-
-% ---- 31. Six dimensions (Dim 2 highlighted; all six weigh the same) ----
-\begin{frame}
-\frametitle{Six Dimensions}
-\begin{columns}[c]
-\begin{column}{0.6\textwidth}
-\centering
-\dimwheel[0.8]{2}
-\end{column}
-\begin{column}{0.38\textwidth}
-\begin{itemize}
-\item One a week, W1--6
-\item All six weigh the same
-\item All six in the W7 debate
-\item Today: \dimtag{2}{\dimname{2}}
-\end{itemize}
-\end{column}
-\end{columns}
-\note{Part C. About a minute. Last week: Dim 1, emotional investment. Today: Dim 2, scales of context: at what scale does a question live, and how much of that context has been written down for AI to learn from?}
-\end{frame}
-
-% ---- 32. What AI learned from, and what it didn't (general; no unverified specifics) ----
-\begin{frame}
-\frametitle{What AI Learned From, and What It Didn't}
-\begin{columns}[t]
-\begin{column}{0.47\textwidth}
-\textbf{Learned from}
-\begin{itemize}
-\item Text people wrote down and put online, in huge amounts
-\item So: the written, the widely shared, the much repeated
-\end{itemize}
-\end{column}
-\begin{column}{0.49\textwidth}
-\textbf{Mostly missing}
-\begin{itemize}
-\item Tacit know-how: held in heads, hands and habits
-\item Local and non-English sources
-\item Archives that were never digitised
-\item Paywalled and very recent material
-\end{itemize}
-\end{column}
-\end{columns}
-\vfill
-\al{What AI knows is a sample of the record, not the record.}
-\note{Part C. About three minutes. In broad terms only: a language model learns from text that was written down and put online. What that leaves out: tacit know-how, local and non-English sources, archives never digitised, paywalled and very recent material. Check any specific claim about a model's training data before saying it.}
-\end{frame}
-
-% ---- 33. Polanyi's paradox (Autor 2014; optional reading, presented here) ----
-\begin{frame}
-\frametitle{Polanyi's Paradox}
-\centering
-\vfill
-{\LARGE\bfseries ``We know more than we can tell''\par}
-\vfill
-\raggedright
-\begin{itemize}
-\item Much of what people know is tacit: they can do it but can't write the rules down
-\item Tasks that rely on tacit knowledge resisted automation
-\item Does generative AI change that, or only shift the boundary?
-\end{itemize}
-\vfill
-{\small Autor (2014), optional reading: the introduction and the sections on the paradox\sref{Autor2014}\par}
-\note{Part C. About four minutes. Autor names Polanyi's paradox, ``we know more than we can tell'': people do many tasks without being able to state the rules, and those tasks resisted automation. Ask: does generative AI change that, or only shift the boundary? The paper is optional; its core idea is presented here. The video on the next frame takes up the same question.}
-\end{frame}
-
-% ---- 34. The required video: only what millions of examples exist for (Meyer) ----
+% ---- Old Part C: The required video: only what millions of examples exist for (Meyer) ----
 \begin{frame}
 \frametitle{Only What Millions of Examples Exist For}
 \lead{The required video: Edan Meyer, ``The AI Scaling Problem'' (YouTube)\quad \href{https://www.youtube.com/watch?v=COOAssGkF6I}{\color{srclink}youtube.com/watch?v=COOAssGkF6I}}
@@ -528,35 +1109,61 @@ Follow-ups:
 \bottomrule
 \end{tabular}\par}
 \sref{Meyer2025}
-\note{Part C. About five minutes, showing the three moments from the link if time allows. Present it as one AI researcher's argument, not settled fact. Link back to the Economist article from the end of Part B (TODO: check against the PDF that it backs up Meyer's point that people learn without needing the whole internet).}
+\note{Part C. About five minutes, showing the three moments from the link if time allows. Present it as one AI researcher's argument, not settled fact. Link back to the Economist article presented at the start of Part C (TODO: check against the PDF that it backs up Meyer's point that people learn without needing the whole internet).}
 \end{frame}
 
-% ---- 35. Scales of context: the climate question ----
+% ---- Old Part C: Discussion (Part C, first): the Meyer video ----
 \begin{frame}
-\frametitle{Scales of Context: The Climate Question}
-\centering
-\heatquestion
-
-\medskip
-\begin{tikzpicture}
-  \foreach \i/\s/\e/\c in {0/Global/{The climate record}/35, 1/Regional/{Southeast Asian cities}/27,
-                           2/City/{Singapore's heat maps}/19, 3/Group/{Outdoor workers}/11, 4/Individual/{One resident's day}/5}{
-    \node[draw=DarkGray, fill=partC!\c, rounded corners=2pt, minimum width=2.5cm, minimum height=0.8cm,
-      font=\small\bfseries] (s\i) at (\i*2.8,0) {\s};
-    \node[anchor=north, text width=2.5cm, align=center, font=\small] at (\i*2.8,-0.55) {\e};
-  }
-  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=0.8pt, DarkGray] (-1.25,-1.75) -- (12.45,-1.75);
-  \node[anchor=north west, font=\small, text=DarkGray] at (-1.25,-1.85) {More written down};
-  \node[anchor=north east, font=\small, text=DarkGray] at (12.45,-1.85) {Less written down};
-\end{tikzpicture}
-
-\medskip
-\raggedright
-At which scales is there plenty of written evidence for AI to have learned from, and where does it thin out?
-\note{Part C. About four minutes. The same W1 question at five scales: global (the climate record), regional (Southeast Asian cities), city (Singapore's heat maps), group (outdoor workers), individual (one resident's day). The arrow is the question to argue about, not a measurement: ask where the written evidence thins out, and why.}
+\frametitle{Discussion}
+\vfill
+{\large\setstretch{1.1} The video argues AI can only learn what millions of examples exist for. What do you know or care about that has nowhere near a million examples written down, and at what scale does that knowledge live?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}
+\item Which part of your challenge (Proposal Step 2) lives at a scale AI has barely seen?
+\item Autor said in 2014 that machine learning might learn tacit rules from examples. Where does the video say that stops, and is that a weakness for AI or an opportunity for you?
+\end{itemize}
+\vfill
+{\small Draws on: Edan Meyer, ``The AI Scaling Problem''\sref{Meyer2025,Autor2014}\par}
+\note{Part C, first discussion, about 15 minutes. Start from students' prepared comments on the video. The Economist discussion follows.}
 \end{frame}
 
-% ---- 36. Asking AI vs searching a source (instructor demo) ----
+% ---- Old Part C: Discussion (Part C, second): the Economist article ----
+\begin{frame}
+\frametitle{Discussion}
+\vfill
+{\large\setstretch{1.1} If AI runs out of internet to learn from, what knowledge in your field was never online in the first place?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}
+\item Look at the SMU and NUS maps from Part B. The fields that publish most: does that mean AI knows them best?
+\item Which family of fields keeps most of its knowledge offline, in labs, archives or people's heads?
+\end{itemize}
+\vfill
+{\small Draws on: The Economist, ``AI firms will soon exhaust most of the internet's data''\sref{Economist2024Data}\par}
+\note{Part C, second discussion, about 15 minutes, straight after the Meyer discussion. Start from students' prepared comments on the article.}
+\end{frame}
+
+% Old Part D (moved here 12 Dec 2026): the challenge statement moved into W3's Proposal Step 3;
+% W2's Part D is now "Your Competency Mix".
+% ---- Old Part D: divider (Challenge Statement) ----
+\partslide[Individual studio with your trio]{D}{Challenge Statement}{30 min}
+
+% ---- Old Part D: Proposal Step 2: Challenge Statement (its prompts moved into W3's Proposal Step 3) ----
+\begin{frame}
+\frametitle{Proposal Step 2: Challenge Statement}
+\begin{enumerate}
+\item The problem in one sentence
+\item Who it matters to
+\item The kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales
+\item One thing AI probably knows about it, and one it probably doesn't
+\end{enumerate}
+\bigskip
+About half a page. Due before W3 on eLearn.
+\note{Part D, 11:00--11:30. Ten minutes alone, then about 20 minutes of trio feedback (6--7 minutes per person); each partner names one scale or kind of knowledge the writer has missed. A real problem for your capstone or thesis. Item 3 uses today's Part B (kinds of knowledge) and Part C (scales); item 4 is Dim 2 applied to your own problem.}
+\end{frame}
+
+% Asking AI vs Searching a Source (was frame 36 of the 46-frame deck; moved to Extras Dec 2026: the demo is out of the W2 plan)
 %% TODO: pick the Singapore-specific historical demo question in advance and run it once to
 %% see what the AI gets wrong; check student access to NewspaperSG and the National Archives.
 \begin{frame}
@@ -579,189 +1186,6 @@ Detail & A fluent summary & The original, with its gaps \\
 \raggedright
 {\small\textTBA{Demo question}\par}
 \note{Part C. About five minutes. Instructor demo: ask an AI a Singapore-specific historical question, then find the answer in an archive. Compare the provenance, the date and the detail. TODO: the question, chosen and tested in advance.}
-\end{frame}
-
-% ---- 37. A Southeast Asian example (SEA-LION) ----
-%% TODO: verify SEA-LION's current details before teaching; state no model specs on the slide.
-\begin{frame}
-\frametitle{A Southeast Asian Example}
-\vfill
-\begin{itemize}
-\item Global models can under-serve a region's languages and contexts
-\item One response: regional language models, such as AI Singapore's SEA-LION
-\item What would a model built for the region know that a global one might not?
-\end{itemize}
-\vfill
-\note{Part C. About two minutes. Regional language models are built because global ones under-serve the region; SEA-LION from AI Singapore is one. TODO: check its current details before class, and don't quote numbers or specifications from memory.}
-\end{frame}
-
-% ---- 38. Dim 2 questions ----
-\begin{frame}
-\frametitle{Dim 2 Questions}
-\dimtag{2}{\dimname{2}}: Global $\rightarrow$ Regional $\rightarrow$ City $\rightarrow$ Group $\rightarrow$ Individual
-
-\medskip
-\begin{enumerate}
-\item At what scale does my question live?
-\item How much has been written down, and in which languages?
-\item What is tacit?
-\item Whose context is missing?
-\item Does the answer change from the global average to this place?
-\item Where does this claim actually come from?
-\end{enumerate}
-\note{Part C. About two minutes. The six questions students should be able to ask of any task by the end of the week.}
-\end{frame}
-
-% ---- 39. Discussion (Part C): the Meyer video ----
-\begin{frame}
-\frametitle{Discussion}
-\vfill
-{\large\setstretch{1.1} The video argues AI can only learn what millions of examples exist for. What do you know or care about that has nowhere near a million examples written down, and at what scale does that knowledge live?\par}
-\bigskip
-Follow-ups:
-\begin{itemize}
-\item Which part of your challenge (P2) lives at a scale AI has barely seen?
-\item Autor said in 2014 that machine learning might learn tacit rules from examples. Where does the video say that stops, and is that a weakness for AI or an opportunity for you?
-\end{itemize}
-\vfill
-{\small Draws on: Edan Meyer, ``The AI Scaling Problem''\sref{Meyer2025,Autor2014}\par}
-\note{Part C discussion. Start from students' prepared comments on the video. The Economist article was discussed at the end of Part B.}
-\end{frame}
-
-% ---- 40. Takeaway (Part C) ----
-\begin{frame}
-\frametitle{Takeaway}
-\vfill
-{\Large\setstretch{1} AI knows the written, global and recent best; the local, tacit and unwritten is where people still hold the evidence.\par}
-\vfill
-\end{frame}
-
-% =========================================================== Part D
-% ---- 41. Divider D ----
-\partslide[Individual studio with your trio]{D}{Challenge Statement}{30 min}
-
-% ---- 42. P2: challenge statement ----
-\begin{frame}
-\frametitle{P2: Challenge Statement}
-\begin{enumerate}
-\item The problem in one sentence
-\item Who it matters to
-\item The kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales
-\item One thing AI probably knows about it, and one it probably doesn't
-\end{enumerate}
-\bigskip
-About half a page. Due before W3 on eLearn, with kit item 2.
-\note{Part D, 11:00--11:30. A real problem for your capstone or thesis. Item 3 uses today's Part B (kinds of knowledge) and Part C (scales); item 4 is Dim 2 applied to your own problem.}
-\end{frame}
-
-% ---- 43. Studio rhythm ----
-\begin{frame}
-\frametitle{Studio Rhythm}
-\centering
-\vfill
-\begin{tikzpicture}[x=0.44cm]
-  \filldraw[fill=gray!20, draw=white, line width=1.2pt] (0,0) rectangle (10,1);
-  \node[font=\small\bfseries, align=center] at (5,0.5) {Alone: Draft P2};
-  \foreach \a/\n in {10/1, 16.67/2, 23.33/3}{
-    \filldraw[fill=gray!50, draw=white, line width=1.2pt] (\a,0) rectangle (\a+6.67,1);
-    \node[font=\small\bfseries, align=center] at (\a+3.33,0.5) {Feedback:\\Person \n};
-  }
-  \foreach \t in {0,10,20,30}{\draw[DarkGray] (\t,-0.1) -- (\t,-0.25); \node[below, font=\small, text=DarkGray] at (\t,-0.25) {\t\ min};}
-\end{tikzpicture}
-
-\bigskip
-\raggedright
-\begin{itemize}
-\item 10 min alone, then about 6--7 min of trio feedback on each person's draft
-\item Each partner names one scale or kind of knowledge the writer has missed
-\end{itemize}
-\vfill
-\note{Part D, 11:00--11:30. Keep time visibly. Same rhythm as W1.}
-\end{frame}
-
-% =========================================================== Close
-% ---- 44. Before next week ----
-\begin{frame}
-\frametitle{Before Next Week}
-\begin{columns}[t]
-\begin{column}{0.64\textwidth}
-\textbf{To Do}
-\begin{itemize}\small\setstretch{1.05}
-\item P2 due before W3, with kit item 2
-\item Agrawal, Gans \& Goldfarb, \emph{Prediction Machines}, ch.~7--8 (presented in class)\sref{Agrawal2018}
-\item Read The Economist, ``Does AI stop children from learning?'' (Graphic detail, 18 Aug 2026; PDF on eLearn; discussed in Part C)\sref{Economist2026Children}
-\item Watch the two friction clips (discussed in Part C): \href{https://youtube.com/shorts/5klhOEkdCQ4}{\color{srclink}youtube.com/shorts/5klhOEkdCQ4} and \href{https://youtu.be/sDf_TgzrAv8}{\color{srclink}youtu.be/sDf\_TgzrAv8}\sref{NoRules2025,JimAI2025}
-\item Bring one or two comments on each
-\end{itemize}
-\end{column}
-\begin{column}{0.32\textwidth}
-\textbf{Getting Help}
-\begin{itemize}\small\setstretch{1.05}
-\item Online and face-to-face consultations throughout the term
-\item Contact details on eLearn
-\end{itemize}
-\end{column}
-\end{columns}
-\note{By 11:30. W3: Part B continues research cultures, narrowing from cities to heat; Part C is prediction vs judgment. Debate teams are announced at the end of W3.}
-\end{frame}
-
-% ---- 45. Sources ----
-\begin{frame}
-\frametitle{Sources}
-\begin{multicols}{2}
-\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
-\setlength{\bibitemsep}{0.9mm}
-\printbibliography[heading=none]
-\end{multicols}
-\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide.}
-\end{frame}
-
-% ---- 46. Questions ----
-\lastslide
-
-% =========================================================== Extras
-% Moved out of Part A (Dec 2026): the old "How Disciplines Know" stubs, replaced by
-% "Your Courses as Evidence". Empty title-only stubs, kept here unprinted (no frames are
-% deleted). "Connect It to Your Major" was an in-class activity; Part A has none now.
-\iffalse
-\appendix
-\begin{frame}
-\frametitle{Where We Are}
-\end{frame}
-\begin{frame}
-\frametitle{SMU's Seven Schools}
-\end{frame}
-\begin{frame}
-\frametitle{How Each School Knows}
-\end{frame}
-\begin{frame}
-\frametitle{Example Majors as Combinations}
-\end{frame}
-\begin{frame}
-\frametitle{Connect It to Your Major}
-\end{frame}
-% Old Part B discussion and takeaway (replaced Dec 2026 by the Economist discussion)
-\begin{frame}
-\frametitle{Discussion}
-\vfill
-{\large\setstretch{1.1} Which family of fields does your major draw on most, and what is the verb of a question in your field?\par}
-\bigskip
-Follow-ups:
-\begin{itemize}
-\item What does SMU publish little on, and what would it take to answer one question from your major?
-\item Which families does the W1 climate question cross?
-\item Which verb would you argue with?
-\end{itemize}
-\vfill
-\note{Part B discussion, 9:50--10:05.}
-\end{frame}
-
-
-\begin{frame}
-\frametitle{Takeaway}
-\vfill
-{\Large\setstretch{1} Fields differ in the data they trust and the verb they aim for. Integrative work means knowing which ones your question borrows.\par}
-\vfill
 \end{frame}
 
 \fi

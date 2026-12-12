@@ -26,7 +26,7 @@ Discussion prompt: "If AI remixes what people have made, what will your proposal
 
 ## Part D: In-Class Studio
 
-**Individual studio (peer trios).** A full proposal draft and peer review in trios. Submission: P5.
+**Individual studio (peer trios).** A full proposal draft and peer review in trios. Submission: Proposal Step 5.
 
 ## Preparation
 

@@ -4,16 +4,16 @@
 \usepackage{booktabs}
 \usepackage{multicol}
 \usepackage{array}
-\usepackage{qrcode}% repository QR code (frame 54)
+\usepackage{qrcode}% repository QR code (frame 53)
 \hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
 pdftitle={INTS101 Methods Across Majors -- Week 1: Why We're Here: Motivation, Methods and Human Curiosity}}
 
-% Built from slides/W01/outline.md (61 frames); figures are logged in figures/SOURCES.md.
+% Built from slides/W01/outline.md (60 frames); figures are logged in figures/SOURCES.md.
 % Sources are cited per frame with \sref{<key>} from course/references.bib (footline)
 % and listed on the Sources frame; see slides/README.md.
 % Speaker notes give the block times: A 9:00-9:20; B 9:20-10:05 instruction only
 % (no Part B discussion in W1); break 10:05-10:15; C 10:15-11:00: story and video
-% (about 18 min), discussion on frame 48 (15-20 min), then frames 49-52 (about 8 min);
+% (about 18 min), discussion on frame 47 (15-20 min), then frames 48-51 (about 8 min);
 % D 11:00-11:30.
 \newcommand{\weeklabel}{Week 1}
 \newcommand{\classdate}{Thursday 14 January 2027}
@@ -42,19 +42,19 @@ pdftitle={INTS101 Methods Across Majors -- Week 1: Why We're Here: Motivation, M
   \fill[#3] (#1,#2+0.62) circle (0.2);
   \fill[#3] (#1-0.32,#2) -- (#1-0.32,#2+0.18) arc[start angle=180, end angle=0, radius=0.32]
     -- (#1+0.32,#2) -- cycle;}
-% Studio type test used in frame 17
+% Studio type test used in frame 16
 \def\groupword{group}
-% Method family test used in frame 24
-% Dimension test used in frame 17 (the debate week covers all six)
+% Method family test used in frame 23
+% Dimension test used in frame 16 (the debate week covers all six)
 \def\allword{All}
 \def\quantword{quant}
 % Track colour swatch (as frames 10-11) for table headers: \swatch{<colour>}
 \newcommand{\swatch}[1]{\tikz[baseline=-0.6mm]\filldraw[fill=#1, draw=DarkGray, line width=0.4pt] (0,-0.12) rectangle (0.3,0.18);\ }
-% Week note under a semester column, wrapped inside the column (frame 18):
+% Week note under a semester column, wrapped inside the column (frame 17):
 % \weeknote{<x>}{<width>}{<text>}
 \newcommand{\weeknote}[3]{\node[anchor=north, inner sep=0pt, text=DarkGray] at (#1,0.05)
   {\parbox[t]{#2}{\centering\scriptsize\setstretch{1}#3}};}
-% Source icons for TikZ (frame 32), lower-left corner at (<x>,<y>), 0.5 cm square:
+% Source icons for TikZ (frame 31), lower-left corner at (<x>,<y>), 0.5 cm square:
 % a page (study, report), a grid (dataset), a bar chart (business case)
 \newcommand{\pageicon}[2]{\filldraw[fill=white, draw=DarkGray, line width=0.5pt] (#1,#2) -- ++(0.42,0) -- ++(0,0.42) -- ++(-0.12,0.12) -- ++(-0.3,0) -- cycle;
   \foreach \l in {0.12,0.22,0.32}{\draw[gray!70, line width=0.5pt] ($(#1,#2)+(0.07,\l)$) -- ++(0.28,0);}}
@@ -64,9 +64,9 @@ pdftitle={INTS101 Methods Across Majors -- Week 1: Why We're Here: Motivation, M
 \newcommand{\charticon}[2]{\draw[DarkGray, line width=0.5pt, fill=white] (#1,#2) rectangle ++(0.5,0.5);
   \fill[gray!60] ($(#1,#2)+(0.08,0.06)$) rectangle ++(0.08,0.15) ($(#1,#2)+(0.21,0.06)$) rectangle ++(0.08,0.27)
     ($(#1,#2)+(0.34,0.06)$) rectangle ++(0.08,0.36);}
-% Large grey quote mark, hung on the first or last line of a block quote (frame 15)
+% Large grey quote mark, hung on the first or last line of a block quote (frame 14)
 \newcommand{\quotemark}[1]{\smash{\raisebox{-19pt}{\fontsize{52}{52}\selectfont\bfseries\color{LightGray}#1}}}
-% Dimension cell for the six-questions table (frame 51): number, spaced en dash, name;
+% Dimension cell for the six-questions table (frame 50): number, spaced en dash, name;
 % a wrapped name hangs after the dash
 \newcommand{\dimcell}[2]{\setbox0\hbox{#1~--~}\hangindent=\wd0\hangafter=1 #1~--~#2}
 % Lead line under a frame title: \lead{<text>}
@@ -156,17 +156,7 @@ What I would like to cover today (times approximate):
 \note{Part A, 9:00--9:20. About 45 seconds. One sentence on one current project and the methods it combines (for example sensors and surveys, models and interviews). That is the bridge to the next frame and to Part B.}
 \end{frame}
 
-% ---- 8. Getting to know you: your turn (poll; QR only) ----
-\begin{frame}
-\frametitle{Getting to Know You: Your Turn}
-\centering
-\vfill
-\qrTBA[4.4cm]
-\vfill
-\note{Part A, 9:00--9:20. About a minute; keep the poll open while you move on. The questions live in the poll, not on the slide: year of study, your major or focus in five words, where you spent most of your life, an idea you care about, how often you use AI (fixed options: never, monthly, weekly, daily, many times a day) and one thing you want from the course.}
-\end{frame}
-
-% ---- 9. Why the BIS (new) ----
+% ---- 8. Why the BIS (new) ----
 \begin{frame}
 \frametitle{Why the BIS}
 \begin{columns}[c]
@@ -191,6 +181,16 @@ What I would like to cover today (times approximate):
 \end{column}
 \end{columns}
 \note{Part A, 9:00--9:20. About 45 seconds. The three circles are my reading of my own path. Bridge: you are doing deliberately what I did by trial and error, and this course gives you the methods that hold the pieces together.}
+\end{frame}
+
+% ---- 9. Getting to know you: your turn (poll; QR only) ----
+\begin{frame}
+\frametitle{Getting to Know You: Your Turn}
+\centering
+\vfill
+\qrTBA[4.4cm]
+\vfill
+\note{Part A, 9:00--9:20. About a minute; keep the poll open while you move on. The questions live in the poll, not on the slide: year of study, your major or focus in five words, where you spent most of your life, an idea you care about, how often you use AI (fixed options: never, monthly, weekly, daily, many times a day) and one thing you want from the course.}
 \end{frame}
 
 % ---- 10. Two tracks (new; brochure facts only) ----
@@ -257,32 +257,10 @@ Final output & A thesis of 10,000--12,000 words & A report of about 6,000 words 
 \vfill
 \raggedright
 CIS advises settling your capstone or thesis direction by the end of Year 2\srefnote{CIS Professional Track Competencies Advising Guide, 2026}
-\note{Part A, 9:00--9:20. About a minute. Backward design: start from the final project and work back. CIS advises settling the capstone or thesis direction by the end of Year 2, and most of this class is in Year 2, so this is the right moment. Kit item 1, done after class with P1 (see Before Next Week): your track (provisional), your final-year term, and the term you need to start planning. Paraphrased from the CIS advising guide (2026).}
+\note{Part A, 9:00--9:20. About a minute. Backward design: start from the final project and work back. CIS advises settling the capstone or thesis direction by the end of Year 2, and most of this class is in Year 2, so this is the right moment. Paraphrased from the CIS advising guide (2026).}
 \end{frame}
 
-% ---- 13. What IM Build is (new; from the IM Build README) ----
-\begin{frame}
-\frametitle{What IM Build Is}
-\centering
-\vfill
-\begin{tikzpicture}[imstep/.style={card, fill=gray!12, text width=3.3cm, minimum height=1.6cm, font=\normalsize}]
-  \node[imstep] (s1) at (0,0) {\textbf{Competency Snapshot}\\{\small where your course evidence is strongest and thinnest}};
-  \node[imstep] (s2) at (4.6,0) {\textbf{AI-Assisted Advising Session}\\{\small a guided conversation}};
-  \node[imstep] (s3) at (9.2,0) {\textbf{Competency Map Report}\\{\small to discuss with your advisor}};
-  \draw[arrow] (s1) -- (s2);
-  \draw[arrow] (s2) -- (s3);
-\end{tikzpicture}
-\vfill
-\raggedright
-\begin{itemize}
-\item Part A walks through it by hand over the semester, one step a week
-\item Each step becomes an item in your Final Project Kit, done with that week's submission
-\end{itemize}
-\srefnote{IM Build, an advising workflow for CIS individualised majors}
-\note{Part A, 9:00--9:20. About a minute. IM Build is the advising workflow behind Part A: a competency snapshot of your course evidence, an AI-assisted advising session in which you make the choices (anchor, accelerators, the evidence you add), and a Competency Map report you take to your advisor. In this course we do it by hand, one step a week in Part A (W2 your courses as evidence, W3 job descriptions, then W4--6 the analysis, the matrix and STAR), so you understand each step. No in-class activity: the kit item goes with each week's submission.}
-\end{frame}
-
-% ---- 14. Where INTS101 sits (new; brochure facts only) ----
+% ---- 13. Where INTS101 sits (new; brochure facts only) ----
 \begin{frame}
 \frametitle{Where INTS101 Sits}
 \centering
@@ -320,7 +298,7 @@ One of four Integrative Studies Core CUs every BIS student takes\sref{CIS2026}
 \note{Part A, 9:00--9:20. About a minute. The degree is 36 CUs: SMU Core 12, Integrative Studies 16, free electives 8. Inside Integrative Studies: the core of 4 CUs (INTS101 is one), electives of 10--11 CUs, and the capstone or thesis of 1--2 CUs; the dashed line marks that the final project is one or two CUs. INTS101 sits at the start of the Integrative Studies block and points at its end.}
 \end{frame}
 
-% ---- 15. The quote (new) ----
+% ---- 14. The quote (new) ----
 \begin{frame}
 \centering
 \vfill
@@ -334,7 +312,7 @@ One of four Integrative Studies Core CUs every BIS student takes\sref{CIS2026}
 \note{Part A, 9:00--9:20. 30 seconds, then pause. Jobs said this about a talented colleague, not about students. Don't argue for it; use it to ask: if no one can make you work hard, what will? It comes back at the end of the curiosity thread in Part C.}
 \end{frame}
 
-% ---- 16. Intrinsic vs extrinsic (new) ----
+% ---- 15. Intrinsic vs extrinsic (new) ----
 \begin{frame}
 \frametitle{Intrinsic vs Extrinsic: Which Lasts?}
 \centering
@@ -362,34 +340,36 @@ Which of these still works after the grade is in and the job is found?
 \note{Part A, 9:00--9:20. About a minute. Not a moral contrast: everyone needs some extrinsic motivation. The question is what keeps you going on a long project such as the capstone. Show of hands: who chose the focus of their major mostly for curiosity, mostly for jobs, or both? Part C returns to this with assessment-based versus curiosity-based learning.}
 \end{frame}
 
-% ---- 17. The semester, W1-7 (new) ----
+% ---- 16. The semester, W1-7 (new) ----
 \begin{frame}
 \frametitle{The Semester: Exploring and Utilising Knowledge (W1--7)}
 \lead{Using AI to tackle a real problem}
 \centering
 \begin{tikzpicture}[x=2.12cm]
   \foreach \i/\theme/\stype/\sub/\extra/\dim in {
-      1/{Why We're Here}/indiv/P1/trios/1,
-      2/{Fields of Knowledge}/indiv/P2/{}/2,
-      3/{What You Bring}/indiv/P3/{teams announced}/3,
-      4/{Numbers in the Real World}/group/G1/{team kickoff}/4,
-      5/{Words and Meaning}/group/G2/{}/5,
-      6/{Rigour and Trust}/group/G3/{}/6,
+      1/{Why We're Here}/indiv/{Proposal Step 1}/trios/1,
+      2/{Fields of Knowledge}/indiv/{Proposal Step 2}/{}/2,
+      3/{What You Bring}/indiv/{Proposal Step 3}/{teams announced}/3,
+      4/{Numbers in the Real World}/group/{Team Log 1}/{team kickoff}/4,
+      5/{Words and Meaning}/group/{Team Log 2}/{}/5,
+      6/{Rigour and Trust}/group/{Team Log 3}/{}/6,
       7/{The AI Debate}/group/Debate/{}/All}{
     \pgfmathsetmacro{\cx}{\i-0.5}
     \node[weekhead, minimum width=2.02cm] at (\cx,3.6) {W\i};
     \node[anchor=north, text width=1.95cm, align=center, font=\small] at (\cx,3.25) {\theme};
-    \node[chip, fill=\stype, minimum width=1.95cm] at (\cx,1.25)
+    \node[chip, fill=\stype, minimum width=1.95cm] at (\cx,1.4)
       {\ifx\stype\groupword Group\else Individual\fi};
-    \node[font=\small\bfseries] at (\cx,0.75) {\sub};
+    % The submission's name, on up to two lines inside the column
+    \node[anchor=north, inner sep=0pt] at (\cx,1.08)
+      {\parbox[t]{1.95cm}{\centering\small\bfseries\setstretch{1}\sub}};
     % Each week's note wraps inside its own column, so neighbours never touch
-    \node[anchor=north, inner sep=0pt, text=DarkGray] at (\cx,0.5)
+    \node[anchor=north, inner sep=0pt, text=DarkGray] at (\cx,0.2)
       {\parbox[t]{1.8cm}{\centering\scriptsize\setstretch{1}\extra}};
     \ifx\dim\allword
       \node[fill=partC, text=white, font=\small\bfseries, rounded corners=0.25cm,
-        minimum height=0.5cm, minimum width=1.6cm, inner sep=0pt] at (\cx,-0.45) {All six};
+        minimum height=0.5cm, minimum width=1.6cm, inner sep=0pt] at (\cx,-0.75) {All six};
     \else
-      \node[dimdot] at (\cx,-0.45) {\dim};
+      \node[dimdot] at (\cx,-0.75) {\dim};
     \fi
   }
 \end{tikzpicture}
@@ -403,10 +383,10 @@ Which of these still works after the grade is in and the job is found?
   \node[dimdot] at (10.1,0) {1};
   \node[anchor=west, font=\small] at (10.45,0) {AI dimension};
 \end{tikzpicture}
-\note{Part A, 9:00--9:20. Frames 17--22 are a quick tour, about seven minutes in total; this one about a minute. Weeks 1--7, Exploring and Utilising Knowledge, build the toolkit while you use AI on a real problem: what AI knows was built from evidence people produced with these methods, so it is a powerful way to find and extract it. W1--3 are individual studios with your trio (P1--P3); debate teams are announced in W3; W4--6 are group studios (team kickoff and G1, then G2 and G3); W7 is the AI debate. One AI dimension a week in W1--6, all six in the debate.}
+\note{Part A, 9:00--9:20. Frames 16--21 are a quick tour, about seven minutes in total; this one about a minute. Weeks 1--7, Exploring and Utilising Knowledge, build the toolkit while you use AI on a real problem: what AI knows was built from evidence people produced with these methods, so it is a powerful way to find and extract it. W1--3 are individual studios with your trio (Proposal Steps 1--3); debate teams are announced in W3; W4--6 are group studios (team kickoff and Team Log 1, then Team Logs 2 and 3); W7 is the AI debate. One AI dimension a week in W1--6, all six in the debate.}
 \end{frame}
 
-% ---- 18. The semester, W8-13 (new) ----
+% ---- 17. The semester, W8-13 (new) ----
 \begin{frame}
 \frametitle{The Semester: Creating Knowledge (W9--13)}
 \lead{Your capstone or thesis proposal}
@@ -423,7 +403,7 @@ Which of these still works after the grade is in and the job is found?
   % W8 recess
   \node[chip, fill=gray!40, minimum width=2.3cm] at (0.5,0.8) {No Class};
   % W9 and W10: individual studios and consultations
-  \foreach \cx/\sub/\extra in {1.5/P4/{}, 2.5/P5/{full draft, trio review; last in-person class}}{
+  \foreach \cx/\sub/\extra in {1.5/{Proposal Step 4}/{}, 2.5/{Proposal Step 5}/{full draft, trio review; last in-person class}}{
     \node[chip, fill=indiv, minimum width=2.3cm] at (\cx,0.8) {Individual};
     \node[font=\small\bfseries] at (\cx,0.3) {\sub};
     \weeknote{\cx}{2.2cm}{\extra}
@@ -432,16 +412,16 @@ Which of these still works after the grade is in and the job is found?
   % W11 deadline
   \node[chip, fill=RubineRed, minimum width=2.3cm] at (3.5,0.8) {Deadline};
   \node[font=\small\bfseries] at (3.5,0.3) {End of W11};
-  \weeknote{3.5}{2.2cm}{proposal + P6 video pitch due}
+  \weeknote{3.5}{2.2cm}{proposal + Proposal Step 6 (video pitch) due}
   % W12-13 exams
   \node[chip, fill=indiv, minimum width=4.8cm] at (5,0.8) {Individual};
   \node[font=\small\bfseries] at (5,0.3) {Oral exams};
   \weeknote{5}{4.6cm}{small groups, no devices or AI}
 \end{tikzpicture}
-\note{Part A, 9:00--9:20. About a minute. Weeks 9--13 are Creating Knowledge: AI can only remix what was recorded, so this half asks you to add something new. Week 8 is recess. W9: into the field, P4, consultations. W10: designing your degree and proposal, and back to curiosity; a full draft with trio peer review (P5), consultations, and the last in-person class. W11: a recorded lecture and no class; the proposal and the P6 video pitch are due at the end of that week. W12--13: oral exams in small groups, no devices or AI.}
+\note{Part A, 9:00--9:20. About a minute. Weeks 9--13 are Creating Knowledge: AI can only remix what was recorded, so this half asks you to add something new. Week 8 is recess. W9: into the field, Proposal Step 4, consultations. W10: designing your degree and proposal, and back to curiosity; a full draft with trio peer review (Proposal Step 5), consultations, and the last in-person class. W11: a recorded lecture and no class; the proposal and Proposal Step 6 (video pitch) are due at the end of that week. W12--13: oral exams in small groups, no devices or AI.}
 \end{frame}
 
-% ---- 19. Every class (new) ----
+% ---- 18. Every class (new) ----
 \begin{frame}
 \frametitle{Every Class}
 \centering
@@ -466,10 +446,10 @@ Which of these still works after the grade is in and the job is found?
 \item D is hands-on: your proposal or your debate team
 \end{itemize}
 \vfill
-\note{Part A, 9:00--9:20. About a minute. The same four parts every week, always in this order, but their lengths vary with the week's content (a typical week: A 20 minutes, B 45, a 10-minute break, C 45, D 30). Part A is taught, with no in-class activity: the week's kit item goes with your submission. Each week has two discussions of about 15 minutes, one on the required video and one on the required Economist article, in Part B or Part C (this week has one, on the video). Part D is where the projects move forward. No grading here: that is frame 22.}
+\note{Part A, 9:00--9:20. About a minute. The same four parts every week, always in this order, but their lengths vary with the week's content (a typical week: A 20 minutes, B 45, a 10-minute break, C 45, D 30). Part A is taught, with no in-class activity. Each week has two discussions of about 15 minutes, one on the required video and one on the required Economist article, in Part B or Part C (this week has one, on the video). Part D is where the projects move forward. No grading here: that is frame 21.}
 \end{frame}
 
-% ---- 20. How you prepare (new) ----
+% ---- 19. How you prepare (new) ----
 \begin{frame}
 \frametitle{How You Prepare}
 \centering
@@ -500,7 +480,7 @@ Optional readings are for interest: never assumed in class.
 \note{Part A, 9:00--9:20. About a minute. Required means discussed in class, with one exception: this week's Economist article is read for background and mentioned in Part C, not discussed. Each week normally has one required reading (an Economist article) and one required video, done in the 8:15--9:00 flipped slot, with one or two written comments or questions on each. In class, instruction, then two discussions of about 15 minutes, one on the video and one on the article, each in Part B or Part C; part lengths vary by week. Week 1 has one discussion, on the video.}
 \end{frame}
 
-% ---- 21. Two projects (new) ----
+% ---- 20. Two projects (new) ----
 \begin{frame}
 \frametitle{Two Projects}
 \centering
@@ -515,15 +495,15 @@ Optional readings are for interest: never assumed in class.
     {\textbf{Group: the debate}\\Teams formed from your course histories};
   \fill[group!25, rounded corners=2pt] (2,1.2) rectangle (7,2.0);
   \node[chip, fill=group, minimum width=0.7cm] at (2.5,1.6) {T};
-  \node[chip, fill=group, minimum width=2.2cm] at (4.5,1.6) {G1--G3};
+  \node[chip, fill=group, minimum width=2.2cm] at (4.5,1.6) {Logs 1--3};
   \node[chip, fill=group, minimum width=0.7cm] at (6.5,1.6) {D};
   % Individual lane
   \node[anchor=east, align=right, font=\small, text width=4.3cm] at (-0.3,-0.4)
-    {\textbf{Individual: your proposal}\\Built P1--P6 with your trio, defended in an oral exam};
+    {\textbf{Individual: your proposal}\\Proposal Steps 1--6 with your trio, then an oral exam};
   \fill[indiv!25, rounded corners=2pt] (0,-0.8) rectangle (13,0);
-  \node[chip, fill=indiv, minimum width=2.2cm] at (1.5,-0.4) {P1--P3};
-  \node[chip, fill=indiv, minimum width=1.45cm] at (9,-0.4) {P4--P5};
-  \node[chip, fill=indiv, minimum width=0.7cm] at (10.5,-0.4) {P6};
+  \node[chip, fill=indiv, minimum width=2.2cm] at (1.5,-0.4) {Steps 1--3};
+  \node[chip, fill=indiv, minimum width=1.45cm] at (9,-0.4) {4--5};
+  \node[chip, fill=indiv, minimum width=0.7cm] at (10.5,-0.4) {6};
   \node[chip, fill=indiv, minimum width=1.45cm] at (12,-0.4) {Oral};
 \end{tikzpicture}
 
@@ -531,10 +511,10 @@ Optional readings are for interest: never assumed in class.
 \raggedright
 W7 debate: how much will AI change a job in your area? \hfill {\small T = teams announced \quad D = debate}
 \vfill
-\note{Part A, 9:00--9:20. About a minute. If Part A runs long, this is the first frame to cut. Group project: teams formed from your course histories (team size not yet decided), announced in W3; G1--G3 in W4--6; the debate in W7 on how much AI will change a job in your area. Individual project: your proposal, built step by step from P1 to P6 with your trio, submitted at the end of W11 and defended in an oral exam in W12--13.}
+\note{Part A, 9:00--9:20. About a minute. If Part A runs long, this is the first frame to cut. Group project: teams formed from your course histories (team size not yet decided), announced in W3; Team Logs 1--3 in W4--6; the debate in W7 on how much AI will change a job in your area. Individual project: your proposal, built step by step through Proposal Steps 1--6 with your trio (Step 6 is the video pitch), submitted at the end of W11 and defended in an oral exam in W12--13.}
 \end{frame}
 
-% ---- 22. How you're graded (from the course outline) ----
+% ---- 21. How you're graded (from the course outline) ----
 \begin{frame}
 \frametitle{How You're Graded}
 \centering
@@ -545,7 +525,7 @@ W7 debate: how much will AI change a job in your area? \hfill {\small T = teams 
 \textbf{Component} & \textbf{Weight} & \textbf{What It Covers} \\
 \midrule
 Participation & 20\% & Discussions and studios \\
-Weekly studio submissions & 10\% & Short P and G submissions (best 8 of 9) \\
+Weekly studio submissions & 10\% & Proposal Steps 1--6 and Team Logs 1--3 (best 8 of 9) \\
 Group debate & 30\% & Your team's evidence work (W4--6) and debate (W7), plus peer evaluation \\
 Research proposal & 15\% & Your proposal in the CIS format for your track, due W11 \\
 Oral exam & 25\% & Defend your proposal, W12--13 \\
@@ -569,33 +549,30 @@ Oral exam & 25\% & Defend your proposal, W12--13 \\
 % =========================================================== Part B (9:20-10:05)
 \partslide{B}{The Research Toolkit}{45 min}
 
-% ---- 24. Part B this semester (new) ----
+% ---- 23. Part B this semester (new) ----
 \begin{frame}
 \frametitle{Part B This Semester}
 \lead{Each week: research culture, methods and practical tools}
 \centering
 \begin{tikzpicture}
-  \foreach \c/\r/\w/\fam/\topic/\tool in {
-      0/0/W1/mixed/{The toolkit and why we create evidence}/{The toolkit map},
-      1/0/W2/mixed/{Research cultures (1): fields of knowledge}/{SciVal topic maps},
-      2/0/W3/mixed/{Research cultures (2): how fields study heat}/{Survey platforms, reference managers},
-      3/0/W4/quant/{The quantitative toolkit}/{Spreadsheets, statistics software},
-      0/1/W5/qual/{The qualitative toolkit}/{Qualitative coding software},
-      1/1/W6/mixed/{Rigour on both sides}/{Preregistration, open science},
-      2/1/W9/qual/{Fieldwork and ethics}/{Recorders, transcription, mapping},
-      3/1/W10/mixed/{Combining methods}/{Preparing for ethics review}}{
+  \foreach \c/\r/\w/\fam/\topic in {
+      0/0/W1/mixed/{Research Toolkit and Why We Create Evidence},
+      1/0/W2/mixed/{Research Cultures (1): Fields of Knowledge and How They Differ},
+      2/0/W3/mixed/{Research Cultures (2): How Fields Study Heat in Cities},
+      3/0/W4/quant/{Quantitative Evidence},
+      0/1/W5/qual/{Qualitative Evidence},
+      1/1/W6/mixed/{Rigour on Both Sides},
+      2/1/W9/qual/{Fieldwork, Ethics and What AI Can't Reach},
+      3/1/W10/mixed/{Mixed Methods and Curiosity}}{
     \ifx\fam\quantword\def\tc{white}\else\def\tc{BlackGray}\fi
-    % Fixed card: a 0.75 cm colour strip, then a 2.85 cm text area. The title (up to
-    % three lines, never hyphenated) and the tool line (from a fixed position below
-    % it) are set in their own fixed-width boxes, so nothing runs out of the card.
+    % Fixed card: a 0.75 cm colour strip, then a 2.85 cm text area holding the week's
+    % Part B title (from that week's lesson plan), centred vertically, never hyphenated.
     \begin{scope}[shift={(\c*3.72,-\r*2.45)}]
       \fill[\fam] (0,0) rectangle (0.75,2.25);
       \node[text=\tc, font=\small\bfseries] at (0.375,1.125) {\w};
       \draw[LightGray, line width=0.6pt] (0.75,0) rectangle (3.6,2.25);
-      \node[anchor=north west, inner sep=0pt] at (0.85,2.13)
-        {\parbox[t]{2.67cm}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\setstretch{1}\small\bfseries\topic}};
-      \node[anchor=north west, inner sep=0pt, text=DarkGray] at (0.85,0.78)
-        {\parbox[t]{2.67cm}{\raggedright\hyphenpenalty=10000\setstretch{1}\scriptsize\tool}};
+      \node[anchor=west, inner sep=0pt] at (0.85,1.125)
+        {\parbox{2.67cm}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\setstretch{1}\small\bfseries\topic}};
     \end{scope}
   }
 \end{tikzpicture}
@@ -608,9 +585,9 @@ Oral exam & 25\% & Defend your proposal, W12--13 \\
 \note{Part B instruction, 9:20--10:05. About two minutes. The roadmap for Part B: each week covers research culture and methods, with the practical tools that go with them. W2 and W3 compare research cultures across fields, with cities and then heat in cities as the shared context. The colour is the week's main method family (my classification: W9 leans qualitative through fieldwork; W1, W2, W3, W6 and W10 mix both). W7 is the debate and W8 recess, so Part B skips them.}
 \end{frame}
 
-% ---- 25. One question, many methods (new) ----
+% ---- 24. How different fields would study Singapore's heat (new) ----
 \begin{frame}
-\frametitle{One Question, Many Methods}
+\frametitle{How Different Fields Would Study Singapore's Heat}
 \centering
 \vfill
 \begin{tikzpicture}
@@ -633,7 +610,7 @@ Same question, four kinds of evidence, four different answers
 \note{Part B instruction, 9:20--10:05. About four minutes. Ask the room first: how would your major answer this? Then reveal the four cards. None of the four is wrong; each answers a slightly different question (output, exposure, where, why). Methods follow from which version of the question you care about. The examples are illustrative, not real studies.}
 \end{frame}
 
-% ---- 26. The toolkit map (new) ----
+% ---- 25. The toolkit map (new) ----
 \begin{frame}
 \frametitle{The Toolkit Map}
 \centering
@@ -661,7 +638,7 @@ Same question, four kinds of evidence, four different answers
 \note{Part B instruction, 9:20--10:05. About four minutes. Quantitative: numbers, measurement, statistics. Qualitative: words, cases, meaning. Mixed: both, on purpose. The bars are my rough placement; invite students to challenge them (empirical legal studies is quantitative; experimental economics and HCI research mix methods). The BIS bar spans everything: integrative students need to read across the whole range.}
 \end{frame}
 
-% ---- 27. What counts as evidence (new; even 3x2 grid) ----
+% ---- 26. What counts as evidence (new; even 3x2 grid) ----
 \begin{frame}
 \frametitle{What Counts as Evidence}
 \centering
@@ -686,7 +663,7 @@ Each school trusts some kinds of evidence more than others. Which does your majo
 \note{Part B instruction, 9:20--10:05. About four minutes. Ask students to claim the card closest to the focus of their individualised major. Disagreements between disciplines are often about evidence, not conclusions: an economist and a lawyer can agree on a fact but accept it for different reasons. The school labels are examples, not exclusive.}
 \end{frame}
 
-% ---- 28. Why we create evidence (new; track colours as frames 10-11) ----
+% ---- 27. Why we create evidence (new; track colours as frames 10-11) ----
 \begin{frame}
 \frametitle{Why We Create Evidence}
 \lead{Two purposes, one for each track}
@@ -707,10 +684,10 @@ Each school trusts some kinds of evidence more than others. Which does your majo
 \raggedright
 Most projects do some of both, but one purpose usually leads.
 \vfill
-\note{Part B instruction, 9:20--10:05. About four minutes; frames 28--32 are the core of Part B. The two purposes map onto the two tracks from frames 10--11 (same colours): the Research Track ends in a senior thesis that adds to the body of knowledge; the Professional Track ends in a capstone that informs a decision. Ask: which purpose is your project idea closer to right now?}
+\note{Part B instruction, 9:20--10:05. About four minutes; frames 27--31 are the core of Part B. The two purposes map onto the two tracks from frames 10--11 (same colours): the Research Track ends in a senior thesis that adds to the body of knowledge; the Professional Track ends in a capstone that informs a decision. Ask: which purpose is your project idea closer to right now?}
 \end{frame}
 
-% ---- 29. Evidence for knowledge: the research path (new; cycle) ----
+% ---- 28. Evidence for knowledge: the research path (new; cycle) ----
 \begin{frame}
 \frametitle{Evidence for Knowledge: The Research Path}
 \begin{columns}[c]
@@ -746,29 +723,45 @@ Most projects do some of both, but one purpose usually leads.
 \note{Part B instruction, 9:20--10:05. About six minutes. Walk the cycle once: a question, what is already known and where the gap is, a method, new evidence, peer review, and the body of knowledge grows, which raises the next question. What counts here: rigour, transparency, and a genuine contribution, judged by other researchers. TODO: one example from my own published research.}
 \end{frame}
 
-% ---- 30. Evidence for decisions: the business case (new; left-to-right flow) ----
+% ---- 29. Evidence for decisions: the business case (new; cycle, mirroring frame 28) ----
 \begin{frame}
 \frametitle{Evidence for Decisions: The Business Case}
+\begin{columns}[c]
+\begin{column}{0.66\textwidth}
 \centering
-\vfill
-\begin{tikzpicture}
-  % Six steps read left to right in two rows; the return arrow runs in the gap between them
-  \foreach \t/\x/\y [count=\i] in {A Decision to Make/0/1.1, Options/4.6/1.1, {Evidence That's Good Enough and on Time}/9.2/1.1,
-                                   {Costs, Benefits and Risks}/0/-1.1, A Recommendation/4.6/-1.1, Action/9.2/-1.1}{
-    \node[card, fill=gray!18, text width=3.3cm, minimum height=1.25cm] (d\i) at (\x,\y) {\t};
-    \node[font=\scriptsize\bfseries, text=DarkGray, anchor=north west, inner sep=1.5pt] at (d\i.north west) {\i};}
-  \foreach \i/\j in {1/2, 2/3, 4/5, 5/6}{\draw[arrow] (d\i) -- (d\j);}
-  \draw[arrow, rounded corners=4pt] (d3.south) -- ++(0,-0.48) -| (d4.north);
+\begin{tikzpicture}[cyc/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=DarkGray}]
+  % Same geometry as frame 28: six boxes round a rounded rectangle, read clockwise
+  % (top row left to right, then bottom row right to left), in the Professional Track grey.
+  \foreach \t/\x/\y [count=\i] in {A Decision to Make/0/1.2,
+                                   Options/3.45/1.2,
+                                   Good-Enough Evidence/6.9/1.2,
+                                   {Weigh Costs, Benefits and Risks}/6.9/-1.2,
+                                   Recommend and Act/3.45/-1.2,
+                                   Monitor the Results/0/-1.2}{
+    \node[card, fill=gray!18, text width=2.25cm, minimum height=1.35cm] (d\i) at (\x,\y) {\t};}
+  \draw[cyc] (d1) -- (d2);
+  \draw[cyc] (d2) -- (d3);
+  \draw[cyc] (d3) -- (d4);
+  \draw[cyc] (d4) -- (d5);
+  \draw[cyc] (d5) -- (d6);
+  \draw[cyc] (d6) -- (d1);
 \end{tikzpicture}
-
-\bigskip
-\raggedright
-\textbf{What counts:} relevance, timeliness, and the cost of being wrong
-\vfill
-\note{Part B instruction, 9:20--10:05. About six minutes. Read the flow left to right: a decision to make, the options, evidence that is good enough and on time, the costs, benefits and risks, a recommendation, then action. The standard is different from frame 29: not ``is this new and rigorous?'' but ``is it relevant, is it in time, and what does it cost if we are wrong?'' TODO: one example from industry or practice.}
+\end{column}
+\begin{column}{0.3\textwidth}
+\textbf{What counts}
+\begin{itemize}
+\item Relevance
+\item Timeliness
+\item The cost of being wrong
+\end{itemize}
+\end{column}
+\end{columns}
+\medskip
+Research asks ``what is true?''; decisions ask ``what should we do, given what we know now?''
+\note{Part B instruction, 9:20--10:05. About six minutes. Read it as a cycle, like frame 28: a decision to make, the options, evidence that is good enough and on time, weigh the costs, benefits and risks, recommend and act, monitor the results, and that feeds the next decision. The standard is different from frame 28: not ``is this new and rigorous?'' but ``is it relevant, is it in time, and what does it cost if we are wrong?'' TODO: one example from industry or practice.}
 \end{frame}
 
-% ---- 31. Same question, two purposes (new; side-by-side table) ----
+% ---- 30. Same question, two purposes (new; side-by-side table) ----
 \begin{frame}
 \frametitle{Same Question, Two Purposes}
 \centering
@@ -791,10 +784,10 @@ Timeline & Months to years & Weeks \\
 Output & A thesis that adds to knowledge & A recommendation \\
 \bottomrule
 \end{tabular}\par}
-\note{Part B instruction, 9:20--10:05. About six minutes. The same question as frame 25, taken two ways. What changes: the audience, the standard of proof, the timeline and the output. Neither is the lesser version; they answer to different people. Ask: which column does your idea sit in, and who would you need to convince?}
+\note{Part B instruction, 9:20--10:05. About six minutes. The same question as frame 24, taken two ways. What changes: the audience, the standard of proof, the timeline and the output. Neither is the lesser version; they answer to different people. Ask: which column does your idea sit in, and who would you need to convince?}
 \end{frame}
 
-% ---- 32. From the world's evidence to AI's predictions (new; sources feed a model) ----
+% ---- 31. From the world's evidence to AI's predictions (new; sources feed a model) ----
 \begin{frame}
 \frametitle{From the World's Evidence to AI's Predictions}
 \centering
@@ -819,7 +812,7 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \item AI models learn from that record to make predictions about how to solve problems
 \end{itemize}
 \al{AI is only as good as the evidence people created.}
-\note{Part B instruction, 9:20--10:05. About five minutes; the last instruction frame of Part B. Both purposes from frames 28--31 leave evidence behind: studies and reports, datasets, business cases. Together they are the world's record, and AI models learn from that record to predict how to solve problems. So AI is only as good as the evidence people created. This is the bridge to Part C: its divider subtitle (frame 34) says the same thing, and Part C asks what that means for you. Close Part B with the takeaway: researchers create evidence to add to what we know; professionals use evidence to decide; AI draws on both.}
+\note{Part B instruction, 9:20--10:05. About five minutes; the last instruction frame of Part B. Both purposes from frames 27--30 leave evidence behind: studies and reports, datasets, business cases. Together they are the world's record, and AI models learn from that record to predict how to solve problems. So AI is only as good as the evidence people created. This is the bridge to Part C: its divider subtitle (frame 33) says the same thing, and Part C asks what that means for you. Close Part B by saying it in one line: researchers create evidence to add to what we know; professionals use evidence to decide; AI draws on both.}
 \end{frame}
 
 % =========================================================== Break (10:05-10:15)
@@ -830,9 +823,9 @@ Output & A thesis that adds to knowledge & A recommendation \\
 % the discussion on 46 (15-20 min, straight after the video), then 47-52 (about 8 min:
 % the craving pathway, the dimensions, the AI rules and how I used AI). Ends on 53.
 \partslide[][What AI knows is built from the evidence people created with these methods, over decades and centuries.]{C}{Curiosity, Assessment and AI}{45 min}
-\note{Part C, 10:15--11:00. Read the subtitle, then link it to Part B: what a foundation model knows is an aggregation of the evidence people produced, over decades and centuries, with the methods Part B teaches. That is why the Exploring and Utilising Knowledge half (W1--7) leans on AI: it is a powerful way to find and extract that evidence. It can only remix what was recorded, which is why Creating Knowledge (W9--13) asks you to add something new. Today: the curiosity story and the video (frames 35--47, about 18 minutes, including the National Day Rally clip), the discussion straight after the video (frame 48, 15--20 minutes), then the craving pathway, the dimensions, the course's AI rules and how I used AI to build the course (frames 49--54, about 8 minutes).}
+\note{Part C, 10:15--11:00. Read the subtitle, then link it to Part B: what a foundation model knows is an aggregation of the evidence people produced, over decades and centuries, with the methods Part B teaches. That is why the Exploring and Utilising Knowledge half (W1--7) leans on AI: it is a powerful way to find and extract that evidence. It can only remix what was recorded, which is why Creating Knowledge (W9--13) asks you to add something new. Today: the curiosity story and the video (frames 34--46, about 18 minutes, including the National Day Rally clip), the discussion straight after the video (frame 47, 15--20 minutes), then the craving pathway, the dimensions, the course's AI rules and how I used AI to build the course (frames 48--53, about 8 minutes).}
 
-% ---- 35. Why Singapore sorts by merit (own text: COR3001 W7 S030) ----
+% ---- 34. Why Singapore sorts by merit (own text: COR3001 W7 S030) ----
 \begin{frame}
 \frametitle{Why Singapore Sorts by Merit}
 \begin{itemize}
@@ -841,19 +834,19 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \item People in important jobs who aren't a good fit would have significant consequences
 \item If your doctor, lawyer or engineer got the job only because their parents were well connected, we would have big problems
 \end{itemize}
-\note{Part C, story and video, 10:15--10:33. The curiosity story and the video (frames 35--47) take about 18 minutes, including the clip; this frame about a minute and a half. From my COR3001 lecture on welfare and meritocracy (W7, slide 30): why it matters for Singapore. Singapore is small and has no natural resources, so allocating people well is how the economy succeeds. The next frames ask how school does that sorting, and what it costs.}
+\note{Part C, story and video, 10:15--10:33. The curiosity story and the video (frames 34--46) take about 18 minutes, including the clip; this frame about a minute and a half. From my COR3001 lecture on welfare and meritocracy (W7, slide 30): why it matters for Singapore. Singapore is small and has no natural resources, so allocating people well is how the economy succeeds. The next frames ask how school does that sorting, and what it costs.}
 \end{frame}
 
-% ---- 36. How Singapore does meritocracy in education (COR3001 W7 S032; MOE diagram) ----
+% ---- 35. How Singapore does meritocracy in education (COR3001 W7 S032; MOE diagram) ----
 % TODO: add the MOE page URL for this diagram once it can be verified (not found, Dec 2026).
 \imageframe[How Singapore Does Meritocracy in Education]{sg-education-pathways.png}{\srefnote{Singapore education pathways diagram: Ministry of Education (MOE), Singapore}}
 \note{Part C, story and video, 10:15--10:33. About a minute and a half (COR3001 W7, slide 32). Walk the pathways from left to right: PSLE at the end of primary school, then the secondary routes and the national exams, then post-secondary. Each exam sorts students onto a route. The diagram shows the older secondary streams; streaming has since been replaced by Full Subject-Based Banding, but the exams still sort.}
 
-% ---- 37. Singapore wins the "exam of exams" (COR3001 W7 S033; Wikipedia screenshot) ----
+% ---- 36. Singapore wins the "exam of exams" (COR3001 W7 S033; Wikipedia screenshot) ----
 \imageframe[Singapore Wins the ``Exam of Exams'']{pisa-2022-ranking.png}{\sref{WikipediaPISA2026,OECD2023}}
 \note{Part C, story and video, 10:15--10:33. About a minute (COR3001 W7, slide 33). PISA, the OECD's international assessment of 15-year-olds, is the ``exam of exams''. In PISA 2022 Singapore ranked first in mathematics, science and reading. The screenshot is the Wikipedia summary; the OECD report is the primary source.}
 
-% ---- 38. Assessment-based learning and its critics (own text: COR3001 W7 S031, S034) ----
+% ---- 37. Assessment-based learning and its critics (own text: COR3001 W7 S031, S034) ----
 \begin{frame}
 \frametitle{Assessment-Based Learning and Its Critics}
 \lead{The good side: talent and hard work are rewarded, and people are ``better matched'' with their careers}
@@ -879,15 +872,15 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \note{Part C, story and video, 10:15--10:33. About two minutes (COR3001 W7, slides 31 and 34). Give the good side its due first: talent and hard work are rewarded, and people are better matched with their careers. Then the criticisms of meritocracy, and of assessment-based education in particular. Ask: who in the room recognises this?}
 \end{frame}
 
-% ---- 39. National Day Rally 2024 (COR3001 W7 S035; video clip) ----
+% ---- 38. National Day Rally 2024 (COR3001 W7 S035; video clip) ----
 \imageframe[National Day Rally 2024]{ndr-2024-pm-wong.png}{\sref{CNA2024}}
 \note{Part C, story and video, 10:15--10:33. Play in class; timestamp TODO. About three minutes with the clip (COR3001 W7, slide 35). The link is in the footline.}
 
-% ---- 40. Singapore is rethinking the stakes (COR3001 W7 S036; headline screenshots) ----
+% ---- 39. Singapore is rethinking the stakes (COR3001 W7 S036; headline screenshots) ----
 \imageframe[Singapore Is Rethinking the Stakes]{exam-stakes-headlines.png}{\sref{Tushara2026,Ang2026,Thng2026,Tan2026}}
 \note{Part C, story and video, 10:15--10:33. About a minute and a half (COR3001 W7, slide 36); the four articles are linked in the footline. TODO (Clayton): open and check each article before class (headline, date and what it actually says), and add one sentence per article here; until then, show the headlines only and don't summarise them. The debate is about lowering the stakes of the PSLE and about exam stress. Ask: if the stakes drop, what takes the place of the exam as a motivator?}
 
-% ---- 41. Curiosity-based learning (own text: COR3001 W7 S037) ----
+% ---- 40. Curiosity-based learning (own text: COR3001 W7 S037) ----
 \begin{frame}
 \frametitle{Curiosity-Based Learning}
 \begin{itemize}
@@ -899,15 +892,15 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \note{Part C, story and video, 10:15--10:33. About a minute (COR3001 W7, slide 37). The other way to learn, and the one the next two frames show in the wild.}
 \end{frame}
 
-% ---- 42. Curiosity in the wild (own photos: COR3001 W7 S038) ----
+% ---- 41. Curiosity in the wild (own photos: COR3001 W7 S038) ----
 \imageframe[Curiosity in the Wild]{curiosity-sticks.png}{}
 \note{Part C, story and video, 10:15--10:33. About 30 seconds (COR3001 W7, slide 38). The stick collection: no one asked for it and no one graded it.}
 
-% ---- 43. ...and the collection grows (own photos: COR3001 W7 S039) ----
+% ---- 42. ...and the collection grows (own photos: COR3001 W7 S039) ----
 \imageframe[\ldots{}and the Collection Grows]{curiosity-collection.png}{}
 \note{Part C, story and video, 10:15--10:33. About 30 seconds (COR3001 W7, slide 39). Curiosity compounds: one interest leads to the next.}
 
-% ---- 44. Its critics (own text: COR3001 W7 S040) ----
+% ---- 43. Its critics (own text: COR3001 W7 S040) ----
 \begin{frame}
 \frametitle{Its Critics: ``Do We Really Need Stick Collections?''}
 \begin{itemize}
@@ -921,7 +914,7 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \note{Part C, story and video, 10:15--10:33. About a minute (COR3001 W7, slide 40). Give the critics a fair hearing: curiosity-based learning can look self-indulgent and impractical, and out of step with what companies and the economy need. The last line is a joke at curiosity's expense; let the room argue with it.}
 \end{frame}
 
-% ---- 45. Two truths at the same time (own text: COR3001 W7 S041-S043) ----
+% ---- 44. Two truths at the same time (own text: COR3001 W7 S041-S043) ----
 \begin{frame}
 \frametitle{Two Truths at the Same Time}
 \centering
@@ -941,7 +934,7 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \note{Part C, story and video, 10:15--10:33. About two minutes. Both are true. Assessments are necessary in some form, sometimes even a little anxiety helps, and an assessment-driven mentality can guide national and organisational efficiency. But curiosity and self-motivation can't be measured by exams, and they are a fundamental part of providing real value to an organisation and of setting yourself apart. This is the short version: W10 goes deeper, with the sports analogy and what assessment-based and curiosity-based careers look like.}
 \end{frame}
 
-% ---- 46. Crossing the threshold (own text: COR3001 W7 S053) ----
+% ---- 45. Crossing the threshold (own text: COR3001 W7 S053) ----
 \begin{frame}
 \frametitle{Crossing the Threshold}
 \begin{columns}[c]
@@ -969,15 +962,15 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \bigskip
 \centering
 \al{Back to Jobs: no one can make you want to work hard. What will?}
-\note{Part C, story and video, 10:15--10:33. About two minutes. Assessment-based thinking: when you do well enough, you cross a threshold, but then you are a commodity, lumped with everyone else who crossed it. AI makes many thresholds easy to cross. Close the loop with the Jobs quote (frame 15) and the hold-this-thought frame (frame 16): curiosity is what keeps you working when no one can make you.}
+\note{Part C, story and video, 10:15--10:33. About two minutes. Assessment-based thinking: when you do well enough, you cross a threshold, but then you are a commodity, lumped with everyone else who crossed it. AI makes many thresholds easy to cross. Close the loop with the Jobs quote (frame 14) and the hold-this-thought frame (frame 15): curiosity is what keeps you working when no one can make you.}
 \end{frame}
 
-% ---- 47. From the video (required video; screenshot of the YouTube page) ----
+% ---- 46. From the video (required video; screenshot of the YouTube page) ----
 % The video's URL is in the footline citation (Makai2026), where it is clickable.
 \imageframe[From the Video: What Curiosity Does to Your Brain]{curiosity-video-youtube.png}{\sref{Makai2026}}
 \note{Required video, 19 min. Ask for a show of hands: who watched it?}
 
-% ---- 48. Open questions from the video (Part C discussion, straight after the video) ----
+% ---- 47. Open questions from the video (Part C discussion, straight after the video) ----
 \begin{frame}
 \frametitle{Open Questions from the Video}
 \vfill
@@ -993,7 +986,7 @@ How would you measure curiosity?\par}
 \note{Part C discussion, 15--20 minutes, straight after the video. Students choose any question and use their prepared comments. Take comments from people who haven't spoken yet. For the measurement question: the studies in the video measured curiosity four ways (how long babies looked, self-ratings in a brain scanner, tokens children spent on booklets, how often adults read or visit museums); ask which they would trust and what each misses. Instructor only, as reported in the video (figures as the video gives them; the underlying studies are cited in the video, not in references.bib): curiosity lives in the gap, too easy or too hard and it dies (1:26--3:50); memory: 70\% vs 54\% of answers right away, 47\% vs 28\% after 24 hours, and unrelated faces shown while waiting were remembered too (3:52--6:50); classroom study: 134 schools, about 11,000 children aged 9--10, lessons opened with a mystery raised curiosity and science scores, still visible three years later (7:20--9:40); toy study: 85 preschoolers, the taught children played about 2 minutes vs 3.5 and found 0.72 hidden functions on average vs about 1.2 (12:06--14:40); curiosity about people builds connection (14:43--17:35); Da Vinci's method (17:36--18:40). Follow-up: ``The dementia study found an association; the video itself says it doesn't prove curiosity prevents dementia. What study would you need to show that?'' (11:06--11:32)}
 \end{frame}
 
-% ---- 49. From curiosity to a problem-solving craving (new; TikZ pathway) ----
+% ---- 48. From curiosity to a problem-solving craving (new; TikZ pathway) ----
 \begin{frame}
 \frametitle{From Curiosity to a Problem-Solving Craving}
 \centering
@@ -1018,10 +1011,10 @@ How would you measure curiosity?\par}
 \item AI amplifies a curious person: better questions, pushing past AI's first answer, knowing what's worth solving
 \item It only gets an incurious person over the threshold
 \end{itemize}
-\note{Part C, after the discussion. About a minute and a half; it picks up the curiosity story after the discussion. Read the pathway left to right. AI sits on every arrow as an amplifier: it makes each step stronger, but it needs a signal to amplify. A curious person asks better questions, pushes past AI's first answer and knows what is worth solving; for an incurious person, AI only gets them over the threshold from frame 46. The capstone or thesis is the first real problem you will crave solving.}
+\note{Part C, after the discussion. About a minute and a half; it picks up the curiosity story after the discussion. Read the pathway left to right. AI sits on every arrow as an amplifier: it makes each step stronger, but it needs a signal to amplify. A curious person asks better questions, pushes past AI's first answer and knows what is worth solving; for an incurious person, AI only gets them over the threshold from frame 45. The capstone or thesis is the first real problem you will crave solving.}
 \end{frame}
 
-% ---- 50. Six dimensions (new, reusable) ----
+% ---- 49. Six dimensions (new, reusable) ----
 \begin{frame}
 \frametitle{Six Dimensions}
 \begin{columns}[c]
@@ -1038,10 +1031,10 @@ How would you measure curiosity?\par}
 \end{itemize}
 \end{column}
 \end{columns}
-\note{Part C, after the discussion. Frames 49--54 take about eight minutes in all; this frame about a minute. Name all six quickly in order: emotional investment, scales of context, friction and judgment, accountability, liability, and human connection and trust. The next frame gives the question for each. The wheel returns each week with that week's dimension highlighted. Your trios, and the oral exam's cluster round, are Dim 3 (friction) in practice.}
+\note{Part C, after the discussion. Frames 48--53 take about eight minutes in all; this frame about a minute. Name all six quickly in order: emotional investment, scales of context, friction and judgment, accountability, liability, and human connection and trust. The next frame gives the question for each. The wheel returns each week with that week's dimension highlighted. Your trios, and the oral exam's cluster round, are Dim 3 (friction) in practice.}
 \end{frame}
 
-% ---- 51. Six questions to ask (new; names and questions from course/dimensions.md) ----
+% ---- 50. Six questions to ask (new; names and questions from course/dimensions.md) ----
 \begin{frame}
 \frametitle{Six Questions to Ask}
 \centering
@@ -1062,7 +1055,7 @@ How would you measure curiosity?\par}
 \note{Part C, after the discussion. About two minutes. One question per dimension; students will use all six in the W7 debate. Ask them to pick one task from their own week and run it through the six questions in their head.}
 \end{frame}
 
-% ---- 52. Dim 1: emotional investment (the evidence is the curiosity video) ----
+% ---- 51. Dim 1: emotional investment (the evidence is the curiosity video) ----
 \begin{frame}
 \frametitle{Dim 1: Emotional Investment}
 \dimtag{1}{\dimname{1}}: what drives you to pursue something at all, and which skills you must build yourself
@@ -1093,11 +1086,11 @@ How would you measure curiosity?\par}
 
 \vfill
 {\small The evidence this week: the curiosity video\sref{Makai2026}. Curious learners remember more and explore longer; AI can close any gap in seconds.\par}
-\note{Part C, after the discussion. About two minutes. The question for the dimension: what drives you to pursue something at all, and which skills must you build yourself? Drive, bravery and skill formation are the three parts of it. The evidence this week is the video (frame 47) and the discussion that followed it (frame 48): curiosity lives in the gap, and AI can close any gap in seconds, so the choice to keep a question open is yours.}
+\note{Part C, after the discussion. About two minutes. The question for the dimension: what drives you to pursue something at all, and which skills must you build yourself? Drive, bravery and skill formation are the three parts of it. The evidence this week is the video (frame 46) and the discussion that followed it (frame 47): curiosity lives in the gap, and AI can close any gap in seconds, so the choice to keep a question open is yours.}
 \end{frame}
 
-%% TODO: one line on the W1 Economist article's argument (frame 53) once the PDF text is available.
-% ---- 53. Using AI in this course (from the course outline's AI policy) ----
+%% TODO: one line on the W1 Economist article's argument (frame 52) once the PDF text is available.
+% ---- 52. Using AI in this course (from the course outline's AI policy) ----
 \begin{frame}
 \frametitle{Using AI in This Course}
 \centering
@@ -1116,7 +1109,7 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \note{Part C, after the discussion. About a minute and a half. Paraphrased from the course outline's AI policy; the outline wording governs. Each rule comes from one dimension: accountability (Dim 4: you answer for everything you submit, and you disclose how you used AI), liability (Dim 5: verify before you submit) and emotional investment (Dim 1: the oral exam tests what you built yourself). Mention this week's background reading, The Economist's ``Could AI help scientists with their paperwork?'' (14 October 2026): it is not discussed in class. TODO: one line on its argument once the PDF text is available.}
 \end{frame}
 
-% ---- 54. How I used AI to build this course (a disclosure that models the AI-use statement) ----
+% ---- 53. How I used AI to build this course (a disclosure that models the AI-use statement) ----
 \begin{frame}
 \frametitle{How I Used AI to Build This Course}
 \begin{columns}[c]
@@ -1149,13 +1142,13 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \end{tabular}
 \end{column}
 \end{columns}
-\note{Part C, after the discussion. About a minute. A disclosure that models the AI-use statement students will write. TODO before W1: the repo is private, so make it public (instructor only) or the link won't open for students. This frame closes Part C at about 10:45. Link forward to Part D: P1 asks what you are curious about, the first answer to what you want to learn yourself.}
+\note{Part C, after the discussion. About a minute. A disclosure that models the AI-use statement students will write. TODO before W1: the repo is private, so make it public (instructor only) or the link won't open for students. This frame closes Part C at about 10:45. Link forward to Part D: Proposal Step 1 asks what you are curious about, the first answer to what you want to learn yourself.}
 \end{frame}
 
 % =========================================================== Part D (11:00-11:30)
-\partslide[Start your proposal with your trio]{D}{Find Your Focus}{30 min}
+\partslide[Start Proposal Step 1 with your trio]{D}{Find Your Focus}{30 min}
 
-% ---- 56. Your trio (new) ----
+% ---- 55. Your trio (new) ----
 \begin{frame}
 \frametitle{Your Trio}
 \begin{columns}[c]
@@ -1171,7 +1164,7 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \begin{column}{0.6\textwidth}
 \begin{itemize}
 \item Choose two classmates; you stay together all term
-\item Give each other feedback on every proposal step, P1--P6
+\item Give each other feedback on every proposal step, Proposal Steps 1--6
 \item Peer feedback, not group work: each of you submits your own
 \item Pick people who'll push back, not just agree
 \end{itemize}
@@ -1180,9 +1173,9 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \note{Part D, 11:00--11:30. About five minutes to form trios. Help anyone without a group; a few groups of two or four are fine if numbers don't divide. Trios meet in the individual studios (W1--3 and W9--10). Debate teams are separate, formed from course histories and announced in W3.}
 \end{frame}
 
-% ---- 57. P1 brief ----
+% ---- 56. Proposal Step 1 brief ----
 \begin{frame}
-\frametitle{P1: What Are You Curious About?}
+\frametitle{Proposal Step 1: What Are You Curious About?}
 \begin{enumerate}
 \item The courses you've taken so far, and the ones you enjoyed most
 \item What you're curious about: a problem or question you'd explore even without a grade
@@ -1190,75 +1183,64 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \item One thing you're already good at, and one you want to get better at
 \end{enumerate}
 \bigskip
-About one page. Due before W2 on eLearn.
-\note{Part D, 11:00--11:30. About five minutes to explain, then they start. Item 2 links back to the curiosity thread in Part C and to intrinsic motivation in Part A. Plain language on purpose: no frameworks needed yet; W3 covers the BIS competencies. P1 is one of nine studio submissions; the best 8 of 9 count.}
-\end{frame}
-
-% ---- 58. Studio rhythm (new) ----
-\begin{frame}
-\frametitle{Studio Rhythm}
-\centering
-\vfill
-\begin{tikzpicture}[x=0.44cm]
-  \filldraw[fill=gray!20, draw=white, line width=1.2pt] (0,0) rectangle (10,1);
-  \node[font=\small\bfseries, align=center] at (5,0.5) {Alone: Draft P1};
-  \foreach \a/\n in {10/1, 16.67/2, 23.33/3}{
-    \filldraw[fill=gray!50, draw=white, line width=1.2pt] (\a,0) rectangle (\a+6.67,1);
-    \node[font=\small\bfseries, align=center] at (\a+3.33,0.5) {Feedback:\\Person \n};
-  }
-  \foreach \t in {0,10,20,30}{\draw[DarkGray] (\t,-0.1) -- (\t,-0.25); \node[below, font=\small, text=DarkGray] at (\t,-0.25) {\t\ min};}
-\end{tikzpicture}
-
-\bigskip
-\raggedright
-\begin{itemize}
-\item 10 min alone, then about 6--7 min of feedback on each person's draft
-\item Feedback: one thing that is clear, one question you would ask
-\end{itemize}
-\vfill
-\note{Part D, 11:00--11:30. Keep time visibly. The same rhythm repeats in every individual studio week (W1--3, W9--10), so students learn it once.}
+About one page. Due before W2.\par
+Submit it on eLearn.
+\note{Part D, 11:00--11:30. About five minutes to explain, then ten minutes alone and about 20 minutes of rotating trio feedback (6--7 minutes per person): one thing that is clear, one question you would ask. The same rhythm repeats in every individual studio week. Item 2 links back to the curiosity thread in Part C and to intrinsic motivation in Part A. Plain language on purpose: no frameworks needed yet; W3 covers the BIS competencies. Proposal Step 1 is one of nine studio submissions; the best 8 of 9 count.}
 \end{frame}
 
 % =========================================================== Close
-% ---- 59. Before next week ----
+% ---- 57. Before next week (Proposal Step 1 and the W2 preparation only) ----
 \begin{frame}
 \frametitle{Before Next Week}
-\begin{columns}[t]
-\begin{column}{0.62\textwidth}
-\textbf{To Do}
-\begin{itemize}\small\setstretch{1.1}
-\item Submit P1 on eLearn, including kit item 1: your track (provisional), your final-year term, and the term you need to start planning
+\begin{itemize}\setstretch{1.1}
+\item Submit Proposal Step 1: What Are You Curious About? on eLearn
 \item Read The Economist, ``AI firms will soon exhaust most of the internet's data'' (Schools brief, 23 July 2024; PDF on eLearn)\sref{Economist2024Data}
 \item Watch Edan Meyer, ``The AI Scaling Problem'' (YouTube): \href{https://www.youtube.com/watch?v=COOAssGkF6I}{\color{srclink}youtube.com/watch?v=COOAssGkF6I}\sref{Meyer2025}
 \item Bring one or two comments on each
 \end{itemize}
-\end{column}
-\begin{column}{0.34\textwidth}
-\textbf{Getting Help}
-\begin{itemize}\small\setstretch{1.1}
-\item Online and face-to-face consultations throughout the term
-\item Scheduled consultations in W9--10
-\item Contact details on eLearn
-\end{itemize}
-\end{column}
-\end{columns}
-\note{Part D, by 11:30. W2 is fields of knowledge: Part B compares research cultures with cities as the shared context (SciVal topic maps), and Part C asks what AI has seen. The Economist article is discussed at the end of Part B and the Meyer video in Part C. Kit item 1 goes in with P1. Consultations are from the course outline.}
+\note{Part D, by 11:30. W2 is fields of knowledge: Part B compares research cultures with cities as the shared context (SciVal topic maps), and Part C asks what AI has seen. Both are discussed in Part C, each straight after it is presented: the Economist article, then the Meyer video.}
 \end{frame}
 
-% ---- 60. Sources ----
+% ---- 58. Sources ----
 % Every source cited with \sref or \nocite in this deck, in APA style from
 % course/references.bib.
 \begin{frame}
 \frametitle{Sources}
 \begin{multicols}{2}
 \renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
-\setlength{\bibitemsep}{0.4mm}
+\setlength{\bibitemsep}{0.25mm}
 \printbibliography[heading=none]
 \end{multicols}
-\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide (\textbackslash sref), including the four exam-stakes articles on frame 40.}
+\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide (\textbackslash sref), including the four exam-stakes articles on frame 39.}
 \end{frame}
 
-% ---- 61. Closing ----
+% ---- 59. Closing ----
 \lastslide
+
+% =========================================================== Extras
+% Unprinted (\iffalse). Frames taken out of the deck, kept for later weeks.
+% "What IM Build Is" (was frame 13; moved here Dec 2026: it comes back in a later week).
+\iffalse
+% ---- Extras: What IM Build is (new; from the IM Build README) ----
+\begin{frame}
+\frametitle{What IM Build Is}
+\centering
+\vfill
+\begin{tikzpicture}[imstep/.style={card, fill=gray!12, text width=3.3cm, minimum height=1.6cm, font=\normalsize}]
+  \node[imstep] (s1) at (0,0) {\textbf{Competency Snapshot}\\{\small where your course evidence is strongest and thinnest}};
+  \node[imstep] (s2) at (4.6,0) {\textbf{AI-Assisted Advising Session}\\{\small a guided conversation}};
+  \node[imstep] (s3) at (9.2,0) {\textbf{Competency Map Report}\\{\small to discuss with your advisor}};
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}
+\item Part A walks through it by hand over the semester, one step a week
+\end{itemize}
+\srefnote{IM Build, an advising workflow for CIS individualised majors}
+\note{Part A, 9:00--9:20. About a minute. IM Build is the advising workflow behind Part A: a competency snapshot of your course evidence, an AI-assisted advising session in which you make the choices (anchor, accelerators, the evidence you add), and a Competency Map report you take to your advisor. In this course we do it by hand, one step a week in Part A (W2 your courses as evidence, W3 job descriptions, then W4--6 the analysis, the matrix and STAR), so you understand each step. No in-class activity.}
+\end{frame}
+\fi
 
 \end{document}

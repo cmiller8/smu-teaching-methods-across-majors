@@ -105,35 +105,34 @@ What I would like to cover today (times approximate):
 \end{frame}
 
 % =========================================================== Part A
-% Taught, with no in-class activity: kit item 3 is done after class with P3.
+% Taught, with no in-class activity.
 % Facts from the CIS guides (2026), paraphrased; check against the current versions.
 % ---- 3. Divider A ----
 \partslide{A}{Two Questions, Two Proposals}{20 min}
 
 % ---- 4. Where we are ----
-%% TODO: one line of P2 patterns across the class (no names) once P2 is in.
+%% TODO: one line of Proposal Step 2 patterns across the class (no names) once it is in.
 \begin{frame}
 \frametitle{Where We Are}
 \centering
 \vfill
 \begin{tikzpicture}[x=4.3cm]
-  \foreach \i/\w/\sub/\kit/\c/\cc in {0/W2/P2/{Kit item 2: your courses in themes}/indiv!45/indiv,
-                                      1/W3/P3/{Kit item 3: job postings, anchor plus accelerator}/indiv/indiv,
-                                      2/W4/G1/{Group studios start with your team}/group!60/group}{
+  \foreach \i/\w/\sub/\what/\c/\cc in {0/W2/{Proposal Step 2}/{Your competency mix and where it points}/indiv!45/indiv,
+                                       1/W3/{Proposal Step 3}/{Draft research question}/indiv/indiv,
+                                       2/W4/{Team Log 1}/{Group studios start with your team}/group!60/group}{
     \node[draw=DarkGray, fill=gray!12, font=\small\bfseries, minimum width=3.9cm, minimum height=0.55cm] at (\i,1.2) {\w};
     \node[chip, fill=\c, minimum width=3.9cm] at (\i,0.45) {\sub};
-    \node[anchor=north, text width=3.7cm, align=center, font=\small] at (\i,0) {\kit};
+    \node[anchor=north, text width=3.7cm, align=center, font=\small] at (\i,0) {\what};
   }
   \node[font=\small\bfseries, text=indiv] at (1,1.85) {This week};
 \end{tikzpicture}
 \vfill
 \raggedright
 \begin{itemize}
-\item \textbf{P3 due before W4}: your draft research question (Part D)
+\item \textbf{Proposal Step 3 due before W4}: your draft research question (Part D)
 \item \textbf{Debate teams} announced at the end of class
-\item \textbf{Kit item 3}, with P3: save 3--5 real job postings and draft your anchor plus accelerator
 \end{itemize}
-\note{Part A, 9:00--9:20. About two minutes. P2 patterns across the class in one line, no names (TODO once P2 is in). Teams are announced at the end of today's class; group studios start in W4.}
+\note{Part A, 9:00--9:20. About two minutes. Proposal Step 2 patterns across the class in one line, no names (TODO once it is in). Teams are announced at the end of today's class; group studios start in W4.}
 \end{frame}
 
 % ---- 5. Two tracks, two questions (CIS advising guide, 2026, paraphrased) ----
@@ -156,7 +155,7 @@ What I would like to cover today (times approximate):
 \vfill
 \raggedright
 Your proposal answers your track's question\srefnote{CIS Professional Track Competencies Advising Guide, 2026 (paraphrased)}
-\note{Part A, 9:00--9:20. About two minutes. CIS frames each track around one organising question. Research Track: the major is designed around the disciplines a question needs, and ends in a senior thesis. Professional Track: the major is designed around competencies, and ends in a capstone with a partner. Last week was the first question; today adds the second.}
+\note{Part A, 9:00--9:20. About two minutes. CIS frames each track around one organising question. Research Track: the major is designed around the disciplines a question needs, and ends in a senior thesis. Professional Track: the major is designed around competencies, and ends in a capstone with a partner. Last week introduced both questions with your competency mix; today they lead to the two proposal formats.}
 \end{frame}
 
 % ---- 6. The senior thesis proposal (CIS Senior Thesis Guide, 2026) ----
@@ -225,15 +224,15 @@ Project description & How you would address the problem (the solution or prototy
 \vfill
 \raggedright
 \begin{itemize}
-\item Save the postings now (kit item 3, with P3)
+\item Save the postings before W4
 \item In W4: competency clusters, the sector's language, what each posting assumes you have done, and your gaps
 \end{itemize}
 \srefnote{CIS Professional Track Competencies Advising Guide, 2026; IM Build}
 \note{Part A, 9:00--9:20. About three minutes. Launch the job-description exercise from IM Build: choose one or two sectors you genuinely care about and save three to five real postings for roles you would apply for. Research Track students do it too: CIS expects them to tell their story to employers as well. We analyse the postings in W4.}
 \end{frame}
 
-% ---- 9. Anchor plus accelerator (worked example) ----
-%% TODO: the fictional student's anchor plus accelerator once the persona is written.
+% ---- 9. Anchor plus accelerator (worked example: Alex Tan, from the IM Build demo's advisor report,
+% im-build/examples/student-demo/04_im-build_advisor-report.html; synthetic data, paraphrased) ----
 \begin{frame}
 \frametitle{Anchor Plus Accelerator}
 \centering
@@ -246,12 +245,20 @@ Project description & How you would address the problem (the solution or prototy
   \draw[arrow] (b) -- (c);
 \end{tikzpicture}
 \vfill
-\raggedright
-{\small The fictional student's version: \textTBA{Anchor plus accelerator}\par}
-\medskip
-Kit item 3: draft yours in one line
-\srefnote{CIS Professional Track Competencies Advising Guide, 2026 (paraphrased)}
-\note{Part A, 9:00--9:20. About three minutes. Anchor plus accelerator: a domain anchor (for example, healthcare) combined with a skill accelerator (for example, data analytics), set in a specific sector, role and industry problem. Show the fictional student's version (TODO: persona not written yet). Your debate teams were formed from the class's competency evidence, so each team shares an area: more in Part D.}
+\centering
+{\small\setstretch{1.05}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\bfseries}l l l@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{Alex Tan's Version} {\normalfont\color{DarkGray}(the synthetic student from W2)}} \\
+\midrule
+Anchor & Sustainable finance & \\
+Primary accelerator & Data \& Analytics & \color{DarkGray}his strongest area (9) \\
+Secondary accelerator & Sustainability \& ESG & \color{DarkGray}his next strongest (8) \\
+\bottomrule
+\end{tabular}\par}
+\srefnote{CIS Professional Track Competencies Advising Guide, 2026 (paraphrased)}\srefnote{IM Build student demo: Alex Tan's advisor report (synthetic data, no real student)}
+\note{Part A, 9:00--9:20. About three minutes. Anchor plus accelerator: a domain anchor (for example, healthcare) combined with a skill accelerator (for example, data analytics), set in a specific sector, role and industry problem. Alex Tan's version, from the IM Build demo's advisor report (synthetic): anchor, sustainable finance; primary accelerator, Data \& Analytics; secondary accelerator, Sustainability \& ESG. In the report his target sector is financial services and sustainability, and the industry problem is that investors cannot easily compare firms because ESG and climate data are not decision-ready or auditable. Both accelerators are his two strongest areas in the W2 snapshot. Your debate teams were formed from the class's competency evidence, so each team shares an area: more in Part D.}
 \end{frame}
 
 
@@ -375,7 +382,7 @@ That discomfort is \textbf{culture surfacing}.}
 \note{Part B. Optional: skip if time is short. Keep it to a minute for undergraduates.}
 \end{frame}
 
-% ---- 18. Categories of academic fields (S020; same layout as W02 frame 20) ----
+% ---- 18. Categories of academic fields (S020; same layout as W02 frame 28) ----
 \begin{frame}
 \frametitle{Categories of Academic Fields}
 \origbox{5.1}{19.4}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
@@ -591,7 +598,7 @@ Human Health & At what heat levels do outdoor workers' bodies and performance su
 Human Behaviour & How have people lived with, talked about and adapted to the heat, then and now? & Archives, interviews, surveys & Documents, transcripts, survey responses \\
 \bottomrule
 \end{tabular}\par}
-\note{Part B. About three minutes. The payoff frame: the W1 question designed four ways. Same subject, different questions, designs and data. Your P3 today draws on one or more of these cultures.}
+\note{Part B. About three minutes. The payoff frame: the W1 question designed four ways. Same subject, different questions, designs and data. Your Proposal Step 3 today draws on one or more of these cultures.}
 \end{frame}
 
 % ---- 37. Which culture is yours? (optional) ----
@@ -619,7 +626,7 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \breakslide{10 min}
 
 % =========================================================== Part C
-% Instruction about 20 min (frames 41-52), then two discussions (53-54) and the takeaway.
+% Instruction about 20 min (frames 41-52), then two discussions (53-54); Part C ends on the Economist discussion.
 % No pair work. Prediction Machines ch. 7-8 is presented here, not discussed separately.
 % ---- 40. Divider C ----
 \partslide[][Every research culture makes its design decisions differently. AI can predict, but you decide.]{C}{Prediction vs Judgment}{45 min}
@@ -904,21 +911,13 @@ Follow-ups:
 \note{Part C, second discussion. Start from students' prepared comments on the article; Prediction Machines comes in through the follow-ups. The third follow-up (epistemia) is optional.}
 \end{frame}
 
-% ---- 55. Takeaway (Part C) ----
-\begin{frame}
-\frametitle{Takeaway}
-\vfill
-{\Large\setstretch{1} Prediction is getting cheap; judgment, and the nerve to push back, is what stays yours.\par}
-\vfill
-\end{frame}
-
 % =========================================================== Part D
 % Individual studio in trios: alone 8, trio pushback 17, debate teams 5.
-% ---- 56. Divider D ----
+% ---- 55. Divider D ----
 \partslide[Individual studio with your trio]{D}{Draft Research Question}{30 min}
 \note{Part D, 11:00--11:30. Alone 8 minutes, trio pushback 17, then the debate teams.}
 
-% ---- 57. Kinds of research questions (moved here from last year's Part B) ----
+% ---- 56. Kinds of research questions (moved here from last year's Part B) ----
 \begin{frame}
 \frametitle{Kinds of Research Questions}
 \centering
@@ -934,29 +933,31 @@ Follow-ups:
 \note{Part D. About two minutes. Three kinds, each from the W1 heat question. Then: what makes a question answerable. The examples are illustrations, not claims about the evidence.}
 \end{frame}
 
-% ---- 58. P3: draft research question ----
+% ---- 57. Proposal Step 3: draft research question (with the challenge-statement prompts from W2's old Part D) ----
 \begin{frame}
-\frametitle{P3: Draft Research Question}
+\frametitle{Proposal Step 3: Draft Research Question}
+\lead{Alone (8 min): reopen your competency snapshot and Proposal Step 2, then draft Proposal Step 3}
 \begin{enumerate}
-\item A draft research question
+\item Your research question
+\item The problem it addresses, and who it matters to
+\item The kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales
+\item The competency areas you bring, and the disciplines it needs
 \item Which track it fits (capstone or thesis), and why
-\item The disciplines and competencies it needs
-\item Which research culture(s) it draws on
-\item One way to design it, and one sampling choice
+\item Which research culture(s) it draws on; one way to design it, and one sampling choice
 \end{enumerate}
-\bigskip
-About half a page. Due before W4 on eLearn, with kit item 3.
-\note{Part D, 11:00--11:08 alone. Items 4 and 5 use today's Part B; item 2 uses Part A. Kit item 3 (sectors, saved postings, anchor plus accelerator) goes in with it.}
+\medskip
+About half a page. Due before W4 on eLearn.
+\note{Part D, 11:00--11:08 alone. Students reopen their INTS101 competency snapshot and their Proposal Step 2, then draft Proposal Step 3. Items 2 and 3 are the challenge-statement prompts that used to be W2's Part D (the problem, who it matters to, the kinds of knowledge and scales it needs; item 3 uses W2's Parts B and C). Item 4 names the competency areas from the snapshot. Item 5 uses Part A; item 6 uses today's Part B.}
 \end{frame}
 
-% ---- 59. Trio pushback rules ----
+% ---- 58. Trio pushback rules ----
 \begin{frame}
 \frametitle{Trio Pushback Rules}
 \centering
 \vfill
 \begin{tikzpicture}[x=0.52cm]
   \filldraw[fill=gray!20, draw=white, line width=1.2pt] (0,0) rectangle (8,1);
-  \node[font=\small\bfseries, align=center] at (4,0.5) {Alone: Draft P3};
+  \node[font=\small\bfseries, align=center] at (4,0.5) {Alone: Draft Step 3};
   \foreach \a/\n in {8/1, 13.67/2, 19.33/3}{
     \filldraw[fill=gray!50, draw=white, line width=1.2pt] (\a,0) rectangle (\a+5.67,1);
     \node[font=\small\bfseries, align=center] at (\a+2.83,0.5) {Pushback:\\Person \n};
@@ -974,7 +975,7 @@ About half a page. Due before W4 on eLearn, with kit item 3.
 \note{Part D, 11:08--11:25. Keep time visibly. The rule is friction: Dim 3 in practice.}
 \end{frame}
 
-% ---- 60. Your debate teams ----
+% ---- 59. Your debate teams ----
 %% TODO: team names go on eLearn only; team size to be confirmed after add/drop.
 \begin{frame}
 \frametitle{Your Debate Teams}
@@ -989,7 +990,7 @@ About half a page. Due before W4 on eLearn, with kit item 3.
 \note{Part D, 11:25--11:30. How the teams were formed: course competency evidence, matching students' two strongest areas, balanced by year. Names on eLearn only, not on the slide. TODO: team size after add/drop.}
 \end{frame}
 
-% ---- 61. The debate template and seed roles (W07 group debate game plan) ----
+% ---- 60. The debate template and seed roles (W07 group debate game plan) ----
 %% TODO: each team's seed roles once the allocation is re-run after add/drop.
 \begin{frame}
 \frametitle{The Debate Template and Seed Roles}
@@ -1010,32 +1011,21 @@ About half a page. Due before W4 on eLearn, with kit item 3.
 \end{frame}
 
 % =========================================================== Close
-% ---- 62. Before next week ----
+% ---- 61. Before next week ----
 %% TODO: the link to the muscle-study video (legacy Week 4 slides).
 \begin{frame}
 \frametitle{Before Next Week}
-\begin{columns}[t]
-\begin{column}{0.64\textwidth}
-\textbf{To Do}
-\begin{itemize}\small\setstretch{1.05}
-\item P3 due before W4, with kit item 3: your sectors, 3--5 saved postings, and your anchor plus accelerator
+\begin{itemize}\setstretch{1.1}
+\item Proposal Step 3 due before W4 on eLearn
+\item Save 3--5 real job postings in one or two sectors you care about (analysed in W4)
 \item Read The Economist, ``For artificial intelligence to thrive, it must explain itself'' (Science \& technology, 17 Feb 2018; PDF on eLearn; discussed in Part C): \href{https://economist.com/science-and-technology/2018/02/17/for-artificial-intelligence-to-thrive-it-must-explain-itself}{\color{srclink}economist.com}\sref{Economist2018Explain}
 \item Watch the muscle-study video (discussed in Part B): \textTBA{Link}
 \item Bring one or two comments on each
 \end{itemize}
-\end{column}
-\begin{column}{0.32\textwidth}
-\textbf{Getting Help}
-\begin{itemize}\small\setstretch{1.05}
-\item Online and face-to-face consultations throughout the term
-\item Contact details on eLearn
-\end{itemize}
-\end{column}
-\end{columns}
 \note{By 11:30. W4: the first group studio with your team. Part B critiques a quantitative study and its media coverage; Part C asks who answers for AI-assisted work (Dim 4).}
 \end{frame}
 
-% ---- 63. Sources ----
+% ---- 62. Sources ----
 \begin{frame}
 \frametitle{Sources}
 \begin{multicols}{2}
@@ -1046,7 +1036,7 @@ About half a page. Due before W4 on eLearn, with kit item 3.
 \note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide.}
 \end{frame}
 
-% ---- 64. Questions ----
+% ---- 63. Questions ----
 \lastslide
 
 \end{document}

@@ -1,6 +1,6 @@
 # W03 Outline: What You Bring
 
-Week 3 · Thursday 28 January 2027 · SOSS/CIS Classroom 3-2. Theme: "What You Bring: Competencies, Research Cultures and Human Judgment". 64 frames.
+Week 3 · Thursday 28 January 2027 · SOSS/CIS Classroom 3-2. Theme: "What You Bring: Competencies, Research Cultures and Human Judgment". 63 frames.
 
 Sources: `background-work/plans/W03_lesson_plan.md` (snapshot 12 December 2026), `course/weeks/W03/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/dimensions.md`, `course/references.bib`, the CIS guides (2026; cited by name, paraphrased). Part B is adapted from the instructor's INTS701 Studying Cities Week 5 lecture ("Research Culture and Context", 17 September 2026), slides S013–S032, with the original images in their original positions (`\origimage`, `\origtext`, `\origbox`; positions from the .pptx). S014–S017 were screenshots of an AI chatbot's answer; their text is typeset, with a footline note. Citations appear only in the footline.
 
@@ -14,9 +14,9 @@ Preparation: read *Prediction Machines* ch. 7–8 and The Economist, "Does AI st
 | Part A: Two Questions, Two Proposals | 3–9 | 9:00–9:20, 20 min (taught; no in-class activity) |
 | Part B: Research Cultures (2) | 10–38 (lecture; no set discussion) | 9:20–10:05, up to 45 min |
 | Break | 39 | 10:05–10:15 |
-| Part C: Prediction vs Judgment | 40–55: instruction 41–52 (about 20 min); discussion 1, the clips, 53 (about 10 min); discussion 2, the Economist piece, 54 (about 15 min); takeaway 55 | 10:15–11:00, 45 min |
-| Part D: Draft Research Question and Teams | 56–61 | 11:00–11:30, 30 min (alone 8, trio pushback 17, teams 5) |
-| Close | 62–64 | by 11:30 |
+| Part C: Prediction vs Judgment | 40–54: instruction 41–52 (about 20 min); discussion 1, the clips, 53 (about 10 min); discussion 2, the Economist piece, 54 (about 15 min); Part C ends on 54 | 10:15–11:00, 45 min |
+| Part D: Draft Research Question and Teams | 55–60 | 11:00–11:30, 30 min (alone 8, trio pushback 17, teams 5) |
+| Close | 61–63 | by 11:30 |
 
 ## Front
 
@@ -26,12 +26,12 @@ Preparation: read *Prediction Machines* ch. 7–8 and The Economist, "Does AI st
 ## Part A: Two Questions, Two Proposals (frames 3–9)
 
 3. Divider A.
-4. Where We Are: W2–W4 strip (P2, P3, G1, with kit items 2 and 3); P3 due before W4; debate teams at the end of class; kit item 3. TODO: one line of P2 patterns (no names).
-5. Two Tracks, Two Questions: the two organising questions; built on disciplines / competencies; senior thesis / capstone. `\srefnote` to the CIS advising guide (2026), paraphrased.
+4. Where We Are: W2–W4 strip (Proposal Step 2 "Your competency mix and where it points", Proposal Step 3 "Draft research question", Team Log 1 "Group studios start with your team"); Proposal Step 3 due before W4; debate teams at the end of class. TODO: one line of Proposal Step 2 patterns (no names).
+5. Two Tracks, Two Questions: the two organising questions (introduced in W2's Part A); built on disciplines / competencies; senior thesis / capstone. `\srefnote` to the CIS advising guide (2026), paraphrased.
 6. The Senior Thesis Proposal: fields and word limits (150 / 500 / 500 / research plan table); the INTS101 proposal uses the same fields plus the AI-use statement (about 150 words; required, not counted, not scored).
 7. The Capstone Proposal: fields and word limits (250 / 150 / 500); the optional one-page competency map appendix.
-8. The Job-Description Exercise (IM Build): 1–2 sectors → 3–5 real postings → analysed in W4.
-9. Anchor Plus Accelerator: domain + skill set, set in a sector, a role and an industry problem. TODO: the fictional student's version (`\textTBA`). The plan's separate "This Week's Kit Item" frame is folded into frames 4 and 9.
+8. The Job-Description Exercise (IM Build): 1–2 sectors → 3–5 real postings → analysed in W4; save the postings before W4.
+9. Anchor Plus Accelerator: domain + skill set, set in a sector, a role and an industry problem. Alex Tan's version (the synthetic student from W2), paraphrased from the IM Build demo's advisor report (`im-build/examples/student-demo/04_im-build_advisor-report.html`): anchor, sustainable finance; primary accelerator, Data & Analytics; secondary accelerator, Sustainability & ESG (his two strongest areas in the W2 snapshot, 9 and 8). The note adds the report's target sector and industry problem. `\srefnote` to the CIS advising guide and the IM Build demo (synthetic data).
 
 ## Part B: Research Cultures (2): How Fields Study Heat in Cities (frames 10–38)
 
@@ -86,19 +86,20 @@ The four design frames use one macro, `\designframe`, with the same five rows: T
 52. Dim 3 Questions: the seven questions from the plan, with the scale.
 53. Discussion (the clips): prompt and follow-up from the plan.
 54. Discussion (the Economist piece): prompt and follow-ups from the plan, with the optional epistemia question.
-55. Takeaway: "Prediction is getting cheap; judgment, and the nerve to push back, is what stays yours."
 
-## Part D: Draft Research Question and Teams (frames 56–61)
+Part C ends on the Economist discussion (54).
 
-56. Divider D ("Individual studio with your trio").
-57. Kinds of Research Questions: descriptive, explanatory, exploratory, each with an example from the heat question; what makes a question answerable.
-58. P3: Draft Research Question: five items; about half a page, due before W4 with kit item 3.
-59. Trio Pushback Rules: alone 8, then about 5–6 min of pushback each; each partner must challenge one thing.
-60. Your Debate Teams: how teams were formed; team list on eLearn (no names on the slide); first group studio in W4. TODO: team size (`\textTBA`).
-61. The Debate Template and Seed Roles: the motion; teams choose their job role in W4. TODO: seed roles (`\textTBA`).
+## Part D: Draft Research Question and Teams (frames 55–60)
 
-## Close (frames 62–64)
+55. Divider D ("Individual studio with your trio").
+56. Kinds of Research Questions: descriptive, explanatory, exploratory, each with an example from the heat question; what makes a question answerable.
+57. Proposal Step 3: Draft Research Question. Lead line for the 8 minutes alone: "reopen your competency snapshot and Proposal Step 2, then draft Proposal Step 3". Six items: your research question; the problem it addresses, and who it matters to; the kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales; the competency areas you bring, and the disciplines it needs; which track it fits (capstone or thesis), and why; which research culture(s) it draws on, one way to design it, and one sampling choice. About half a page, due before W4 on eLearn. The note says items 2 and 3 fold in the challenge-statement prompts that used to be W2's Part D.
+58. Trio Pushback Rules: alone 8, then about 5–6 min of pushback each; each partner must challenge one thing.
+59. Your Debate Teams: how teams were formed; team list on eLearn (no names on the slide); first group studio in W4. TODO: team size (`\textTBA`).
+60. The Debate Template and Seed Roles: the motion; teams choose their job role in W4. TODO: seed roles (`\textTBA`).
 
-62. Before Next Week: P3 with kit item 3; The Economist (2018), "For artificial intelligence to thrive, it must explain itself" (discussed in Part C; `\sref{Economist2018Explain}`); the muscle-study video (discussed in Part B; TODO: link, `\textTBA`).
-63. Sources (`\printbibliography`).
-64. Questions or Comments?
+## Close (frames 61–63)
+
+61. Before Next Week (one block): Proposal Step 3 due before W4; save 3–5 real job postings (analysed in W4); The Economist (2018), "For artificial intelligence to thrive, it must explain itself" (discussed in Part C; `\sref{Economist2018Explain}`); the muscle-study video (discussed in Part B; TODO: link, `\textTBA`).
+62. Sources (`\printbibliography`).
+63. Questions or Comments?

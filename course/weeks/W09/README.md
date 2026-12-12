@@ -22,7 +22,7 @@ Practical tools: field tools such as recorders, transcription and mapping.
 
 ## Part D: In-Class Studio
 
-**Individual studio (peer trios).** An AI-assisted literature scan with a verification log, the knowledge gap, and a plan for primary data. Submission: P4.
+**Individual studio (peer trios).** An AI-assisted literature scan with a verification log, the knowledge gap, and a plan for primary data. Submission: Proposal Step 4.
 
 ## Preparation
 

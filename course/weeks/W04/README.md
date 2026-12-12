@@ -24,7 +24,7 @@ Dimension 4: accountability. Whose name is on the work, and who answers for it? 
 
 ## Part D: In-Class Studio
 
-**Group studio (debate teams formed from the competency evidence; size to be confirmed).** <!-- TODO: debate team size still undecided. --> Team kickoff: choose your problem and motion, map the knowledge and competencies it needs, and run an AI-assisted evidence scan. Submission: G1.
+**Group studio (debate teams formed from the competency evidence; size to be confirmed).** <!-- TODO: debate team size still undecided. --> Team kickoff: choose your problem and motion, map the knowledge and competencies it needs, and run an AI-assisted evidence scan. Submission: Team Log 1.
 
 ## Preparation
 

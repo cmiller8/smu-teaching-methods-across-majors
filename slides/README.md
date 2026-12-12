@@ -68,7 +68,7 @@ Build with `./scripts/build.sh W03` (or `template`, or `all`). `latexmk` runs `b
    - Colours are fixed per part (table below).
    - Times are set here and in each week's lesson plan. The four parts keep their order, but **their lengths vary with each week's content**; a typical week is A 20, B 45, break 10, C 45 and D 30 (150 min). Use the week's own minutes from its lesson plan (`course/weeks/WNN/README.md`), and keep the total at the class length.
    - Special weeks follow their README: **W1** adds course logistics inside Part A; **W7** is the debate; **W11** is a recorded lecture; **W12–13** are oral exams.
-3. `\partslide{A}{<Part A focus>}{20 min}`, then 3–5 frames. Part A is **taught, with no in-class activity**: the week's practical step for the final project and competency map, with the matching kit item done after class with the week's submission. W1 runs longer (most frames light and visual, three of them single images) because it adds the introductions and course logistics.
+3. `\partslide{A}{<Part A focus>}{20 min}`, then 3–5 frames. Part A is **taught, with no in-class activity**: the week's practical step for the final project and competency map. W1 runs longer (most frames light and visual, three of them single images) because it adds the introductions and course logistics.
 4. `\partslide{B}{<Part B focus>}{45 min}`, then instruction on the week's research culture and methods **and the practical research tools that go with them** (e.g. SciVal topic maps in W2, survey platforms and reference managers in W3, spreadsheets and statistics software in W4, qualitative coding software in W5, preregistration and open-science tools in W6, recorders, transcription and mapping in W9). If one of the week's two discussions sits in Part B, the instruction ends by presenting its item, then the **discussion** (below); a Part B with no discussion runs as a lecture.
 5. **Break**: `\breakslide{10 min}` (grey).
 6. `\partslide[][<subtitle>]{C}{<Part C focus>}{45 min}` (**Using AI for research and careers**). Every Part C divider carries a **one-line subtitle linking that week's Part B to AI** (W1: "What AI knows is built from the evidence people created with these methods, over decades and centuries."). Then instruction on AI tools in general, following the week's Part C theme in `course/weeks/WNN/README.md`. Practical research tools belong in Part B, not here. In W1–W6 the frames include the week's `\dimtag` frame (`\dimtag{N}{\dimname{N}}`, the question and the scale from `course/dimensions.md`); `\dimwheel{N}` draws the six dimensions with dimension N highlighted. Then whichever of the week's discussions sit in Part C (below).
@@ -82,18 +82,25 @@ Build with `./scripts/build.sh W03` (or `template`, or `all`). `latexmk` runs `b
 Each week has **two discussions of about 15 minutes: one on the required video and one on the required Economist article**. Either can sit in Part B or Part C, wherever it fits the week's content, so a part may hold both, one or none; a part with no discussion runs as a lecture. **Week 1 has only one discussion, on the video** (in Part C). Instruction fills the rest of each part, whatever length the week gives it. The rhythm of each discussion is the same every week so students can prepare.
 
 1. **Instruction.** Content frames on the week's ideas. Before each discussion, the instruction **presents its item** (the video or the Economist article), in frames titled "From the Reading: …" or "From the Video: …" or with the item's own title (its question, method, key evidence, and one figure, passage or moment worth arguing about).
-2. **Discussion (~15 min), two frames:**
-   - **"Discussion" or "Your Comments" (~12 min).** The prompt and its follow-ups, plus a source line ("Draws on: …", with `\sref` on any cited item). Students bring one or two written comments or questions on each required reading and video. Speaker notes can add further follow-ups.
-   - **"Takeaway" (~3 min).** One or two points to carry forward.
+2. **Discussion (~15 min), one frame each.** Titled "Discussion" or "Your Comments": the prompt and its follow-ups, plus a source line ("Draws on: …", with `\sref` on any cited item). Students bring one or two written comments or questions on each required reading and video. Speaker notes can add further follow-ups. The part ends on its last discussion frame.
 3. **No required item?** When a part has no required reading or video that week, the instruction ends with a case, and the discussion draws on that case instead.
 4. **Exception: W1** has a single discussion, on the curiosity video, in Part C. W1 Part B has no discussion: it sets out the semester and why we create evidence. W1's Economist article is read for background and mentioned in Part C, not discussed.
 
 "Required" means discussed in class (except W1's Economist article, which is read for background); "Optional (for interest)" items are never assumed, so optional readings may appear in instruction but never carry the discussion. No pair work, games or "talk to your partner" activities in Parts B or C. Activities belong only in the Part D studio.
 
-8. **Next week**: the required reading and video, one line each (`\sref` on each).
+8. **Next week** ("Before Next Week", one block): the week's submission and the required reading and video, one line each (`\sref` on each).
 9. **Sources** frame (`\printbibliography`; see Citations), then `\lastslide`, then backup frames (use `\hyperlink`/`\beamergotobutton` to reach them).
 
 Each part's agenda line and its `\partslide` divider use the same wording and the same colour.
+
+### Deck-Wide Rules (Every Deck, Now and Later)
+
+- **No Takeaway frames.** A part ends on its last content or discussion frame.
+- **Discussions sit in Part B or Part C**, wherever the week's plan puts them; both may sit in the same part. Each discussion gets its own frame.
+- **No Studio Rhythm frames.** Part D's timing goes in the speaker notes of the brief.
+- **No Getting Help block** on Before Next Week.
+- **No Final Project Kit and no kit items**, in frames, speaker notes or outlines.
+- **The worked-example student is Alex Tan**, a synthetic student from the IM Build demo (`im-build` repository, `examples/student-demo/`; no real student's data). Credit the demo on every frame that shows him.
 
 ### The Six AI Dimensions
 
@@ -135,7 +142,7 @@ What a foundation model knows is an aggregation of the evidence people produced,
 - One idea per frame. Frame titles are short and in **title case**, as are the cover theme, divider titles, agenda part names and column headings (e.g. "About Me: Why the BIS", "What AI Is and Isn't"). Capitalise major words and the first word after a colon; keep articles, short prepositions and "and"/"vs" lowercase; acronyms such as AI, SMU and BIS keep their capitals. Body text, bullets and speaker notes stay in sentence case.
 - At most 5 bullets per frame, about 12 words each. No paragraphs.
 - Prefer a figure or table when the content has a shape (a comparison, a process, a spectrum).
-- Type sizes: body text 11pt; labels inside figures at least `\small` (10pt). Footline citations are set automatically at `\tiny`; use `\footnotesize` only for placeholders, and `\tiny` for the Sources frame. Sparse frames (comments, takeaways) may go up to `\Large`. If content doesn't fit, cut words or redesign the figure rather than shrinking type. Don't scale TikZ text with `transform shape`; scale the geometry only.
+- Type sizes: body text 11pt; labels inside figures at least `\small` (10pt). Footline citations are set automatically at `\tiny`; use `\footnotesize` only for placeholders, and `\tiny` for the Sources frame. Sparse frames (discussion prompts) may go up to `\Large`. If content doesn't fit, cut words or redesign the figure rather than shrinking type. Don't scale TikZ text with `transform shape`; scale the geometry only.
 - Tables use `booktabs` (`\toprule`, `\midrule`, `\bottomrule`; no vertical rules).
 - Use overlays (`\pause`, `<2->`) only to reveal the steps of an argument.
 - Put speaker notes in `\note{}`.

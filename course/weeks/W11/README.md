@@ -10,7 +10,7 @@ From proposal to capstone (recorded lecture; no class)
 
 ## Plan
 
-A recorded lecture on how the proposal seeds the capstone or senior thesis, a worked example of a research project from start to finish, and how the oral examination works. The research proposal and a two-minute video pitch (P6) are due at the end of the week.
+A recorded lecture on how the proposal seeds the capstone or senior thesis, a worked example of a research project from start to finish, and how the oral examination works. The research proposal and Proposal Step 6 (a two-minute video pitch) are due at the end of the week.
 
 ## Preparation
 

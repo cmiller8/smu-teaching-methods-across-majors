@@ -14,11 +14,11 @@ The course delivers its registered description (quoted verbatim in the outline) 
 
 ## First Half: Exploring and Utilising Knowledge (W1–7)
 
-Weeks 1–7 focus on **exploring and utilising knowledge**. Week 1 is "Why we're here: motivation, methods and human curiosity". Weeks 1–3 build individual proposal steps in peer trios (P1–P3). Weeks 4–6 prepare the group debate in assigned teams (G1–G3). Week 7 is the Oxford-style AI debate: "Will AI revolutionise your field?" Week 8 is recess.
+Weeks 1–7 focus on **exploring and utilising knowledge**. Week 1 is "Why we're here: motivation, methods and human curiosity". Weeks 1–3 build individual proposal steps in peer trios (Proposal Steps 1–3). Weeks 4–6 prepare the group debate in assigned teams (Team Logs 1–3). Week 7 is the Oxford-style AI debate: "Will AI revolutionise your field?" Week 8 is recess.
 
 ## Second Half: Creating Knowledge (W9–13)
 
-Weeks 9–13 focus on **creating knowledge**, culminating in each student's research proposal. Weeks 9–10 return to individual proposal work in peer trios (P4–P5). Week 11 is a recorded lecture with no class; the proposal and a two-minute video pitch (P6) are due at the end of that week. Weeks 12–13 are small-group oral examinations.
+Weeks 9–13 focus on **creating knowledge**, culminating in each student's research proposal. Weeks 9–10 return to individual proposal work in peer trios (Proposal Steps 4–5). Week 11 is a recorded lecture with no class; the proposal and Proposal Step 6 (a two-minute video pitch) are due at the end of that week. Weeks 12–13 are small-group oral examinations.
 
 ## The B–C Thread
 
@@ -59,7 +59,7 @@ All six dimensions carry equal weight.
 | Component | Weight | Notes |
 | --- | --- | --- |
 | Class participation | 20% | Discussions, studios, debate audience |
-| Weekly studio submissions | 10% | P1–P6 and G1–G3; best 8 of 9 count |
+| Weekly studio submissions | 10% | Proposal Steps 1–6 and Team Logs 1–3; best 8 of 9 count |
 | Group debate | 30% | Evidence work W4–6 (12%), debate performance (12%), peer evaluation (6%) |
 | Research proposal | 15% | CIS format for the student's track, same fields and word limits: senior thesis (abstract 150, motivation 500, methodology 500, research-plan timeline table; max 1,150 words plus the table) or capstone (executive summary 250, partner and industry summary 150, project description 500; max 900 words). Professional Track students may add a competency map as an optional one-page appendix. Graded on substance (context and problem 20, connection to degree and track 20, question and scope 15, methods 30, justification 15); AI-use statement (about 150 words) required, not counted, not scored; due end of W11 |
 | Oral examination | 25% | W12–13; no devices or AI tools; understanding and buy-in 50, motivation 30, conversation with peers 20 |
