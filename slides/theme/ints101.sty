@@ -75,8 +75,9 @@
 
 % ---- Content slides: small logo bottom-left, slide number bottom-right ----
 % [plain] frames (cover, dividers, last slide) have no footline. Frames that
-% cite sources with \sref or \srefnote also carry the numbered full citations
-% between the logo and the number (see "Per-slide citations" below).
+% cite sources with \sref or \srefnote also carry their full citations between
+% the logo and the number, with no markers in the text (see "Per-slide
+% citations" below).
 \setbeamertemplate{footline}{\ints@footline}
 
 % ---- Agenda line: coloured bullet + coloured text ----
@@ -112,7 +113,7 @@
 % ---- Six AI dimensions: names in the order of course/dimensions.md ----
 % 1 Emotional investment (W1), 2 Scales of context (W2), 3 Friction and judgment
 % (W3), 4 Accountability (W4), 5 Liability (W5), 6 Human connection and trust (W6,
-% the most important; last before the debate). \dimname{N} prints the name.
+% last before the debate). All six carry equal weight. \dimname{N} prints the name.
 \newcommand{\dimname}[1]{\ifcase#1\or Emotional Investment\or Scales of Context\or
   Friction and Judgment\or Accountability\or Liability\or Human Connection and Trust\fi}
 
@@ -164,11 +165,16 @@
 % =====================================================================
 % Sources come from course/references.bib through biblatex and biber (latexmk
 % runs biber). APA style when biblatex-apa is installed, otherwise authoryear.
-%   \sref{key1,key2}  small superscript numbers in the text; the full citations
-%                     go in this frame's footline. Numbers restart on every
-%                     frame; citing the same key again reuses its number.
+% Citations appear only at the bottom of the slide, with no markers in the text.
+%   \sref{key1,key2}  prints nothing where it is used; it registers the full
+%                     citations (authors, title, venue, year, clickable DOI or
+%                     URL) for this frame's footline. Citing the same key twice
+%                     on a frame lists it once.
 %   \srefnote{text}   the same for a free-text source ("Own photo", "After X").
-% Each superscript links to its footline entry; DOIs and URLs there are links
+% Both are invisible in the body (\@bsphack/\@esphack, so "word \sref{k} word"
+% keeps a single space). The footline prints the frame's citations in regular
+% text, without numbers, separated by " . " (a centred dot), between the logo
+% and the slide number; DOIs and URLs there are links
 % in the prep blue. The usable text area shrinks by the height of the footline
 % citations (measured on the previous run and stored in the .aux), so content
 % that would reach them shows up as an overfull \vbox instead of overlapping.
@@ -193,8 +199,8 @@
 \setbeamercolor{bibliography entry location}{fg=black}
 \setbeamercolor{bibliography entry note}{fg=black}
 
-\newcount\ints@srcn            % citations so far on this slide
-\gdef\ints@srclist{}           % footline entries: \ints@srcitem{<n>}{<text>}
+\newcount\ints@srcn            % distinct citations so far on this slide
+\gdef\ints@srclist{}           % footline entries: \ints@srcitem{<text>}
 \gdef\ints@srcids{}            % ids seen on this slide (cleared with the list)
 \newif\ifints@measuring        % true while beamer measures the footline height
 \newsavebox{\ints@srcbox}
@@ -207,47 +213,42 @@
   \dolistloop\ints@srcids
   \gdef\ints@srcids{}\gdef\ints@srclist{}\global\ints@srcn=0\relax}
 
-% \ints@addsrc{<id>}{<footline text>}: number the source once per slide and
-% leave its number in \ints@thisnum.
+% \ints@addsrc{<id>}{<footline text>}: add the source to this slide's footline
+% once; a repeated id on the same slide is ignored (de-duplication).
 \newcommand{\ints@addsrc}[2]{%
   \ifcsdef{ints@srcid@#1}{}{%
     \global\advance\ints@srcn\@ne
-    \csxdef{ints@srcid@#1}{\the\ints@srcn}%
+    \csgdef{ints@srcid@#1}{}%
     \listxadd\ints@srcids{#1}%
-    \xappto\ints@srclist{\noexpand\ints@srcitem{\the\ints@srcn}{\unexpanded{#2}}}%
+    \xappto\ints@srclist{\noexpand\ints@srcitem{\unexpanded{#2}}}%
     \ifnum\ints@srcn=7\relax
       \PackageWarning{ints101}{Frame \the\c@framenumber\space cites more than 6
         sources; the footline gets crowded. Cut or move some to the Sources frame}%
-    \fi}%
-  \edef\ints@thisnum{\csuse{ints@srcid@#1}}}
-
-% Superscript that links to the footline entry on this page.
-\newcommand{\ints@srcmark}{%
-  \hyperlink{ints@src.\the\c@page.\ints@thisnum}{\ints@thisnum}}
+    \fi}}
 
 \ExplSyntaxOn
 \NewDocumentCommand{\sref}{m}{%
+  \@bsphack
   \nocite{#1}%
-  \unskip\textsuperscript{%
-    \bool_set_false:N \l_tmpa_bool
-    \clist_map_inline:nn {#1} {%
-      \bool_if:NT \l_tmpa_bool {,}%
-      \bool_set_true:N \l_tmpa_bool
-      \ints@addsrc{key:##1}{\fullcite{##1}}%
-      \ints@srcmark}}}
+  \clist_map_inline:nn {#1} {\ints@addsrc{key:##1}{\fullcite{##1}}}%
+  \@esphack}
 \ExplSyntaxOff
 \NewDocumentCommand{\srefnote}{+m}{%
+  \@bsphack
   \ints@addsrc{note:\detokenize{#1}}{#1}%
-  \unskip\textsuperscript{\ints@srcmark}}
+  \@esphack}
 
 % Deprecated: the grey \source{} line is replaced by \sref and \srefnote.
 \newcommand{\source}[1]{%
   \PackageWarning{ints101}{\string\source\space is deprecated; use \string\sref\space
     or \string\srefnote}\srefnote{#1}}
 
-% One footline entry: anchor, number, citation.
-\newcommand{\ints@srcitem}[2]{%
-  \hypertarget{ints@src.\the\c@page.#1}{}\textsuperscript{#1}\,#2\par}
+% One footline entry: the full citation, preceded by " . " unless it is the
+% first on the slide (\ints@srcsep is cleared before the list is typeset).
+\newcommand{\ints@srcsep}{}
+\newcommand{\ints@srcitem}[1]{%
+  \ints@srcsep#1%
+  \gdef\ints@srcsep{\ \textperiodcentered\ }}
 
 % Footline height from the previous run, per frame: \ints@srcht{<frame>}{<dim>}.
 \newcommand{\ints@srcht}[2]{%
@@ -266,8 +267,8 @@
 
 \newcommand{\ints@footlogo}{\ifsmulogo\raisebox{0.9mm}{\smulogoat{0.6cm}}\fi}
 \newcommand{\ints@footnumber}{\raisebox{2.7mm}{\color{DarkGray}\footnotesize\insertframenumber}}
-% Citations sit between the logo and an 8 mm slot for the number, bottom-aligned
-% with the number.
+% Citations (full, unnumbered, separated by centred dots) sit between the logo
+% and an 8 mm slot for the number, bottom-aligned with the number.
 \newcommand{\ints@setsrcwd}{%
   \sbox{\ints@logobox}{\ints@footlogo}%
   \setlength{\ints@srcwd}{\dimexpr\paperwidth-10mm-\wd\ints@logobox-4mm-3mm-8mm\relax}}
@@ -288,7 +289,7 @@
       \sbox{\ints@srcbox}{\raisebox{2.7mm}{\parbox[b]{\ints@srcwd}{%
         \tiny\mdseries\upshape\color{black}\setstretch{1}\raggedright
         \hbadness=10000 \emergencystretch=3em
-        \ints@srclist}}}%
+        \gdef\ints@srcsep{}\ints@srclist\par}}}%
       % Height above the baseline plus a 1.5 mm gap to the content.
       \protected@write\@auxout{}{\string\ints@srcht{\the\c@framenumber}{\the\dimexpr\ht\ints@srcbox+1.5mm\relax}}%
       \hbox to \paperwidth{%
@@ -325,8 +326,8 @@
 % sits under the frame title; without one it fills the frame. It is scaled to the
 % largest size that fits the text area above the footline citations, keeps its
 % aspect ratio and is centred. <sources> takes \sref{...} and/or \srefnote{...}
-% (or nothing): their numbers sit just right of the image's bottom corner and the
-% full citations go in the footline as usual. The text area already excludes the
+% (or nothing): nothing is printed beside the image; the full citations go in
+% the footline as usual. The text area already excludes the
 % footline citations, so a frame with many of them gets a smaller image rather
 % than an overlap. A missing file gives a \visual placeholder of the same size
 % (scripts/check-placeholders.sh lists it). Speaker notes: \note{} straight after.
@@ -350,8 +351,8 @@
     \setbox\ints@imgtitlebox=\vbox{\vbox{}{\parskip0pt\usebeamertemplate***{frametitle}\vskip0.25em}}%
     \setlength{\ints@imght}{\dimexpr\textheight-\ht\ints@imgtitlebox-\dp\ints@imgtitlebox-\ints@imggap\relax}%
   \fi
-  % Citation numbers: typeset once, hung to the right of the image's bottom corner.
-  % The image is narrowed by twice their width so it stays centred on the frame.
+  % Sources: registered here for the footline. \sref and \srefnote print nothing,
+  % so the box has zero width and the image keeps the full text width.
   \sbox{\ints@imgsrcbox}{#2}%
   \setlength{\ints@imgwd}{\dimexpr\textwidth-2\wd\ints@imgsrcbox\relax}%
   \par\nointerlineskip
@@ -393,6 +394,40 @@
       minimum height=#1, align=center, font=\footnotesize\bfseries, text=red]
       (qbox) {QR code\\TBA};
   \end{tikzpicture}}
+
+% ---- Placing content where an original PowerPoint slide had it ----
+% For decks adapted from earlier 16:9 PowerPoint lectures. Positions are given in %
+% of the ORIGINAL slide (x and y of the top-left corner, width and height), as read
+% from the .pptx; the macros map them into this theme: x moves left by 2.1 (the
+% original's title sat 2.1% further right than ours), and the original body band
+% (y 15-95%) is squeezed into ours (y 13-88%, above the footline citations), so
+% y' = 13 + 0.9375 (y - 15) and h' = 0.9375 h. Content is placed as an overlay,
+% anchored at its top-left corner; it does not move other frame content.
+%   \origbox{x}{y}{w}{h}{content}   any content; \origw and \origh hold the box size
+%   \origimage{x}{y}{w}{h}{file}    an image from figures/, as large as fits the box
+%                                   (aspect ratio kept), centred across it
+%   \origtext{x}{y}{w}{text}        a top-aligned, ragged-right paragraph w wide
+\newlength{\origw}
+\newlength{\origh}
+\NewDocumentCommand{\origbox}{m m m m +m}{%
+  \pgfmathsetmacro{\ints@ox}{(#1)-2.1}%
+  \pgfmathsetmacro{\ints@oy}{13+0.9375*((#2)-15)}%
+  \pgfmathsetlength{\origw}{(#3)/100*\paperwidth}%
+  \pgfmathsetlength{\origh}{0.009375*(#4)*\paperheight}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0pt, outer sep=0pt]
+      at ([xshift=\ints@ox/100*\paperwidth, yshift=-\ints@oy/100*\paperheight]current page.north west)
+      {#5};
+  \end{tikzpicture}}
+\NewDocumentCommand{\origimage}{m m m m m}{%
+  \origbox{#1}{#2}{#3}{#4}{\makebox[\origw][c]{%
+    \includegraphics[width=\origw, height=\origh, keepaspectratio]{figures/#5}}}}
+\NewDocumentCommand{\origtext}{m m m +m}{%
+  \origbox{#1}{#2}{#3}{0}{\parbox[t]{\origw}{\raggedright #4}}}
+%   \origitem{x}{y}{w}{text}        the same with a bullet; wrapped lines hang after it
+\NewDocumentCommand{\origitem}{m m m +m}{%
+  \origtext{#1}{#2}{#3}{\setbox0\hbox{\textbullet\hspace{0.5em}}%
+    \hangindent=\wd0\hangafter=1\noindent\usebox0#4}}
 
 % ---- Closing slide: replaces presentation.sty's blank grey end marker ----
 \renewcommand{\lastslide}{%

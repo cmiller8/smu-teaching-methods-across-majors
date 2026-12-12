@@ -6,11 +6,11 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 Words and meaning: qualitative evidence and when AI gets it wrong
 
-## Part A: Your Degree and Your Capstone
+## Part A: Your Final Project and Your Competency Map
 
 **Competencies AI amplifies.** Which of the competencies in your major become more valuable when AI handles routine work.
 
-## Part B: Research Cultures and Methods Theory
+## Part B: Research Culture and Methods
 
 **The qualitative toolkit.** Interviews, focus groups, thematic and content analysis, and text as data.
 

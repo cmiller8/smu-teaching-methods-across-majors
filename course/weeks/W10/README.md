@@ -8,11 +8,11 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 Designing your degree and your proposal: mixed methods, ethics and AI disclosure
 
-## Part A: Your Degree and Your Capstone
+## Part A: Your Final Project and Your Competency Map
 
 **Designing your degree.** Refining your study plan and disciplines with your faculty advisor.
 
-## Part B: Research Cultures and Methods Theory
+## Part B: Research Culture and Methods
 
 **Choosing and combining methods.** Mixed-methods designs and triangulation, sample size versus saturation, and preparing for ethics review.
 

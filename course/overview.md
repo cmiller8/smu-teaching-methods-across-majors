@@ -32,14 +32,14 @@ Every Part C divider slide carries a one-line subtitle that states that week's v
 
 ## Four-Part Class Structure
 
-Each regular class has four parts:
+Each regular class has four parts, always in this order. Their lengths vary with each week's content; a typical week is A 20 min, B 45, break 10, C 45, D 30.
 
-- **Part A: Your degree and your capstone.** Connects the week to the BIS degree, its competencies and tracks, and the capstone or senior thesis.
-- **Part B: Research cultures and methods theory.** A family of research methods *and the practical research tools that go with them*: library databases and archives (W2), survey platforms and reference managers (W3), spreadsheets and statistics software (W4), qualitative coding software (W5), preregistration and open-science tools (W6), and field tools such as recorders, transcription and mapping (W9).
+- **Part A: Your final project and your competency map.** What CIS requires for the senior thesis or capstone, and this week's step in building competency evidence (IM Build). Taught, with no in-class activity; the matching Final Project Kit item is done after class with the week's submission.
+- **Part B: Research culture and methods.** How fields think about knowledge and the methods they use, *and the practical research tools that go with them*: SciVal topic maps (W2), survey platforms and reference managers (W3), spreadsheets and statistics software (W4), qualitative coding software (W5), preregistration and open-science tools (W6), and field tools such as recorders, transcription and mapping (W9).
 - **Part C: Using AI for research and careers.** AI tools in general, not overviews of research tools. Its link to Part B is close in some weeks and loose in others. Weeks 1–6 each introduce one of the [six AI dimensions](dimensions.md).
-- **Part D: In-class studio.** Guided work with a short weekly submission: individual proposal steps in peer trios (W1–3, W9–10) or group debate preparation in teams of five to six (W4–6).
+- **Part D: In-class studio.** Guided work with a short weekly submission: individual proposal steps in peer trios (W1–3, W9–10) or group debate preparation in teams formed from the competency evidence, size to be confirmed (W4–6). <!-- TODO: debate team size still undecided (eight teams of about 6 or six teams of about 8). -->
 
-Parts B and C each run about 30 minutes of instruction, ending with the required reading or video, then a 15-minute whole-class discussion: students' comments, then a takeaway. With no required item, the discussion draws on a case from the instruction. The exception is W1: no Part B discussion that week, because Part B sets out the semester and why we create evidence (adding to knowledge vs informing decisions, and how AI draws on the world's evidence). There is no pair work in Parts B or C. "Required" readings and videos are discussed in class; "Optional (for interest)" items are never assumed. Students bring one or two written comments or questions on each required reading and video. Detailed timings are kept in the slide standard (`slides/README.md`).
+Each week has **two discussions of about 15 minutes: one on the required video and one on the required Economist article.** Either can sit in Part B or Part C, wherever it fits the week's content; a part with no discussion runs as a lecture. Each discussion is students' comments, then a takeaway. The exception is W1, which has one discussion, on the curiosity video (Part C); W1's Economist article is read for background and mentioned in Part C, not discussed, and Part B sets out the semester and why we create evidence. There is no pair work in Parts B or C. "Required" readings and videos are discussed in class (except W1's article); "Optional (for interest)" items are never assumed. Students bring one or two written comments or questions on each required reading and video. Detailed timings are kept in the slide standard (`slides/README.md`).
 
 | Week | Part C theme | Dimension |
 | --- | --- | --- |
@@ -48,7 +48,9 @@ Parts B and C each run about 30 minutes of instruction, ending with the required
 | W3 | Prediction vs judgment | 3. Friction and judgment |
 | W4 | Who answers for AI | 4. Accountability |
 | W5 | When AI is wrong | 5. Liability |
-| W6 | Trust and human connection | 6. Human connection and trust (the most important) |
+| W6 | Trust and human connection | 6. Human connection and trust |
+
+All six dimensions carry equal weight.
 | W9 | What AI can't reach: synthetic participants vs real people; curiosity and bravery | – |
 | W10 | Coming back to curiosity: AI as a remix of human knowledge (the last in-person class) | – |
 
@@ -58,6 +60,8 @@ Parts B and C each run about 30 minutes of instruction, ending with the required
 | --- | --- | --- |
 | Class participation | 20% | Discussions, studios, debate audience |
 | Weekly studio submissions | 10% | P1–P6 and G1–G3; best 8 of 9 count |
-| Group debate | 25% | Evidence work W4–6 (10%), debate (10%), peer evaluation (5%) |
-| Research proposal | 20% | About 1,500 words, graded on substance (context and problem 20, connection to degree and track 20, question and scope 15, methods 30, justification 15); AI-use statement required but not scored; due end of W11 |
+| Group debate | 30% | Evidence work W4–6 (12%), debate performance (12%), peer evaluation (6%) |
+| Research proposal | 15% | CIS format for the student's track, same fields and word limits: senior thesis (abstract 150, motivation 500, methodology 500, research-plan timeline table; max 1,150 words plus the table) or capstone (executive summary 250, partner and industry summary 150, project description 500; max 900 words). Professional Track students may add a competency map as an optional one-page appendix. Graded on substance (context and problem 20, connection to degree and track 20, question and scope 15, methods 30, justification 15); AI-use statement (about 150 words) required, not counted, not scored; due end of W11 |
 | Oral examination | 25% | W12–13; no devices or AI tools; understanding and buy-in 50, motivation 30, conversation with peers 20 |
+
+Individual work is 70% of the grade (participation, weekly submissions, proposal, oral exam); group work is 30% (the debate).

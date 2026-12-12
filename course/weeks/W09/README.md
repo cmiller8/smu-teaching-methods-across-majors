@@ -6,11 +6,11 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 Into the field: ethnography, ethics and knowledge AI can't reach
 
-## Part A: Your Degree and Your Capstone
+## Part A: Your Final Project and Your Competency Map
 
 **The research track.** Creating new knowledge in a senior thesis, and what it takes.
 
-## Part B: Research Cultures and Methods Theory
+## Part B: Research Culture and Methods
 
 **Fieldwork and ethics.** Participant observation, field notes and participatory mapping; research ethics and ethics review.
 

@@ -12,11 +12,13 @@ Why we're here: motivation, methods and human curiosity
 - Location: SOSS/CIS Classroom 3-2
 - Timetabled 8:15–11:30: 8:15–9:00 is the flipped preparation slot (reading, video and written comments, done before class); in-class teaching runs 9:00–11:30.
 
-## Part A: Your Degree and Your Capstone
+## Part A: Your Final Project and Your Competency Map
 
-**Why integrative degrees matter.** What the Bachelor of Integrative Studies makes possible, why diverse competencies are powerful, and the difference between intrinsic and extrinsic motivation. Includes course logistics.
+**Welcome and why the BIS.** What the Bachelor of Integrative Studies makes possible, why combining disciplines around your own interests is powerful, and the difference between intrinsic and extrinsic motivation. Includes course logistics.
 
-## Part B: Research Cultures and Methods Theory
+Start at the end (taught, no in-class activity): the senior thesis and the capstone side by side (length, supervision, final output, the CIS Colloquium's 30 minutes plus 30 minutes of questions); backward design (CIS advises settling the direction by the end of Year 2, where most of this class is); what IM Build is (a competency snapshot, an AI-assisted advising session, a Competency Map report), which Part A walks through by hand over the semester. Kit item 1, done after class with P1: your track (provisional), your final-year term, and the term you need to start planning.
+
+## Part B: Research Culture and Methods
 
 **The research toolkit.** The toolkit; why we create evidence: adding to knowledge (Research Track) vs informing decisions (Professional Track); how AI draws on the world's evidence.
 
@@ -30,16 +32,14 @@ Divider subtitle (the B–C link): "What AI knows is built from the evidence peo
 
 Dimension 1: emotional investment. What drives someone to pursue this at all, and which skills must they build themselves? This week's evidence is the curiosity video. Part C ends with a short disclosure of how AI was used to build the course, a model for the proposal's AI-use statement.
 
-Timing (deck frames): the story and the video 34–46, about 18 min; the discussion on 47, 15–20 min, straight after the video; then 48–53, about 8 min (the craving pathway, the dimensions, the AI rules and how AI was used to build the course). Part C ends on 53; there is no separate Your Comments or Takeaway frame.
+Timing (deck frames): Part B is instruction only, frames 24–32, ending on 32. Part C: the story and the video 35–47, about 18 min; the discussion on 48, 15–20 min, straight after the video; then the close, 49–54, about 8 min (the craving pathway, the dimensions, the AI rules and how AI was used to build the course). Part C ends on 54; there is no separate Your Comments or Takeaway frame.
 
-Discussion (frame 47, "Open Questions from the Video"): six numbered questions; students choose any question and use their prepared comments.
+Discussion (frame 48, "Open Questions from the Video"; W1's only discussion): four short, open questions; students choose any question and use their prepared comments.
 
-1. Curiosity lives in the gap. What's a question you know just enough about to want the answer?
-2. Think of something you learned without being graded. Why did it stick?
-3. Teachers raised curiosity by opening lessons with a mystery. What would a class in your major look like if it opened with a gap?
-4. Being told the answer is an instruction to stop looking. When you ask AI, does it keep your question open or close it too early?
-5. The studies measured curiosity four ways: how long babies looked, self-ratings in a brain scanner, tokens children spent on booklets, how often adults read or visit museums. Which would you trust, and what does each miss?
-6. Da Vinci wrote his questions down and guessed before looking anything up. Would you try that with AI this week?
+- What's a question you can't stop wondering about?
+- What have you learned that nobody graded? Why did it stick?
+- Does AI keep your questions open, or close them too early?
+- How would you measure curiosity?
 
 ## Part D: In-Class Studio
 
@@ -54,7 +54,8 @@ About a page, due before W2. Submission: P1.
 
 ## Preparation
 
-- Required (video; the week's only preparation): "What Curiosity Actually Does to Your Brain", The Upgrade with Makai, YouTube, https://www.youtube.com/watch?v=W-LixDsGoXI (`Makai2026`). Discussed at the end of Part C. Students note one or two comments or questions on it.
+- Required (video): "What Curiosity Actually Does to Your Brain", The Upgrade with Makai, YouTube, https://www.youtube.com/watch?v=W-LixDsGoXI (`Makai2026`). Discussed in Part C, straight after it is shown: W1's only discussion. Students note one or two comments or questions on it.
+- Required, read for background (not discussed): The Economist, "Could AI help scientists with their paperwork?" (Science & technology, 14 October 2026; PDF on eLearn; `Economist2026Paperwork`). Mentioned in Part C (frame 53). TODO: one line on its argument once the PDF text is available.
 - No Part B reading or video.
 
 Dell'Acqua et al. (2026) has left W1; its week is still to decide (W3 or W4). The bib entry stays (`DellAcqua2026`).

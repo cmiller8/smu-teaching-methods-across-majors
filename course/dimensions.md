@@ -11,7 +11,7 @@ Six dimensions for judging when and how to use AI. Part C (Using AI for research
 | 5 | Liability | W5 | What happens, and to whom, if this is wrong? Can anyone check it, and what data am I handing over? | No liability → A lot | W9, W10 |
 | 6 | Human connection and trust | W6 | Does the outcome depend on people trusting each other, and who earns that trust? | Not needed → Absolutely necessary | W7, W9, W10, W12–13 |
 
-Dimension 6 is the most important, which is why it comes last, just before the debate.
+All six dimensions carry equal weight. Dimension 6 comes last, just before the debate.
 
 ## Dimension 1: Emotional Investment (W1)
 
@@ -35,4 +35,4 @@ What happens, and to whom, if the output is wrong; whether anyone can check it (
 
 ## Dimension 6: Human Connection and Trust (W6)
 
-Whether the outcome depends on people trusting each other, and who earns that trust: an AI can read a transcript but cannot earn an interviewee's trust. Introduced with "Trust and human connection" (Messeri & Crockett, 2024). The most important dimension, and the last before the debate.
+Whether the outcome depends on people trusting each other, and who earns that trust: an AI can read a transcript but cannot earn an interviewee's trust. Introduced with "Trust and human connection" (Messeri & Crockett, 2024). The last before the debate.

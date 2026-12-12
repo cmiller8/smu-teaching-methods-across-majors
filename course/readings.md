@@ -9,9 +9,9 @@ Weekly preparation for INTS101. The course outline (`outline/INTS101_Course_Outl
 
 | Week | Required | Optional (for interest) |
 | --- | --- | --- |
-| W1 | Video: "What Curiosity Actually Does to Your Brain", The Upgrade with Makai (2026) [`Makai2026`]. The week's only preparation. | – |
-| W2 | Autor (2014), NBER Working Paper 20485 [`Autor2014`]; video to be selected | – |
-| W3 | Agrawal, Gans & Goldfarb (2018), *Prediction Machines*, Harvard Business Review Press, ch. 7–8 [`Agrawal2018`] | Agrawal, Gans & Goldfarb (2022), *Power and Prediction* [`Agrawal2022`]; the *Prediction Machines* talk, Talks at Google (2018) [`AgrawalTalk2018`]; Sharma et al. (2024) [`Sharma2024`]; Doshi & Hauser (2024), *Science Advances* [`Doshi2024`]; Lee et al. (2025), CHI 2025 [`Lee2025`] |
+| W1 | Video: "What Curiosity Actually Does to Your Brain", The Upgrade with Makai (2026) [`Makai2026`], discussed in Part C (W1's only discussion). Reading, for background (not discussed; mentioned in Part C): The Economist, "Could AI help scientists with their paperwork?" (14 October 2026; PDF on eLearn) [`Economist2026Paperwork`] | – |
+| W2 | The Economist, "AI firms will soon exhaust most of the internet's data" (Schools brief, 23 July 2024; PDF on eLearn) [`Economist2024Data`], discussed at the end of Part B. Video: Edan Meyer, "The AI Scaling Problem" (YouTube, 2025) [`Meyer2025`], discussed in Part C | Autor (2014), NBER Working Paper 20485 [`Autor2014`]; its core idea is presented in Part C |
+| W3 | Agrawal, Gans & Goldfarb (2018), *Prediction Machines*, Harvard Business Review Press, ch. 7–8 [`Agrawal2018`], presented in class. The Economist, "Does AI stop children from learning?" (Graphic detail, 18 August 2026; PDF on eLearn) [`Economist2026Children`], discussed in Part C. Videos: the two friction clips [`NoRules2025`, `JimAI2025`], discussed in Part C | Agrawal, Gans & Goldfarb (2022), *Power and Prediction* [`Agrawal2022`]; the *Prediction Machines* talk, Talks at Google (2018) [`AgrawalTalk2018`]; Sharma et al. (2024) [`Sharma2024`]; Doshi & Hauser (2024), *Science Advances* [`Doshi2024`]; Lee et al. (2025), CHI 2025 [`Lee2025`]; Quattrociocchi, Capraro & Perc (2025), arXiv preprint [`Quattrociocchi2025`], presented in Part C |
 | W4 | Brynjolfsson, Li & Raymond (2025), *QJE* [`Brynjolfsson2025`] | Narayanan & Kapoor (2024), *AI Snake Oil*, ch. 1 [`Narayanan2024`] |
 | W5 | Narayanan & Kapoor (2024), *AI Snake Oil*, ch. 2, "How Predictive AI Goes Wrong", pp. 36–59 [`Narayanan2024`] | *Mata v. Avianca* sanctions order (2023) [`MataAvianca2023`]; Catalini, Hui & Wu (2026) [`Catalini2026`]; Gilardi et al. (2023) [`Gilardi2023`] |
 | W6 | Messeri & Crockett (2024), *Nature* [`Messeri2024`] | – (none) |
@@ -28,5 +28,5 @@ Weekly preparation for INTS101. The course outline (`outline/INTS101_Course_Outl
 ## TODO
 
 - **Case briefs for W3–W5** (EAB Navigate, HireVue, UnitedHealth, Epic, Allstate): to be written from the books (*Prediction Machines*, *Power and Prediction*, *AI Snake Oil*) and checked against them before use. No case facts go on slides or handouts until checked.
-- W2 and W9 videos still to be selected.
+- W9 video still to be selected. W4–W10 rows still follow the earlier plan; the planning doc (Dec 2026) moves each week's discussed reading to an Economist article (to update when those weeks are built).
 - `MataAvianca2023` has no verified URL yet (see the header of `references.bib`).

@@ -6,11 +6,11 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 Numbers in the real world: quantitative evidence and AI at scale
 
-## Part A: Your Degree and Your Capstone
+## Part A: Your Final Project and Your Competency Map
 
 **The professional-track capstone.** Working with an industry or public-sector partner, and the real problems partners bring.
 
-## Part B: Research Cultures and Methods Theory
+## Part B: Research Culture and Methods
 
 **The quantitative toolkit.** Surveys, correlation, regression and experiments; how findings travel into the media.
 
@@ -24,7 +24,7 @@ Dimension 4: accountability. Whose name is on the work, and who answers for it? 
 
 ## Part D: In-Class Studio
 
-**Group studio (debate teams of five to six).** Team kickoff: choose your problem and motion, map the knowledge and competencies it needs, and run an AI-assisted evidence scan. Submission: G1.
+**Group studio (debate teams formed from the competency evidence; size to be confirmed).** <!-- TODO: debate team size still undecided. --> Team kickoff: choose your problem and motion, map the knowledge and competencies it needs, and run an AI-assisted evidence scan. Submission: G1.
 
 ## Preparation
 

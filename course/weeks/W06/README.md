@@ -6,11 +6,11 @@ Source of truth for course-level facts: `course/outline/INTS101_Course_Outline.t
 
 Rigour and trust: causal claims, reflexivity and what only people can earn
 
-## Part A: Your Degree and Your Capstone
+## Part A: Your Final Project and Your Competency Map
 
 **Competencies AI cannot replace.** The parts of your future work that depend on judgement, trust and responsibility.
 
-## Part B: Research Cultures and Methods Theory
+## Part B: Research Culture and Methods
 
 **Rigour on both sides.** Causal claims, p-hacking and open science; reflexivity and trustworthiness in qualitative research.
 
@@ -20,7 +20,7 @@ Practical tools: preregistration and open-science tools.
 
 **Trust and human connection.** Illusions of understanding when AI enters research, and why outcomes that depend on people trusting each other still need people: an AI can read a transcript but cannot earn an interviewee's trust.
 
-Dimension 6: human connection and trust, the most important dimension and the last before the debate. Does the outcome depend on people trusting each other, and who earns that trust? Scale: not needed → absolutely necessary.
+Dimension 6: human connection and trust, the last before the debate (all six dimensions carry equal weight). Does the outcome depend on people trusting each other, and who earns that trust? Scale: not needed → absolutely necessary.
 
 ## Part D: In-Class Studio
 
