@@ -7,7 +7,7 @@ Every weekly deck follows this standard. It is written for anyone, human or AI a
 | Path | Contents |
 | --- | --- |
 | `theme/presentation.sty` | Upstream theme from [pmichaillat/latex-presentation](https://github.com/pmichaillat/latex-presentation), **unmodified** (MIT, see `theme/LICENSE-presentation.md`) |
-| `theme/ints101.sty` | INTS101 style and SMU branding: part colours, cover, footline, frame titles, `\agendaitem`, `\partslide`, `\breakslide`, `\dimname`, `\dimtag`, `\dimwheel`, `\dimicon`, per-slide citations (`\sref`, `\srefnote`; loads `biblatex`), image frames (`\imageframe`), and the placeholders `\visual`, `\linkTBA`, `\qrTBA` |
+| `theme/ints101.sty` | INTS101 style and SMU branding: part colours, cover, footline, frame titles, `\agendaitem`, `\partslide`, `\breakslide`, `\dimname`, `\dimtag`, `\dimwheel`, `\dimicon`, per-slide citations (`\sref`, `\srefnote`; loads `biblatex`), image frames (`\imageframe`), grey lead lines (`\lead`; `DarkGray` is darkened here for projectors), and the placeholders `\visual`, `\linkTBA`, `\qrTBA` |
 | `theme/course-info.tex` | Course facts shared by every deck: `\classlocation` and `\instructorline` (loaded by `ints101.sty`) |
 | `theme/smu-logo.png` | SMU logo used on the cover and footline. Decks still compile without it; the logo slots are left empty |
 | `template/WNN.tex` | Starter deck: cover, agenda, dividers (Part C with its subtitle), a content frame with `\sref`, an image frame (`\imageframe`), the "From the reading" frame, the discussion frames and a `\dimtag` frame |
@@ -157,8 +157,9 @@ When a planned figure, link or QR code doesn't exist yet, use a placeholder from
 | `\visual[<width>][<height>]{<description>}` | A light-grey dashed box with "VISUAL" and the description in small text. Width defaults to `0.85\textwidth`; height defaults to 0.36 × width (1.6–4.4 cm) |
 | `\linkTBA{<label>}` | "<label>: link TBA" in red |
 | `\qrTBA[<size>]` | A square dashed box labelled "QR code TBA" (default 2.8 cm) |
+| `\textTBA{<what>}` | "<what>: TBA" in bold red, for missing text |
 
-Say in the description what the figure will show and where it comes from (own, recreate, new). **A deck is finished only when no placeholders remain.** `./scripts/check-placeholders.sh WNN` lists any that are left (file, line, macro, description) and exits with status 1 until there are none.
+Say in the description what the figure will show and where it comes from (own, recreate, new). **A deck is finished only when no placeholders remain.** `./scripts/check-placeholders.sh WNN` lists any that are left (file, line, macro, description; placeholders inside unprinted `\iffalse … \fi` blocks such as Extras are skipped) and exits with status 1 until there are none.
 
 ## Citations (Per-Slide Footline)
 

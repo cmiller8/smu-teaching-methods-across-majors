@@ -7,7 +7,7 @@
 \hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
 %
 % Enter presentation title to populate PDF metadata:
-pdftitle={INTS101 Methods Across Majors -- Week 3: What You Bring: Competencies, Research Cultures and Human Judgment}}
+pdftitle={INTS101 Methods Across Majors -- Week 3: Research Cultures and Human Judgment}}
 
 % Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
 % Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
@@ -16,17 +16,21 @@ pdftitle={INTS101 Methods Across Majors -- Week 3: What You Bring: Competencies,
 % Part B is adapted from the instructor's INTS701 Week 5 lecture ("Research Culture and
 % Context", 17 Sep 2026), slides S013-S032, with the original images in their original
 % places (\origimage, \origtext and \origbox in ints101.sty map the PowerPoint positions).
-% S014-S017 were screenshots of an AI chatbot's answer; their text is typeset here.
-% The four "Research Design in ..." frames and "One Question, Four Cultures" are new.
+% S014-S017 were screenshots of an AI chatbot's answer; their text is typed here as ordinary
+% content (frames "What Is a Culture?" to "Cultural Misunderstandings and Discomfort").
+% The four "Research Design in ..." frames and "Studying Singapore's Heat: Four Research
+% Designs" are new.
 % Run sheet: A 9:00-9:20; B 9:20-10:05 (up to 45 min, lecture, no set discussion);
-% break 10:05-10:15; C 10:15-11:00 (about 20 min of instruction, then two discussions);
-% D 11:00-11:30 (alone 8, trio pushback 17, teams 5).
+% break 10:05-10:15; C 10:15-11:00 (the clips ~5, instruction ~15, Economist discussion ~10,
+% video discussion ~10, optional AI Ideas Converge if time); D 11:00-11:30 (students run their
+% own time). Debate teams are posted on eLearn before W4, not announced in class.
+% Frames taken out are in the Extras block (\iffalse) before \end{document}.
 % Citations print only in the footline (\sref and \srefnote add no markers).
 
 \newcommand{\weeklabel}{Week 3}
 \newcommand{\classdate}{Thursday 28 January 2027}
 
-\title{What You Bring:\\Competencies, Research Cultures and Human Judgment}
+\title{Research Cultures and Human Judgment}
 
 % Multi-line text inside figures is single-spaced and never hyphenated (as in W01).
 \tikzset{every node/.append style={execute at begin node={\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000}}}
@@ -38,7 +42,7 @@ pdftitle={INTS101 Methods Across Majors -- Week 3: What You Bring: Competencies,
     minimum height=0.45cm}
 }
 % Lead line under a frame title: \lead{<text>}
-\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% \lead is defined in ints101.sty.
 % Track colour swatch for table headers (as W01): \swatch{<colour>}
 \newcommand{\swatch}[1]{\tikz[baseline=-0.6mm]\filldraw[fill=#1, draw=DarkGray, line width=0.4pt] (0,-0.12) rectangle (0.3,0.18);\ }
 % The W1 question, boxed: \heatquestion
@@ -48,39 +52,33 @@ pdftitle={INTS101 Methods Across Majors -- Week 3: What You Bring: Competencies,
 \end{tikzpicture}}
 % One bullet paragraph inside \origtext; wrapped lines hang after the bullet.
 \newcommand{\bul}[1]{\par\setbox0\hbox{\textbullet\hspace{0.5em}}\hangindent=\wd0\hangafter=1\noindent\usebox0#1\par\smallskip}
-% Chatbot answer text (frames 12-15, from S014-S017): bullets as in the original answer.
+% Question-list bullets (Academic Cultural Elements frames, S018-S019).
 \newcommand{\chatbul}[1]{\par\setbox0\hbox{\quad\textbullet\hspace{0.5em}}\hangindent=\wd0\hangafter=1\noindent\usebox0#1\par}
-% Legend crops framed in red (frame 18, as W02's "Categories of Academic Fields")
+% Legend crops framed in red (Categories of Academic Fields, as W02's "Categories of Academic Fields")
 \newcommand{\legendbox}[1]{{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.8pt}%
   \fcolorbox{red}{white}{\includegraphics[width=\dimexpr\origw-2pt-1.6pt\relax]{figures/#1}}}}
-% Research-design frame (frames 23, 27, 31, 35): \designframe{<family>}{<legend crop>}{<rows>}
+% Research-design frame (the four "Research Design in ..." frames):
+% \designframe{<family>}{<legend crop, no longer shown>}{<rows>}. A clean five-row layout:
+% no top strip and no table rules (Dec 2026); the second argument is kept so the calls
+% don't change.
 \newcommand{\designframe}[3]{%
 \begin{frame}
 \frametitle{Research Design in #1}
-\begin{columns}[c]
-\begin{column}{0.27\textwidth}
-\includegraphics[height=1.15cm]{figures/#2}
-\end{column}
-\begin{column}{0.69\textwidth}
-\lead{How a typical study is designed: a gross simplification, as before}
-\end{column}
-\end{columns}
-\smallskip
+\vfill
 \centering
 {\small\setstretch{1.05}
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.7}
 \begin{tabular}{@{}>{\bfseries\raggedright}p{3.4cm}>{\raggedright\arraybackslash}p{10.4cm}@{}}
-\toprule
 #3
-\bottomrule
 \end{tabular}\par}
-\sref{ElsevierSciValW5}
+\vfill
 \note{Part B. About two minutes. The same five rows for all four families, so they can be compared. The example row says only what the slides show (a dataset, a topic, a project or a book), not how each researcher designs their studies.}
 \end{frame}}
 
 \begin{document}
 
 % =========================================================== Opening
+
 % ---- 1. Cover ----
 \begin{frame}[plain]
 \titlepage
@@ -90,25 +88,26 @@ pdftitle={INTS101 Methods Across Majors -- Week 3: What You Bring: Competencies,
 \begin{frame}
 What I assume you have already done:
 \begin{itemize}
-\agendaitem{prep}{Read \emph{Prediction Machines}, ch.~7--8, and The Economist, ``Does AI stop children from learning?'', and watched the two friction clips, with one or two comments or questions on each}
+\agendaitem{prep}{Read \emph{Prediction Machines}, ch.~7--8, and The Economist, ``AI is swallowing maths. Is economics next?'', and watched ``Why AI Makes the Humanities More Important Than Ever'' (IBM Technology), with one or two comments or questions on each}
 \end{itemize}
 \medskip
 What I would like to cover today (times approximate):
 \begin{itemize}
-\agendaitem{partA}{Two Questions, Two Proposals -- 20 min}
-\agendaitem{partB}{Research Cultures (2): How Fields Study Heat in Cities -- up to 45 min}
+\agendaitem{partA}{The Final Proposal and the Debate -- 20 min}
+\agendaitem{partB}{Research Culture in Context -- up to 45 min}
 \agendaitem{breakgray}{Break -- 10 min}
 \agendaitem{partC}{Prediction vs Judgment -- 45 min}
-\agendaitem{partD}{Draft Research Question and Your Debate Teams -- 30 min}
+\agendaitem{partD}{Draft Research Question -- 30 min}
 \end{itemize}
-\note{Before 9:00. Part B is a lecture today, with no set discussion. Both of this week's discussions are in Part C: the friction clips, then the Economist article. Debate teams are announced at the end of class.}
+\note{Before 9:00. Part B is a lecture today, with no set discussion. Both discussions are in Part C: the Economist article, then the IBM video; the two clips are played in class first. Debate teams are posted on eLearn before W4.}
 \end{frame}
 
 % =========================================================== Part A
 % Taught, with no in-class activity.
 % Facts from the CIS guides (2026), paraphrased; check against the current versions.
+
 % ---- 3. Divider A ----
-\partslide{A}{Two Questions, Two Proposals}{20 min}
+\partslide{A}{The Final Proposal and the Debate}{20 min}
 
 % ---- 4. Where we are ----
 %% TODO: one line of Proposal Step 2 patterns across the class (no names) once it is in.
@@ -130,14 +129,14 @@ What I would like to cover today (times approximate):
 \raggedright
 \begin{itemize}
 \item \textbf{Proposal Step 3 due before W4}: your draft research question (Part D)
-\item \textbf{Debate teams} announced at the end of class
+\item \textbf{Teams} are posted on eLearn before W4
 \end{itemize}
-\note{Part A, 9:00--9:20. About two minutes. Proposal Step 2 patterns across the class in one line, no names (TODO once it is in). Teams are announced at the end of today's class; group studios start in W4.}
+\note{Part A, 9:00--9:20. About two minutes. Proposal Step 2 patterns across the class in one line, no names (TODO once it is in). Teams are posted on eLearn before W4; group studios start in W4.}
 \end{frame}
 
-% ---- 5. Two tracks, two questions (CIS advising guide, 2026, paraphrased) ----
+% ---- 5. The research track and the professional track (CIS advising guide, 2026, paraphrased) ----
 \begin{frame}
-\frametitle{Two Tracks, Two Questions}
+\frametitle{The Research Track and the Professional Track}
 \centering
 \vfill
 \begin{tikzpicture}
@@ -181,10 +180,29 @@ Research plan & A timeline table: literature review, design, data collection, pr
 \raggedright
 {\small The INTS101 proposal uses the same fields and limits, plus an AI-use statement (about 150 words; required, not counted, not scored)\par}
 \srefnote{CIS Senior Thesis Guide (INTS401), 2026 (paraphrased)}
-\note{Part A, 9:00--9:20. About three minutes. The CIS senior thesis proposal, field by field. The INTS101 proposal copies it, so what you write in W11 is a real first draft. The word limits are maximums and exclude the title page, references, tables and the AI-use statement.}
+\note{Part A, 9:00--9:20. About three minutes. The CIS senior thesis proposal, field by field. Say it plainly: this format, or the capstone's, is the target of everything you write this term. The INTS101 proposal copies it, so what you write in W11 is a real first draft. The word limits are maximums and exclude the title page, references, tables and the AI-use statement.}
 \end{frame}
 
-% ---- 7. The capstone proposal (CIS Capstone Project Guide, 2026) ----
+% ---- 7. Inside a senior thesis proposal (CIS Senior Thesis Guide, 2026, paraphrased; no new requirements) ----
+\begin{frame}
+\frametitle{Inside a Senior Thesis Proposal}
+\lead{The target for everything you write this term: what each part has to do}
+\vfill
+\centering
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.0cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+Abstract & States your question and why it matters, and broadly how you would answer it \\
+Motivation & Sets out the problem, what is already known and the gap that led to your question, with your hypotheses \\
+Methodology & Says what data you need, from whom or what, how you will analyse it and why; flags any IRB approval \\
+Research plan & Lays out the milestones, from the literature review to the final report \\
+\end{tabular}\par}
+\vfill
+\srefnote{CIS Senior Thesis Guide (INTS401), 2026 (paraphrased)}
+\note{Part A, 9:00--9:20. About two minutes. The guide's four fields, said plainly. Abstract: the topic, the question and the challenge it addresses, and the broad approach. Motivation: why this topic and question, the hypotheses, and the literature that led to the question (the gap). Methodology: the methods, why they were chosen, and whether IRB approval is needed. Research plan: a timeline of milestones; the guide gives a template from the literature review to the report.}
+\end{frame}
+
+% ---- 8. The capstone proposal (CIS Capstone Project Guide, 2026) ----
 \begin{frame}
 \frametitle{The Capstone Proposal}
 \centering
@@ -206,10 +224,818 @@ Project description & How you would address the problem (the solution or prototy
 \raggedright
 {\small Same AI-use statement as the thesis. Professional Track students may add a competency map as an optional one-page appendix.\par}
 \srefnote{CIS Capstone Project Guide (INTS402/403), 2026 (paraphrased)}
-\note{Part A, 9:00--9:20. About three minutes. The CIS capstone proposal, field by field. In INTS101 the partner can be real or plausible. The competency map is optional and goes in an appendix: in CIS, the Competency Mapping section belongs to the IM proposal, not the capstone proposal.}
+\note{Part A, 9:00--9:20. About three minutes. The CIS capstone proposal, field by field: the other target the Proposal Steps can build towards. In INTS101 the partner can be real or plausible. The competency map is optional and goes in an appendix: in CIS, the Competency Mapping section belongs to the IM proposal, not the capstone proposal.}
 \end{frame}
 
-% ---- 8. The job-description exercise (IM Build) ----
+% ---- 9. Inside a capstone proposal (CIS Capstone Project Guide and PT Competencies Advising Guide, 2026, paraphrased) ----
+\begin{frame}
+\frametitle{Inside a Capstone Proposal}
+\lead{The other target: what a capstone proposal has to show}
+\vfill
+\centering
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
+The partner and the problem & Who the partner is (sponsor, users, mentors), the industry problem they bring, and why it needs addressing \\
+The deliverable & What you will deliver (a solution, prototype, report or strategy), the challenges, how you would evaluate it, and a timeline \\
+Competencies and evidence & Which competencies the project puts to work, and what evidence of them it will produce: a deliverable a professional in the sector would find credible \\
+\end{tabular}\par}
+\vfill
+\srefnote{CIS Capstone Project Guide (INTS402/403), 2026; CIS Professional Track Competencies Advising Guide, 2026 (both paraphrased)}
+\note{Part A, 9:00--9:20. About two minutes. The first two rows are the capstone guide's three fields (executive summary, partner and industry summary, project description). The third row is from the Professional Track advising guide: the capstone is the proof that the competencies are real, so it should produce a deliverable a professional in the target sector would recognise as credible. The one-page competency map stays optional.}
+\end{frame}
+
+% ---- 10. This is practice (W03 plan, Part A) ----
+\begin{frame}
+\frametitle{This Is Practice}
+\begin{itemize}\setstretch{1.1}
+\item The INTS101 proposal copies the real formats so you can practise them
+\item It is your best guess today, not a commitment
+\item Nobody will hold you to it in Years 3--4: your topic, track and partner can all change, and you never have to reuse it
+\end{itemize}
+\vfill
+\centering
+\begin{tikzpicture}[x=1.95cm]
+  \foreach \i/\w in {1/W1, 2/W2, 3/W3, 4/W9, 5/W10, 6/W11}{
+    \node[chip, fill=indiv, minimum width=1.65cm] (s\i) at (\i,0) {Step \i};
+    \node[font=\small, text=DarkGray] at (\i,-0.5) {\w};
+  }
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,5}{\draw[arrow] (s\i) -- (s\j);}
+  \node[card, fill=gray!12, font=\small\bfseries, minimum width=1.9cm, minimum height=0.6cm] (p) at (7.25,0) {Proposal};
+  \draw[arrow] (s6) -- (p);
+  \node[font=\small, text=DarkGray] at (7.25,-0.5) {W11};
+  \node[font=\small\bfseries, text=indiv, anchor=west] at (0.55,0.62) {Proposal Steps 1--6};
+\end{tikzpicture}
+\vfill
+\note{Part A, 9:00--9:20. About two minutes. Both proposal formats are the target the weekly Proposal Steps build towards, from Step 1 in W1 to Step 6 in W11, ending in the proposal. But the INTS101 proposal is a rehearsal: it copies the real formats so you practise them. It is your best guess today. Nobody will hold you to it in Years 3 and 4; the topic, track and partner can all change, and you never have to reuse it.}
+\end{frame}
+
+% ---- 11. The group debate (W07 group debate game plan; takes over the old "Debate Template and Seed Roles" frame) ----
+%% TODO: each team's seed roles once the allocation is re-run after add/drop.
+\begin{frame}
+\frametitle{The Group Debate}
+\centering
+\begin{tikzpicture}
+  \node[card, text width=12.4cm, font=\large\bfseries, fill=group!15, inner sep=7pt]
+    {How much will AI change the work of a [job role] by 2035?};
+\end{tikzpicture}
+
+\smallskip
+{\small\color{DarkGray} The motion: ``This house believes that by 2035, AI will change the work of a [job role] in Singapore beyond recognition.''\par}
+\medskip
+\raggedright
+\begin{itemize}
+\item Teams of 8 debate 4 v 4; one team of 6 debates 3 v 3
+\item Sides are drawn at random in W5, so prepare both
+\item The debate is in W7, and it is 30\% of your grade
+\item Each team gets seed roles that fit its shared area: \textTBA{Seed roles}
+\end{itemize}
+\note{Part A, 9:00--9:20. About two minutes. The question on the card is the one the class is polled on before and after each debate; the formal motion is underneath. The 2035 horizon and the Singapore setting are fixed for every team. Teams of 8 debate 4 v 4; where the roster doesn't divide into 8s, the remaining team has 6 and debates 3 v 3 (re-run after add/drop). Sides are drawn at random at the end of W5, so everyone prepares both cases. Each team picks its job role from its seed roles in W4, informed by what members said they were curious about in W1. TODO: seed roles.}
+\end{frame}
+
+% ---- 12. The road to the debate (W07 group debate game plan, timeline) ----
+\begin{frame}
+\frametitle{The Road to the Debate}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.55cm]
+  \draw[DarkGray, line width=1pt] (0,0) -- (3,0);
+  \foreach \i/\w/\what/\log in {0/W4/{Choose the job role; plan the task audit}/{Team Log 1},
+                                1/W5/{Verify the evidence; finish the audit; sides drawn}/{Team Log 2},
+                                2/W6/{Build both sides; rehearse}/{Team Log 3}}{
+    \fill[group] (\i,0) circle (4pt);
+    \node[font=\bfseries] at (\i,0.55) {\w};
+    \node[anchor=north, text width=3.1cm, align=center, font=\small] at (\i,-0.3) {\what};
+    \node[chip, fill=group!60, minimum width=2.4cm] at (\i,-2.0) {\log};
+  }
+  \fill[partA] (3,0) circle (5pt);
+  \node[font=\bfseries] at (3,0.55) {W7};
+  \node[anchor=north, text width=3.1cm, align=center, font=\small\bfseries] at (3,-0.3) {The debate};
+\end{tikzpicture}
+\vfill
+\al{Teams are posted on eLearn before W4.}
+\vfill
+\note{Part A, 9:00--9:20. About two minutes. The W4--6 studios are preparation for the debate. W4: team kickoff, choose the job role, plan the task audit (SkillsFuture role description and job postings), Team Log 1. W5: verify the AI evidence scan and one published estimate against original sources, finish the task audit; sides drawn at random; Team Log 2. W6: map the evidence, build both sides, rehearse openings; Team Log 3. W7: the debate.}
+\end{frame}
+
+% =========================================================== Part B
+% Up to 45 min, mostly lecture, questions as they come; no set discussion this week.
+% The disclaimer, Academic Cultural Elements and the family/researcher frames are INTS701
+% Week 5 S013 and S018-S032 (text verbatim apart from British spelling and typographic
+% quotes); positions follow the .pptx. If time runs short, drop the frames marked OPTIONAL
+% and the second frame of each researcher.
+
+% ---- 13. Divider B ----
+\partslide{B}{Research Culture in Context}{45 min}
+\note{Part B, 9:20--10:05. Up to 45 minutes, mostly lecture; take questions as they come. No set discussion today: both discussions are in Part C.}
+
+% ---- 14. But first: a disclaimer (S013) ----
+\begin{frame}
+\frametitle{But First: A Disclaimer}
+\origtext{6.1}{41.2}{88}{\Large\setstretch{1.15}%
+\textbf{Important note:} The following slides are gross simplifications of various research cultures. They are not based on exhaustive knowledge or analysis of the fields, most of which I'm not a member of. These are superficial and lack real-world nuance, \emph{but they should still be helpful for facilitating discussion in this class.}}
+\note{Part B. About a minute. The same caveat as last week's verbs frame: these are my simplifications, not a survey of each field.}
+\end{frame}
+
+% ---- 15. What is a culture? (S014; the text of an AI chatbot's answer, typed as ordinary content) ----
+\begin{frame}
+\frametitle{What Is a Culture?}
+\begin{itemize}\setstretch{1.1}
+\item At its simplest, culture is the shared way a group of people makes sense of the world and lives in it
+\item A working definition: the shared \textbf{values, beliefs, norms, practices, symbols and habits} that shape how a group
+  \begin{itemize}
+  \item \textbf{thinks} (what feels ``normal'', ``right'' or ``strange'')
+  \item \textbf{behaves} (what people do, say and avoid)
+  \item and \textbf{relates} to others and to institutions
+  \end{itemize}
+\end{itemize}
+\vfill
+\centering
+{\Large\al{It's the unwritten operating system of a group.}\par}
+\vfill
+\note{Part B. About two minutes. The working definition: shared values, beliefs, norms, practices, symbols and habits; the unwritten operating system of a group. Why I call the families of fields ``cultures'': each has its own version of all of these.}
+\end{frame}
+
+% ---- 16. What culture includes (S015; typed as ordinary content) ----
+\begin{frame}
+\frametitle{What Culture Includes}
+Culture shows up in many layers at once:
+\begin{itemize}\setstretch{1.05}
+\item \textbf{Values:} what is considered important (e.g.\ efficiency, harmony, independence)
+\item \textbf{Norms:} unspoken rules for behaviour (how you speak to seniors, how late is ``late'')
+\item \textbf{Practices:} routines and rituals (meetings, meals, holidays)
+\item \textbf{Symbols:} language, gestures, clothing, architecture, food
+\item \textbf{Stories and narratives:} shared histories, myths and explanations of ``how we got here''
+\item \textbf{Assumptions:} things so taken for granted that they're invisible (``of course this is how it works'')
+\end{itemize}
+\medskip
+Anthropologist Clifford Geertz called culture \textbf{``webs of significance''} that humans spin and then live inside.
+\sref{Geertz1973}
+\note{Part B. About three minutes. Six layers: values, norms, practices, symbols, stories and narratives, assumptions. Ask for one example of each layer in a field they know. The Geertz line is from The Interpretation of Cultures (1973).}
+\end{frame}
+
+% ---- 17. What culture is not (S016; typed as ordinary content) ----
+\begin{frame}
+\frametitle{What Culture Is Not}
+\vfill
+\begin{itemize}\setstretch{1.2}\large
+\item \textbf{Not just nationality:} organisations, professions, labs and classrooms all have cultures
+\item \textbf{Not just traditions or food}
+\item \textbf{Not static:} culture changes, adapts and fractures over time
+\item \textbf{Not always explicit:} most of it is felt before it is articulated
+\end{itemize}
+\vfill
+\note{Part B. About a minute. Not just your college, department or programme: labs and classrooms have cultures too.}
+\end{frame}
+
+% ---- 18. Cultural misunderstandings and discomfort (S017; typed as ordinary content) ----
+\begin{frame}
+\frametitle{Cultural Misunderstandings and Discomfort}
+\vfill
+{\large You often notice culture \textbf{only when it clashes}:\par}
+\begin{itemize}\setstretch{1.2}\large
+\item When someone says ``that's rude'' and you're confused
+\item When a workplace feels ``toxic'' or ``supportive'' without a rule explaining why
+\item When something feels inefficient, awkward or surprisingly comforting
+\end{itemize}
+\vfill
+\centering
+{\Large\al{That discomfort is culture surfacing.}\par}
+\vfill
+\note{Part B. About a minute. Integrative work means crossing cultures, so expect this discomfort: it is culture surfacing, not a sign that something is wrong.}
+\end{frame}
+
+% ---- 19. Academic cultural elements (S018) ----
+\begin{frame}
+\frametitle{Academic Cultural Elements}
+\origtext{3.0}{17.1}{94}{\setstretch{1}%
+\chatbul{What counts as knowledge?}\vspace{1.6pt}
+\chatbul{What is the ``scientific method''?}\vspace{1.6pt}
+\chatbul{How do people become ``famous''?}\vspace{1.6pt}
+\chatbul{How ``worshipped'' are the leaders of the field?}\vspace{1.6pt}
+\chatbul{What is a ``high-quality'' PhD?}\vspace{1.6pt}
+\chatbul{How do people get hired or promoted?}\vspace{1.6pt}
+\chatbul{What are the norms of dissemination (publishing vs.\ non-publishing)?}\vspace{1.6pt}
+\chatbul{What are the publishing norms?}\vspace{1.6pt}
+\chatbul{What is the relationship with non-academics or industry?}\vspace{1.6pt}
+\chatbul{Which behaviours are encouraged/incentivised and which are taboo?}\vspace{1.6pt}
+\chatbul{What are the general shared objectives (climate change, cancer, Mars, etc.)?}\vspace{1.6pt}
+\chatbul{How valuable is data from labs vs.\ ``the field'' vs.\ virtual vs.\ AI?}}
+\note{Part B. About three minutes. A non-exhaustive list. Ask: which of these would differ between two of your SMU schools?}
+\end{frame}
+
+% ---- 20. Academic cultural elements: dissemination (S019) ----
+%% OPTIONAL: keep short for undergraduates, or skip if time runs short.
+\begin{frame}
+\frametitle{Academic Cultural Elements: Dissemination}
+\origtext{2.0}{17.1}{95}{\setstretch{1}%
+\chatbul{What is considered ``high quality'' in terms of publishing?}\vspace{1.6pt}
+\chatbul{Is the Journal Impact Factor important? Is Scopus indexing important?}\vspace{1.6pt}
+\chatbul{Are conference papers valuable?}\vspace{1.6pt}
+\chatbul{What is the main objective of an academic conference?}\vspace{1.6pt}
+\chatbul{What is the importance of author order (first, last, corr., etc.)?}\vspace{1.6pt}
+\chatbul{What is the importance of being ``independent'' vs.\ ``collaborative''?}\vspace{1.6pt}
+\chatbul{How do books and/or monographs fit in the field? Are they important?}\vspace{1.6pt}
+\chatbul{How do translational activities (spin-offs, patents, etc.) fit in the field?}\vspace{1.6pt}
+\chatbul{How important is it to be ``practical'', ``applied'' or ``industry-focused''?}\vspace{1.6pt}
+\chatbul{How ``gate-kept'' are the main dissemination venues by incumbents?}\par
+\medskip
+\textbf{What am I missing?}}
+\note{Part B. Optional: skip if time is short. Keep it to a minute for undergraduates.}
+\end{frame}
+
+% ---- 21. Categories of academic fields (S020; same layout as W02's frame of the same name) ----
+\begin{frame}
+\frametitle{Categories of Academic Fields}
+\origbox{5.1}{19.4}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
+  \legendbox{scival-legend-physical-systems.png}\par\nointerlineskip
+  \legendbox{scival-legend-natural-world.png}}}
+\origbox{52.1}{20.7}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
+  \legendbox{scival-legend-human-health.png}\par\nointerlineskip
+  \legendbox{scival-legend-human-behavior.png}\par\nointerlineskip
+  \hspace*{1.8pt}\includegraphics[width=\dimexpr\origw-3.6pt\relax, trim=0 0 0 290bp, clip]{figures/scival-legend-b.png}}}
+\sref{ElsevierSciValW5}
+\note{Part B. About a minute. A quick recap of the four families from last week: physical systems, natural world, human health and human behaviour.}
+\end{frame}
+
+% ---- 22. Narrowing the context: from cities to heat (new) ----
+\begin{frame}
+\frametitle{Narrowing the Context: From Cities to Heat}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\item \textbf{Last week:} cities, as the shared context for comparing fields
+\item \textbf{This week:} one urban problem, heat, and how each family of fields studies it
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[fam/.style={card, text width=5.6cm, align=left, fill=gray!8, minimum height=0.62cm}]
+  \foreach \i/\f/\p in {0/Physical Systems/{Clayton Miller (me)}, 1/Natural World/{Winston Chow},
+                        2/Human Health/{Jason Lee}, 3/Human Behaviour/{Fiona Williamson}}{
+    \node[fam] at (0,-\i*0.78) {\textbf{\f} -- \p};
+  }
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vfill
+\centering
+\heatquestion
+\vfill
+\note{Part B. About a minute. Last week cities were the shared context; this week, one urban problem. Four researchers, one from each family, all studying heat in Singapore: four ways of studying the same thing. It pays off in ``Studying Singapore's Heat: Four Research Designs''.}
+\end{frame}
+
+% ---- 23. Physical systems (S021) ----
+\begin{frame}
+\frametitle{Physical Systems}
+\origimage{4.4}{21.5}{39.4}{32.7}{scival-legend-physical-systems.png}
+\origtext{39.2}{22.5}{57.4}{\large\setstretch{1.1}\textbf{What's important: Make all the world better, faster, cheaper, easier, and more awesome generally! Yaaaaaaaa!!!!!}}
+\origtext{3.8}{59.1}{93.8}{\setstretch{1.1}%
+\bul{Publishing papers is paramount. The quantity of output is valued alongside quality.}
+\bul{General definitions of problems are taken for granted (i.e.: ``We need to save energy.'')}
+\bul{Uncertainty and messiness are feared and minimised.}}
+\sref{ElsevierSciValW5}
+\note{Part B. About two minutes. My own family, so I can be blunt about it.}
+\end{frame}
+
+% ---- 24. Built environment engineering: me (S022) ----
+\begin{frame}
+\frametitle{Built Environment Engineering: Me}
+\origimage{11.1}{20.6}{27.3}{58.9}{miller-portrait.jpg}
+\origimage{45.8}{16.2}{46.3}{78.2}{scival-miller-topic-wheel.png}
+\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
+\note{Part B. About a minute. My SciVal topic wheel: indoor thermal comfort and building energy among the related topics. My own culture, told honestly.}
+\end{frame}
+
+% ---- 25. Built environment engineering: me (S023) ----
+\begin{frame}
+\frametitle{Built Environment Engineering: Me}
+% The three S023 screenshots (bdg2-dataset.png, gepiii-kaggle.png, cozie-apple-watch.png) are
+% no longer shown; the files stay in figures/. Old placement, for reference:
+% \origimage{10.1}{18.1}{38.2}{42.4}{bdg2-dataset.png}
+% \origimage{54.1}{18.1}{32.4}{48.1}{gepiii-kaggle.png}
+% \origimage{33.2}{50.4}{30.2}{42.0}{cozie-apple-watch.png}
+\vfill
+\centering
+\begin{tikzpicture}
+  \draw[LightGray, line width=0.8pt, fill=gray!8] (0,0) rectangle (13.0,5.6);
+  \node[text width=10cm, align=center] at (6.5,2.8) {\textTBA{Project Cozie workflow diagram, supplied by instructor}};
+\end{tikzpicture}
+% \oldincludegraphics[width=0.9\textwidth, height=0.72\textheight, keepaspectratio]{figures/cozie-workflow.png}
+\vfill
+\srefnote{Diagram: Project Cozie workflow, supplied by the instructor}
+\note{Part B. About two minutes; second frame, droppable if short of time. The Project Cozie workflow (the smartwatch app for collecting thermal comfort feedback). TODO: the diagram, figures/cozie-workflow.png.}
+\end{frame}
+
+% ---- 26. Research design in physical systems (new) ----
+\designframe{Physical Systems}{scival-legend-physical-systems.png}{%
+Typical Question & How well does this system work, and how can we make it better? \\
+Typical Designs & Controlled experiments and testbeds; field monitoring with sensors; simulation and machine-learning models checked against measured data; benchmark competitions \\
+Who or What Is Sampled & Buildings, systems, components and time periods, often from large open datasets \\
+What Makes a Good Measure & Precise, calibrated and repeatable \\
+Example From This Lecture & Building Data Genome 2 and the Great Energy Predictor III competition \\}
+
+% ---- 27. Natural world (S024) ----
+% "reduce the impact with have on it" is verbatim from S024 (typo for "we have").
+\begin{frame}
+\frametitle{Natural World}
+\origimage{3.0}{24.3}{34.1}{20.6}{scival-legend-natural-world.png}
+\origtext{39.2}{22.5}{57.4}{\large\setstretch{1.1}\textbf{What's important: Figure out how nature works so that we can either get value from it and/or reduce the impact with have on it}}
+\origtext{3.1}{52.0}{94}{\setstretch{1.1}%
+\bul{Publishing papers is paramount -- but publishing in ``high-profile'' venues is valued above all else (\emph{Nature} papers! Yeah!!)}
+\bul{General definitions of problems are often also taken for granted (i.e.: ``Humans are hurting the planet.'')}
+\bul{``Discovering things'' is a big deal -- i.e.: new planet, species, etc.}}
+\sref{ElsevierSciValW5}
+\note{Part B. About two minutes. Figure out how nature works; high-profile venues above all; discovery is a big deal.}
+\end{frame}
+
+% ---- 28. Climate change and urban climate: Winston Chow (S025) ----
+\begin{frame}
+\frametitle{Climate Change and Urban Climate: Winston Chow}
+\origimage{4.1}{28.1}{42.4}{50.1}{chow-portrait.jpg}
+\origimage{48.0}{17.9}{44.7}{77.5}{scival-chow-topic-wheel.png}
+\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
+\note{Part B. About a minute. His SciVal topic wheel highlights urban heat islands and thermal comfort.}
+\end{frame}
+
+% ---- 29. IPCC Working Group II Co-Chair (S026) ----
+\begin{frame}
+\frametitle{IPCC Working Group II Co-Chair}
+\origimage{21.0}{17.8}{54.1}{70.8}{ipcc-chow-profile.png}
+\srefnote{Screenshot: IPCC Working Group II profile page, from the instructor's INTS701 Week 5 deck (Sep 2026)}
+\note{Part B. About a minute; second frame, droppable if short of time. One field, all the way up to global assessment.}
+\end{frame}
+
+% ---- 30. Research design in the natural world (new) ----
+\designframe{the Natural World}{scival-legend-natural-world.png}{%
+Typical Question & What is happening in nature, why, and what comes next? \\
+Typical Designs & Long-term observation networks and field campaigns; remote sensing; lab analysis of samples; models and future projections \\
+Who or What Is Sampled & Places and times: stations, grid cells, seasons, decades \\
+What Makes a Good Measure & Consistent over long periods and comparable across places, with its uncertainty stated \\
+Example From This Lecture & Urban heat island research; IPCC assessment, which brings many studies together \\}
+
+% ---- 31. Human health (S027) ----
+\begin{frame}
+\frametitle{Human Health}
+\origimage{3.8}{23.4}{34.9}{21.5}{scival-legend-human-health.png}
+\origtext{45.4}{25.6}{49.1}{\large\setstretch{1.1}\textbf{What's important: Extending the life span and life quality of human beings.}}
+\origtext{3.8}{52.9}{94}{\setstretch{1.1}%
+\bul{Publishing papers is paramount -- but publishing in ``high-profile'' venues is valued above all else. Papers seem to have many more co-authors.}
+\bul{Human health and life make the culture here special -- it's much ``higher stakes'' when people directly live or die.}
+\bul{A lot of funding, commercialisation, and practical (clinical research)}
+\bul{``Discovering things'' is a big deal -- i.e.: cancer treatment, etc.}}
+\sref{ElsevierSciValW5}
+\note{Part B. About two minutes. Higher stakes, many co-authors, funding and clinical research.}
+\end{frame}
+
+% ---- 32. Physiology and heat stress: Jason Lee (S028) ----
+\begin{frame}
+\frametitle{Physiology and Heat Stress: Jason Lee}
+\origimage{1.8}{25.9}{51.1}{62.1}{lee-portrait.jpg}
+\origimage{54.7}{23.6}{40.0}{70.7}{scival-lee-topic-wheel.png}
+\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
+\note{Part B. About a minute. His SciVal topic wheel: thermoregulation and performance in the heat.}
+\end{frame}
+
+% ---- 33. Physiology and heat stress: Jason Lee (S029) ----
+\begin{frame}
+\frametitle{Physiology and Heat Stress: Jason Lee}
+\origimage{12.4}{15.4}{71.6}{77.0}{heatsafe-website.png}
+\srefnote{Screenshot: Project HeatSafe website, from the instructor's INTS701 Week 5 deck (Sep 2026)}
+\note{Part B. About a minute; second frame, droppable if short of time. Project HeatSafe.}
+\end{frame}
+
+% ---- 34. Research design in human health (new) ----
+\designframe{Human Health}{scival-legend-human-health.png}{%
+Typical Question & What harms or protects health, and does this intervention work? \\
+Typical Designs & Randomised controlled trials as the gold standard; lab trials in controlled conditions; cohort and case-control studies; systematic reviews \\
+Who or What Is Sampled & Participants recruited against criteria; sample size planned in advance; randomisation and control groups \\
+What Makes a Good Measure & Clinically validated instruments and measures; ethics approval and informed consent \\
+Example From This Lecture & Thermoregulation research; Project HeatSafe \\}
+
+% ---- 35. Human behaviour (S030) ----
+\begin{frame}
+\frametitle{Human Behaviour}
+\origimage{5.5}{20.4}{38.2}{23.4}{scival-legend-human-behavior.png}
+\origtext{46.6}{22.0}{49.1}{\large\setstretch{1.1}\textbf{What's important: Characterising human behaviour and discussing/analysing the human experience}}
+\origtext{3.8}{52.9}{94}{\setstretch{1.1}%
+\bul{``Publishing'' becomes a lot more complicated and diverse -- papers are still valued, but so are lots of other things}
+\bul{Uncertainty and messiness are embraced (and even celebrated)}
+\bul{Personal observation: It feels weird to me that these fields often seem to be the least understood of all categories, given that we humans are simply studying ourselves. (which is why it fascinates me so much)}}
+\sref{ElsevierSciValW5}
+\note{Part B. About two minutes. Publishing is more varied; messiness is embraced; my personal observation.}
+\end{frame}
+
+% ---- 36. Environmental history: Fiona Williamson (S031) ----
+\begin{frame}
+\frametitle{Environmental History: Fiona Williamson}
+\origimage{4.4}{27.8}{44.7}{52.8}{williamson-portrait.jpg}
+\origimage{50.0}{24.2}{40.2}{70.2}{scival-williamson-topic-wheel.png}
+\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
+\note{Part B. About a minute. Her SciVal topic wheel: historical climate variability and its impacts on society.}
+\end{frame}
+
+% ---- 37. Environmental history: Fiona Williamson (S032) ----
+\begin{frame}
+\frametitle{Environmental History: Fiona Williamson}
+\origimage{32.1}{15.4}{30.9}{77.0}{imperial-weather-cover.jpg}
+\srefnote{Book cover: \emph{Imperial Weather} (University of Pittsburgh Press), from the instructor's INTS701 Week 5 deck (Sep 2026)}
+\note{Part B. About a minute; second frame, droppable if short of time. Evidence from archives: a history of weather built from the records.}
+\end{frame}
+
+% ---- 38. Research design in human behaviour (new) ----
+\designframe{Human Behaviour}{scival-legend-human-behavior.png}{%
+Typical Question & What do people do, think and experience, and why? \\
+Typical Designs & Surveys; interviews, focus groups and ethnography; archives and documents; case studies; mixed methods \\
+Who or What Is Sampled & Probability samples (random, stratified, cluster) for surveys; purposive, snowball and theoretical samples until saturation for qualitative work; documents, for archives \\
+What Makes a Good Measure & Does the number capture what matters (concept $\rightarrow$ operationalisation $\rightarrow$ measure)? For qualitative work, credibility and transparency \\
+Example From This Lecture & \emph{Imperial Weather}: a history built from archives \\}
+
+% ---- 39. Studying Singapore's heat: four research designs (new) ----
+\begin{frame}
+\frametitle{Studying Singapore's Heat: Four Research Designs}
+\centering
+\heatquestion
+
+\smallskip
+{\footnotesize\setstretch{1}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{2.4cm}>{\raggedright}p{6.0cm}>{\raggedright}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+\textbf{Family} & \textbf{What They Would Ask} & \textbf{Design} & \textbf{Data} \\
+\midrule
+Physical Systems & How much energy does cooling our buildings take, and how can we cut it while keeping people comfortable? & Sensor monitoring plus models & Meter and sensor readings \\
+Natural World & How much hotter is the city than its surroundings, and how will that change? & Weather-station networks, remote sensing, projections & Temperature records \\
+Human Health & At what heat levels do outdoor workers' bodies and performance suffer? & Lab and field trials & Core temperature, heart rate, performance \\
+Human Behaviour & How have people lived with, talked about and adapted to the heat, then and now? & Archives, interviews, surveys & Documents, transcripts, survey responses \\
+\bottomrule
+\end{tabular}\par}
+\note{Part B. About three minutes. The payoff frame: the W1 question designed four ways. Same subject, different questions, designs and data. Your Proposal Step 3 today draws on one or more of these cultures.}
+\end{frame}
+
+% ---- 40. Break ----
+\breakslide{10 min}
+
+% =========================================================== Part C
+% Order (Dec 2026): the two clips; Prediction Machines; instruction to the Dim 3 questions;
+% the Economist piece and its discussion; the IBM video and its discussion; AI Ideas Converge
+% last, optional. No pair work.
+
+% ---- 41. Divider C ----
+\partslide[][Every research culture makes its design decisions differently. AI can predict, but you decide.]{C}{Prediction vs Judgment}{45 min}
+\note{Part C, 10:15--11:00. Order: the two clips (about 5 min with the clips), instruction (about 15), the Economist piece and its discussion (about 10), the IBM video and its discussion (about 10); AI Ideas Converge last, optional, if time allows. Read the bridge line: each culture in Part B designs its research differently, and those are decisions. AI can predict; you decide.}
+
+% ---- 42. Six dimensions (Dim 3 highlighted; all six weigh the same) ----
+\begin{frame}
+\frametitle{Six Dimensions}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\centering
+\dimwheel[0.8]{3}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{itemize}
+\item One a week, W1--6
+\item All six weigh the same
+\item All six in the W7 debate
+\item Today: \dimtag{3}{\dimname{3}}
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part C. About a minute. W1: emotional investment. W2: scales of context. Today, Dim 3, friction and judgment: which part of a decision is prediction and which is judgment, and who should push back?}
+\end{frame}
+
+% ---- 43. Two clips: when AI just agrees (played in class; screenshots supplied by the instructor) ----
+\begin{frame}
+\frametitle{Two Clips: When AI Just Agrees}
+\vfill
+\centering
+\begin{tabular}{@{}c@{\hspace{8mm}}c@{}}
+\oldincludegraphics[height=3.6cm]{figures/clip-norules-randy-tech-bro.png} &
+\oldincludegraphics[height=3.6cm]{figures/clip-jimai-french-fries.png} \\[1mm]
+\parbox[t]{5.2cm}{\centering\small\textbf{``When Your AI Is as Dumb as You Are''}\\No Rules Film School (YouTube Short)\\\href{https://youtube.com/shorts/5klhOEkdCQ4}{\color{srclink}youtube.com/shorts/5klhOEkdCQ4}} &
+\parbox[t]{7.0cm}{\centering\small\textbf{``\,`French Fries Into Salad?' South Park Nails AI Sycophancy''}\\Jim the AI Whisperer (YouTube)\\\href{https://youtu.be/sDf_TgzrAv8}{\color{srclink}youtu.be/sDf\_TgzrAv8}} \\
+\end{tabular}
+\vfill
+\sref{Sharma2024}
+\note{Part C, 10:15. About five minutes with the clips; no set discussion (the old discussion frame is in Extras), but take a reaction or two. Play both from the links as comic relief: an AI that agrees with whatever its user says. Language models tend to agree with their user: sycophancy (Sharma et al., in the footline). TODO: preview both (length, language; the South Park clip may be crude) and note where to stop each. Optional reading: Sharma et al. (2024), on sycophancy in language models.}
+\end{frame}
+
+% ---- 44. Prediction Machines, the book (cover of the updated and expanded edition, supplied by the instructor) ----
+\begin{frame}
+\frametitle{Prediction Machines}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+% Cover: 493 x 741 px, capped at 0.75\textheight so it stays sharp (about 330 dpi).
+\oldincludegraphics[width=\linewidth, height=0.75\textheight, keepaspectratio]{figures/prediction-machines-cover.jpg}
+\end{column}
+\begin{column}{0.51\textwidth}
+\textbf{Agrawal, Gans \& Goldfarb} (2018; updated 2022)
+\begin{itemize}\setstretch{1.1}
+\item AI is a prediction technology: as prediction gets cheap, judgment becomes more valuable
+\item Required: chapters 7--8, ``Unpacking Decisions'' and ``The Value of Judgment''
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Agrawal2018}
+\note{Part C. About two minutes. The book behind this part. Its claim in one line: AI is a prediction technology, so as prediction gets cheap, judgment becomes more valuable. Chapters 7--8 are this week's required reading. The cover is the updated and expanded edition (2022).}
+\end{frame}
+
+% ---- 45. The anatomy of a decision (Prediction Machines ch. 7; recreated, not copied) ----
+%% TODO: check the element names and arrows against the ch. 7 diagram before class.
+\begin{frame}
+\frametitle{The Anatomy of a Decision}
+\centering
+\vfill
+\begin{tikzpicture}[el/.style={card, minimum width=2.4cm, minimum height=0.95cm, font=\normalsize\bfseries},
+                    dat/.style={card, minimum width=2.4cm, minimum height=0.7cm, fill=gray!12}]
+  \node[el, fill=partC!25] (p) at (0,0) {Prediction};
+  \node[el, fill=white, draw=partC, line width=1.2pt] (j) at (3.4,0) {Judgment};
+  \node[el, fill=gray!12] (a) at (6.8,0) {Action};
+  \node[el, fill=gray!12] (o) at (10.2,0) {Outcome};
+  \node[dat] (in) at (-1.6,2.0) {Input data};
+  \node[dat] (tr) at (1.6,2.0) {Training data};
+  \node[dat] (fb) at (3.4,-2.0) {Feedback data};
+  \draw[arrow] (in) -- (p);
+  \draw[arrow] (tr) -- (p);
+  \draw[arrow] (p) -- (j);
+  \draw[arrow] (j) -- (a);
+  \draw[arrow] (a) -- (o);
+  \draw[arrow] (o) |- (fb);
+  \draw[arrow] (fb) -| (p);
+  \node[font=\small, text=partC, align=center] at (0,-0.95) {AI makes this cheap};
+  \node[font=\small, text=partC, align=center] at (3.4,0.95) {Stays with people};
+\end{tikzpicture}
+\vfill
+\raggedright
+Judgment: deciding what each outcome is worth, and to whom
+\sref{Agrawal2018}
+\note{Part C. About three minutes. Prediction Machines ch. 7--8 (required): a decision has a prediction, a judgment, an action and an outcome, fed by input, training and feedback data. Walk one example through it. Diagram recreated in our own design (TODO: check the terms against the book).}
+\end{frame}
+
+% ---- 46. Cheap prediction, valuable judgment (from the instructor's COR3001 W13 slides) ----
+\begin{frame}
+\frametitle{Cheap Prediction, Valuable Judgment}
+\begin{itemize}
+\item Prediction is becoming better, faster, and cheaper
+\item Prediction is valuable because it is an input for decision-making
+\item Judgement is the process of determining what the reward is to a particular action in a particular environment
+\end{itemize}
+\vfill
+\al{When prediction gets cheap, judgment gets more valuable.}
+\vfill
+\sref{Agrawal2018}
+\note{Part C. About two minutes. When something gets cheap we use more of it, and what goes with it (here, judgment) becomes more valuable. The three lines are from my COR3001 Big Questions slides on Prediction Machines; ``judgement'' is spelt as on those slides.}
+\end{frame}
+
+% ---- 47. Pushing forward, pushing back (from the instructor's COR3001 W13 S047) ----
+%% TODO: paste the full S047 bullets from the COR3001 W13 slides (not in the repo); only
+%% the first line is quoted here, cut where the source text was cut.
+\begin{frame}
+\frametitle{Pushing Forward, Pushing Back}
+\begin{itemize}
+\item Your future boss and/or client don't know or understand everything\ldots
+\item \textbf{Pushing forward:} advocating for what your judgment supports
+\item \textbf{Pushing back:} challenging what it doesn't
+\end{itemize}
+\vfill
+\centering
+\begin{tikzpicture}
+  \node[card, fill=partC!20, text width=4.6cm, minimum height=1.1cm] (m) at (0,0) {\textbf{Momentum}\\{\small push a decision forward}};
+  \node[card, fill=white, draw=partC, line width=1pt, text width=4.6cm, minimum height=1.1cm] (f) at (6.4,0) {\textbf{Friction}\\{\small slow it down, ask why}};
+  \draw[arrow, {Stealth[length=2mm]}-{Stealth[length=2mm]}] (m) -- (f);
+\end{tikzpicture}
+\vfill
+\note{Part C. About two minutes. From my Big Questions W13 slides: creating momentum or friction in a decision. Push forward on what your judgment supports; push back on what it doesn't. TODO: full S047 text.}
+\end{frame}
+
+% ---- 48. Dim 3 questions ----
+\begin{frame}
+\frametitle{Dim 3 Questions}
+\dimtag{3}{\dimname{3}}: Agreement is fine $\rightarrow$ Some challenge $\rightarrow$ Disagreement essential
+
+\medskip
+\begin{enumerate}\setstretch{1.1}
+\item Which part of this decision is prediction and which is judgment?
+\item Is the AI predicting, or quietly deciding?
+\item What would make me push back?
+\item Is it just agreeing with me?
+\item Are ideas converging?
+\item Whose decision rights shift?
+\item Does this feel true because it fits, or because I checked it?
+\end{enumerate}
+\note{Part C. About two minutes. The wrap-up of the instruction, before the reading and the video. The questions students should be able to ask of any task by the end of the week.}
+\end{frame}
+
+% ---- 49. AI is swallowing maths (the required Economist reading; every number checked against the PDF) ----
+% Numbers from background-work/readings/economist/W03_economist_ai-swallowing-maths.pdf:
+% APE: 1,000 papers checked by an AI verifier, none error-free, 842 with at least one severe error.
+% Refine: 100 papers accepted at top-five journals (first nine months of 2026), several frontier
+% AI models plus a human once-over; one in ten with at least one grave error. The article says the
+% two exercises are "not directly comparable". NBER: about one in four working papers in July with
+% AI-assisted writing. Robustness checks: 50 (human author) to 7,000 (agentic). Rodrik: AI as a co-author.
+\begin{frame}
+\frametitle{AI Is Swallowing Maths}
+\begin{columns}[c]
+\begin{column}{0.34\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth]{figures/econ-w03-headline.png}
+\end{column}
+\begin{column}{0.62\textwidth}
+\centering
+% Each label, bar and note sits on its own line, stacked from the node above it.
+\begin{tikzpicture}[x=8.6cm,
+    lbl/.style={anchor=north west, inner sep=0pt, text width=8.6cm, align=left, font=\small}]
+  \node[lbl, font=\small\bfseries] (h) at (0,0) {Two error checks};
+  \node[lbl, text=partC] (nc) at ([yshift=-1.2mm]h.south west) {not directly comparable};
+  % AI-written papers
+  \node[lbl] (a) at ([yshift=-2.4mm]nc.south west) {1,000 AI-written papers (APE), checked by an AI verifier};
+  \coordinate (ta) at ([yshift=-1.4mm]a.south west);
+  \fill[gray!15] (ta) rectangle ++(1,-0.38);
+  \fill[partC] (ta) rectangle ++(0.842,-0.38);
+  \node[anchor=west, font=\small\bfseries, text=white] at ([yshift=-0.19cm]ta) {842 with a severe error};
+  \node[lbl, text=DarkGray] (n) at ([yshift=-5.2mm]ta) {None was error-free};
+  % Published papers
+  \node[lbl] (b) at ([yshift=-2.4mm]n.south west) {100 papers accepted at top-five journals, reviewed by AI and a human (Refine)};
+  \coordinate (tb) at ([yshift=-1.4mm]b.south west);
+  \fill[gray!15] (tb) rectangle ++(1,-0.38);
+  \fill[partC] (tb) rectangle ++(0.1,-0.38);
+  \node[anchor=west, font=\small\bfseries] at ([shift={(0.86cm,-0.19cm)}]tb) {About 1 in 10 with a grave error};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+\begin{itemize}\small\setstretch{1}
+\item AI-assisted writing is already common: about 1 in 4 NBER working papers filed in July
+\item AI makes checking for a flaw cheap, but people still find the flaws and supply the ideas
+\item AI can brute-force ``significant'' results: one estimate puts the robustness checks needed at about 50 for a human author and 7,000 for an AI agent
+\item Economists are starting to treat AI as a co-author, not just a tool
+\end{itemize}
+\sref{Economist2026Maths}
+\note{Part C. With its discussion, about 10 minutes (this frame about three). The required reading, in our own words (no sentences from the article on the slide). AI already solved open problems in mathematics; economics, a research culture from Part B, may be next. The two checks are not directly comparable (different papers, different reviewers), which the article itself says: AI-written papers were full of severe errors; about one in ten published papers had a grave one. People keep the edge on ideas and on finding the flaw. The tie to Prediction Machines: AI makes checking and producing research cheap; judgment about which ideas matter stays human.}
+\end{frame}
+
+% ---- 50. Discussion: the Economist piece (Prediction Machines comes in through the follow-ups) ----
+\begin{frame}
+\frametitle{Discussion: AI Is Swallowing Maths}
+\vfill
+{\large\setstretch{1.1} If AI can check research faster than any referee, which part of research is still judgment, and whose?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}
+\item Is your own field closer to maths (answers that can be checked) or to economics (arguments people weigh)?
+\item In a decision you'll face in your field, which part is prediction and which is judgment?
+\item When should you push back on a confident prediction?
+\end{itemize}
+\vfill
+{\small Draws on: The Economist, ``AI is swallowing maths. Is economics next?''; \emph{Prediction Machines}, ch.~7--8\sref{Economist2026Maths,Agrawal2018}\par}
+\note{Part C, second discussion, about 10 minutes with the frame before. Start from students' prepared comments on the article; Prediction Machines comes in through the last two follow-ups.}
+\end{frame}
+
+% ---- 51. The required video (IBM Technology; whole screenshot, uncropped) ----
+\begin{frame}
+\frametitle{Why AI Makes the Humanities More Important Than Ever}
+\begin{columns}[c]
+\begin{column}{0.53\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth]{figures/ibm-humanities-video.png}\par
+\smallskip
+{\small IBM Technology (YouTube)\quad\href{https://www.youtube.com/watch?v=l-QPwk_f4eE}{\color{srclink}youtube.com/watch?v=l-QPwk\_f4eE}\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item AI works on patterns in language, not on meaning or lived experience, so a fluent answer can still be subtly wrong
+\item The model may be neutral maths, but its use isn't: designer, user and society can each want something different
+\item Between the output and any action sits a human step: interpretation, then a decision
+\item AI widens the range of answers; people still decide which matter, which values come first and which consequences are tolerable
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{IBM2026Humanities}
+\note{Part C. With its discussion, about 10 minutes (this frame about two). The required video, watched before class (about 14 minutes). Four key points in plain words. It ties the part together: ``patterns, not meaning'' is why a fluent answer still needs checking; its four questions are the judgment half of Prediction Machines' split; its warning that AI can mistake how often something is said for whether it is true links back to W2's scales of context.}
+\end{frame}
+
+% ---- 52. Discussion: judgment and the humanities (closes Part C) ----
+\begin{frame}
+\frametitle{Discussion: Judgment and the Humanities}
+\vfill
+{\large\setstretch{1.1} The video ends on four questions: which answers matter, which values take priority, which interpretations are reasonable, which consequences are tolerable. Take the research question you're drafting today. Which of the four can AI not answer for you?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}\small
+\item Input, output, interpretation, decision, action: in a project from your field, who owns each step?
+\item AI can confuse how often something is said with whether it is true. Where in the heat question would the most common answer be wrong for Singapore?
+\item What in a statistics, business or engineering course trains the same judgment, and what does it miss?
+\end{itemize}
+\vfill
+{\small Draws on: IBM Technology, ``Why AI Makes the Humanities More Important Than Ever''\sref{IBM2026Humanities}\par}
+\note{Part C, third discussion, about 10 minutes with the video frame; it closes Part C. Pick two or three follow-ups. Then the optional AI Ideas Converge frame if time allows. Bridge to Part D: you're the one who decides which question matters. Now draft yours.}
+\end{frame}
+
+% ---- 53. AI ideas converge (optional readings, presented here) ----
+%% OPTIONAL: last in Part C; only if time allows.
+\begin{frame}
+\frametitle{AI Ideas Converge {\normalfont\small\color{DarkGray}(optional)}}
+\begin{columns}[t]
+\begin{column}{0.48\textwidth}
+\textbf{Doshi \& Hauser (2024)}
+\begin{itemize}
+\item AI help made individual stories more creative
+\item But the stories became more alike: less diversity across the group
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Lee et al. (2025)}
+\begin{itemize}
+\item Knowledge workers reported less effort on critical thinking with AI
+\item More confidence in the AI went with less critical thinking
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\al{Your trio is the friction AI won't give you.}
+\vfill
+{\small Both optional\par}
+\sref{Doshi2024,Lee2025}
+\note{Part C. Optional, last: only if time allows, about two minutes. Doshi and Hauser: generative AI enhanced individual creativity but reduced the collective diversity of novel content. Lee et al.: a survey of knowledge workers; self-reported reductions in cognitive effort, and higher confidence in AI associated with less critical thinking. Check the wording against both papers before class.}
+\end{frame}
+
+% =========================================================== Part D
+% Individual studio in trios; students run their own time. Debate teams are posted on eLearn.
+
+% ---- 54. Divider D ----
+\partslide[Individual studio with your trio]{D}{Draft Research Question}{30 min}
+\note{Part D, 11:00--11:30. Students run their own time: draft alone, then talk it through with the trio. Debate teams are posted on eLearn before W4, not announced in class.}
+
+% ---- 55. Kinds of research questions (moved here from last year's Part B) ----
+\begin{frame}
+\frametitle{Kinds of Research Questions}
+\centering
+\begin{tikzpicture}[rq/.style={card, text width=4.1cm, minimum height=2.5cm, align=center, font=\small}]
+  \node[rq, fill=gray!12] at (0,0) {\textbf{\normalsize Descriptive}\\[1mm] What is happening?\\[1mm] \emph{How hot do outdoor workplaces in Singapore get in the afternoon?}};
+  \node[rq, fill=gray!12] at (4.6,0) {\textbf{\normalsize Explanatory}\\[1mm] Why is it happening?\\[1mm] \emph{Why do some neighbourhoods stay hotter at night than others?}};
+  \node[rq, fill=gray!12] at (9.2,0) {\textbf{\normalsize Exploratory}\\[1mm] What is going on, when little is known?\\[1mm] \emph{How do outdoor workers talk about coping with the heat?}};
+\end{tikzpicture}
+
+\medskip
+\raggedright
+\textbf{Answerable?} Scoped to a place, a group and a time; the evidence exists or can be collected; someone would care about the answer
+\note{Part D. About two minutes. Three kinds, each from the W1 heat question. Then: what makes a question answerable. The examples are illustrations, not claims about the evidence.}
+\end{frame}
+
+% ---- 56. Proposal Step 3: draft research question (with the challenge-statement prompts from W2's old Part D) ----
+\begin{frame}
+\frametitle{Proposal Step 3: Draft Research Question}
+\lead{Reopen your competency snapshot and Proposal Step 2. Draft alone, then talk it through with your trio}
+\begin{enumerate}
+\item Your research question
+\item The problem it addresses, and who it matters to
+\item The kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales
+\item The competency areas you bring, and the disciplines it needs
+\item Which track it fits (capstone or thesis), and why
+\item Which research culture(s) it draws on; one way to design it, and one sampling choice
+\end{enumerate}
+\medskip
+About half a page. Due before W4 on eLearn.
+\note{Part D, 11:00--11:25. Students run their own time: draft alone, then talk it through with the trio. One ground rule: each partner challenges one thing, not just praises it (is it answerable? scoped? who would care?). Students reopen their INTS101 competency snapshot and their Proposal Step 2, then draft Proposal Step 3. Items 2 and 3 are the challenge-statement prompts that used to be W2's Part D (the problem, who it matters to, the kinds of knowledge and scales it needs; item 3 uses W2's Parts B and C). Item 4 names the competency areas from the snapshot. Item 5 uses Part A; item 6 uses today's Part B.}
+\end{frame}
+
+% =========================================================== Close
+
+% ---- 57. Before next week ----
+\begin{frame}
+\frametitle{Before Next Week}
+\begin{itemize}\large\setstretch{1.1}
+\item Proposal Step 3 due before W4 on eLearn
+\item Check eLearn for your debate team
+\item Read The Economist, ``For artificial intelligence to thrive, it must explain itself'' (Science \& technology, 17 Feb 2018; PDF on eLearn; discussed in Part C): \href{https://economist.com/science-and-technology/2018/02/17/for-artificial-intelligence-to-thrive-it-must-explain-itself}{\color{srclink}economist.com}\sref{Economist2018Explain}
+\item Watch ``How Singapore Uses Science to Stay Cool'' (Bloomberg Originals, YouTube; discussed in Part B): \href{https://www.youtube.com/watch?v=PM101DvvG4Q}{\color{srclink}youtube.com/watch?v=PM101DvvG4Q}\srefnote{Bloomberg Originals (CityLab), ``How Singapore Uses Science to Stay Cool'', YouTube}
+\item Bring one or two comments on each
+\end{itemize}
+\note{By 11:30. Teams are posted on eLearn before W4. W4: the first group studio with your team (job postings are pulled in the studio). Part B critiques a quantitative study and its media coverage; Part C asks who answers for AI-assisted work (Dim 4).}
+\end{frame}
+
+% ---- 58. Sources ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide.}
+\end{frame}
+
+% ---- 59. Questions ----
+\lastslide
+
+% =========================================================== Extras (not printed)
+% Frames taken out of the class, kept for reuse. Not compiled.
+\iffalse
+
+%% SHELVED: possible use in W9--10
+% ---- X1. The job-description exercise (IM Build) ----
 \begin{frame}
 \frametitle{The Job-Description Exercise}
 \centering
@@ -231,7 +1057,8 @@ Project description & How you would address the problem (the solution or prototy
 \note{Part A, 9:00--9:20. About three minutes. Launch the job-description exercise from IM Build: choose one or two sectors you genuinely care about and save three to five real postings for roles you would apply for. Research Track students do it too: CIS expects them to tell their story to employers as well. We analyse the postings in W4.}
 \end{frame}
 
-% ---- 9. Anchor plus accelerator (worked example: Alex Tan, from the IM Build demo's advisor report,
+%% SHELVED: possible use in W9--10
+% ---- X2. Anchor plus accelerator (worked example: Alex Tan, from the IM Build demo's advisor report,
 % im-build/examples/student-demo/04_im-build_advisor-report.html; synthetic data, paraphrased) ----
 \begin{frame}
 \frametitle{Anchor Plus Accelerator}
@@ -261,347 +1088,7 @@ Secondary accelerator & Sustainability \& ESG & \color{DarkGray}his next stronge
 \note{Part A, 9:00--9:20. About three minutes. Anchor plus accelerator: a domain anchor (for example, healthcare) combined with a skill accelerator (for example, data analytics), set in a specific sector, role and industry problem. Alex Tan's version, from the IM Build demo's advisor report (synthetic): anchor, sustainable finance; primary accelerator, Data \& Analytics; secondary accelerator, Sustainability \& ESG. In the report his target sector is financial services and sustainability, and the industry problem is that investors cannot easily compare firms because ESG and climate data are not decision-ready or auditable. Both accelerators are his two strongest areas in the W2 snapshot. Your debate teams were formed from the class's competency evidence, so each team shares an area: more in Part D.}
 \end{frame}
 
-
-% =========================================================== Part B
-% Up to 45 min, mostly lecture, questions as they come; no set discussion this week.
-% Frames 11-17 and 20-34 are INTS701 Week 5 S013-S032 (text verbatim apart from British
-% spelling and typographic quotes); positions follow the .pptx. If time runs short, drop
-% the frames marked OPTIONAL and the second frame of each researcher.
-% ---- 10. Divider B ----
-\partslide{B}{Research Cultures (2): How Fields Study Heat in Cities}{45 min}
-\note{Part B, 9:20--10:05. Up to 45 minutes, mostly lecture; take questions as they come. No set discussion today: both discussions are in Part C.}
-
-% ---- 11. But first: a disclaimer (S013) ----
-\begin{frame}
-\frametitle{But First: A Disclaimer}
-\origtext{6.1}{41.2}{88}{\Large\setstretch{1.15}%
-\textbf{Important note:} The following slides are gross simplifications of various research cultures. They are not based on exhaustive knowledge or analysis of the fields, most of which I'm not a member of. These are superficial and lack real-world nuance, \emph{but they should still be helpful for facilitating discussion in this class.}}
-\note{Part B. About a minute. The same caveat as last week's verbs frame: these are my simplifications, not a survey of each field.}
-\end{frame}
-
-% ---- 12. Why do I call these "cultures"? (S014; chatbot answer, typeset) ----
-% Text starts where the screenshot's text started; it flows as one block so wrapped lines
-% never collide (the original screenshot text was smaller than slide text).
-\begin{frame}
-\frametitle{Why Do I Call These ``Cultures''?}
-\origbox{70.0}{20.5}{24.0}{0}{\tikz\node[fill=gray!18, rounded corners=6pt, inner xsep=8pt, inner ysep=5pt, font=\normalsize]{what is a ``culture''?};}
-\origtext{12.9}{29.0}{82}{\small\setstretch{1}%
-Great question -- and deceptively deep.\par\vspace{4pt}
-At its simplest, culture is the shared way a group of people makes sense of the world and lives in it.\par\vspace{4pt}
-A bit more unpacked:\par\vspace{4pt}
-\textbf{A clear, working definition}\par\vspace{2pt}
-Culture is the shared values, beliefs, norms, practices, symbols, and habits that shape how a group:
-\chatbul{\textbf{thinks} (what feels ``normal,'' ``right,'' or ``strange''),}
-\chatbul{\textbf{behaves} (what people do, say, and avoid),}
-\chatbul{and \textbf{relates} to others and to institutions.}\vspace{4pt}
-It's the \textbf{unwritten operating system} of a group.}
-\srefnote{Text from an AI chatbot's answer, as shown in the instructor's INTS701 slides.}
-\note{Part B. About two minutes. This was an AI chatbot's answer, typed out here. Point out that it opens with ``Great question'': a sycophancy cue we come back to in Part C. The working definition: shared values, beliefs, norms, practices, symbols and habits; the unwritten operating system of a group.}
-\end{frame}
-
-% ---- 13. What culture includes (S015; chatbot answer, typeset) ----
-\begin{frame}
-\frametitle{What Culture Includes}
-\origtext{7.4}{23.4}{88}{\small\setstretch{1}%
-\textbf{What culture includes}\par\vspace{4pt}
-Culture shows up in many layers at once:\vspace{2pt}
-\chatbul{\textbf{Values} -- what is considered important (e.g.\ efficiency, harmony, independence)}\vspace{2pt}
-\chatbul{\textbf{Norms} -- unspoken rules for behaviour (how you speak to seniors, how late is ``late'')}\vspace{2pt}
-\chatbul{\textbf{Practices} -- routines and rituals (meetings, meals, holidays)}\vspace{2pt}
-\chatbul{\textbf{Symbols} -- language, gestures, clothing, architecture, food}\vspace{2pt}
-\chatbul{\textbf{Stories \& narratives} -- shared histories, myths, and explanations of ``how we got here''}\vspace{2pt}
-\chatbul{\textbf{Assumptions} -- things so taken-for-granted that they're invisible (``of course this is how it works'')}\vspace{5pt}
-Anthropologist Clifford Geertz famously called culture \textbf{``webs of significance''} that humans spin and then live inside.}
-\srefnote{Text from an AI chatbot's answer, as shown in the instructor's INTS701 slides.}\sref{Geertz1973}
-\note{Part B. About three minutes. Six layers: values, norms, practices, symbols, stories and narratives, assumptions. Ask for one example of each layer in a field they know. The Geertz line checks out (The Interpretation of Cultures, 1973): worth remembering in Part C, when we ask whether we checked what the chatbot told us.}
-\end{frame}
-
-% ---- 14. What culture is not (S016; chatbot answer, typeset) ----
-\begin{frame}
-\frametitle{What Culture Is Not}
-\origtext{6.5}{26.6}{90}{\large\setstretch{1}%
-\textbf{What culture is not}\par\vspace{6pt}
-\chatbul{\textbf{Not just nationality} (organisations, professions, labs, classrooms all have cultures)}\vspace{6pt}
-\chatbul{\textbf{Not just traditions or food}}\vspace{6pt}
-\chatbul{\textbf{Not static} -- culture changes, adapts, and fractures over time}\vspace{6pt}
-\chatbul{\textbf{Not always explicit} -- most of it is felt before it is articulated}}
-\srefnote{Text from an AI chatbot's answer, as shown in the instructor's INTS701 slides.}
-\note{Part B. About a minute. Not just your college, department or programme: labs and classrooms have cultures too.}
-\end{frame}
-
-% ---- 15. Cultural misunderstandings and discomfort (S017; chatbot answer, typeset) ----
-\begin{frame}
-\frametitle{Cultural Misunderstandings and Discomfort}
-\origtext{4.6}{26.6}{90}{\large\setstretch{1}%
-\textbf{A useful way to think about it}\par\vspace{10pt}
-You often notice culture \textbf{only when it clashes}.\par\vspace{6pt}
-\chatbul{When someone says ``that's rude'' and you're confused}\vspace{6pt}
-\chatbul{When a workplace feels ``toxic'' or ``supportive'' without a rule explaining why}\vspace{6pt}
-\chatbul{When something feels inefficient, awkward, or surprisingly comforting}\vspace{10pt}
-That discomfort is \textbf{culture surfacing}.}
-\srefnote{Text from an AI chatbot's answer, as shown in the instructor's INTS701 slides.}
-\note{Part B. About a minute. Integrative work means crossing cultures, so expect this discomfort: it is culture surfacing, not a sign that something is wrong.}
-\end{frame}
-
-% ---- 16. Academic cultural elements (S018) ----
-\begin{frame}
-\frametitle{Academic Cultural Elements}
-\origtext{3.0}{17.1}{94}{\setstretch{1}%
-\chatbul{What counts as knowledge?}\vspace{1.6pt}
-\chatbul{What is the ``scientific method''?}\vspace{1.6pt}
-\chatbul{How do people become ``famous''?}\vspace{1.6pt}
-\chatbul{How ``worshipped'' are the leaders of the field?}\vspace{1.6pt}
-\chatbul{What is a ``high-quality'' PhD?}\vspace{1.6pt}
-\chatbul{How do people get hired or promoted?}\vspace{1.6pt}
-\chatbul{What are the norms of dissemination (publishing vs.\ non-publishing)?}\vspace{1.6pt}
-\chatbul{What are the publishing norms?}\vspace{1.6pt}
-\chatbul{What is the relationship with non-academics or industry?}\vspace{1.6pt}
-\chatbul{Which behaviours are encouraged/incentivised and which are taboo?}\vspace{1.6pt}
-\chatbul{What are the general shared objectives (climate change, cancer, Mars, etc.)?}\vspace{1.6pt}
-\chatbul{How valuable is data from labs vs.\ ``the field'' vs.\ virtual vs.\ AI?}}
-\note{Part B. About three minutes. A non-exhaustive list. Ask: which of these would differ between two of your SMU schools?}
-\end{frame}
-
-% ---- 17. Academic cultural elements: dissemination (S019) ----
-%% OPTIONAL: keep short for undergraduates, or skip if time runs short.
-\begin{frame}
-\frametitle{Academic Cultural Elements: Dissemination}
-\origtext{2.0}{21.8}{95}{\setstretch{1}%
-\chatbul{What is considered ``high quality'' in terms of publishing?}\vspace{1.6pt}
-\chatbul{Is the Journal Impact Factor important? Is Scopus indexing important?}\vspace{1.6pt}
-\chatbul{Are conference papers valuable?}\vspace{1.6pt}
-\chatbul{What is the main objective of an academic conference?}\vspace{1.6pt}
-\chatbul{What is the importance of author order (first, last, corr., etc.)?}\vspace{1.6pt}
-\chatbul{What is the importance of being ``independent'' vs.\ ``collaborative''?}\vspace{1.6pt}
-\chatbul{How do books and/or monographs fit in the field? Are they important?}\vspace{1.6pt}
-\chatbul{How do translational activities (spin-offs, patents, etc.) fit in the field?}\vspace{1.6pt}
-\chatbul{How important is it to be ``practical'', ``applied'' or ``industry-focused''?}\vspace{1.6pt}
-\chatbul{How ``gate-kept'' are the main dissemination venues by incumbents?}\par
-\bigskip
-\textbf{What am I missing?}}
-\note{Part B. Optional: skip if time is short. Keep it to a minute for undergraduates.}
-\end{frame}
-
-% ---- 18. Categories of academic fields (S020; same layout as W02 frame 28) ----
-\begin{frame}
-\frametitle{Categories of Academic Fields}
-\origbox{5.1}{19.4}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
-  \legendbox{scival-legend-physical-systems.png}\par\nointerlineskip
-  \legendbox{scival-legend-natural-world.png}}}
-\origbox{52.1}{20.7}{41.7}{0}{\parbox[t]{\origw}{\setlength{\lineskip}{0pt}%
-  \legendbox{scival-legend-human-health.png}\par\nointerlineskip
-  \legendbox{scival-legend-human-behavior.png}\par\nointerlineskip
-  \hspace*{1.8pt}\includegraphics[width=\dimexpr\origw-3.6pt\relax, trim=0 0 0 290bp, clip]{figures/scival-legend-b.png}}}
-\sref{ElsevierSciValW5}
-\note{Part B. About a minute. A quick recap of the four families from last week: physical systems, natural world, human health and human behaviour.}
-\end{frame}
-
-% ---- 19. Narrowing the context: from cities to heat (new) ----
-\begin{frame}
-\frametitle{Narrowing the Context: From Cities to Heat}
-\begin{columns}[c]
-\begin{column}{0.5\textwidth}
-\begin{itemize}
-\item \textbf{Last week:} cities, as the shared context for comparing fields
-\item \textbf{This week:} one urban problem, heat, and how each family of fields studies it
-\end{itemize}
-\end{column}
-\begin{column}{0.46\textwidth}
-\centering
-\begin{tikzpicture}[fam/.style={card, text width=5.6cm, align=left, fill=gray!8, minimum height=0.62cm}]
-  \foreach \i/\f/\p in {0/Physical Systems/{Clayton Miller (me)}, 1/Natural World/{Winston Chow},
-                        2/Human Health/{Jason Lee}, 3/Human Behaviour/{Fiona Williamson}}{
-    \node[fam] at (0,-\i*0.78) {\textbf{\f} -- \p};
-  }
-\end{tikzpicture}
-\end{column}
-\end{columns}
-\vfill
-\centering
-\heatquestion
-\vfill
-\note{Part B. About a minute. Last week cities were the shared context; this week, one urban problem. Four researchers, one from each family, all studying heat in Singapore: four ways of studying the same thing. It pays off in ``One Question, Four Cultures''.}
-\end{frame}
-
-% ---- 20. Physical systems (S021) ----
-\begin{frame}
-\frametitle{Physical Systems}
-\origimage{4.4}{21.5}{39.4}{32.7}{scival-legend-physical-systems.png}
-\origtext{39.2}{22.5}{57.4}{\large\setstretch{1.1}\textbf{What's important: Make all the world better, faster, cheaper, easier, and more awesome generally! Yaaaaaaaa!!!!!}}
-\origtext{3.8}{59.1}{93.8}{\setstretch{1.1}%
-\bul{Publishing papers is paramount. The quantity of output is valued alongside quality.}
-\bul{General definitions of problems are taken for granted (i.e.: ``We need to save energy.'')}
-\bul{Uncertainty and messiness are feared and minimised.}}
-\sref{ElsevierSciValW5}
-\note{Part B. About two minutes. My own family, so I can be blunt about it.}
-\end{frame}
-
-% ---- 21. Built environment engineering: me (S022) ----
-\begin{frame}
-\frametitle{Built Environment Engineering: Me}
-\origimage{11.1}{20.6}{27.3}{58.9}{miller-portrait.jpg}
-\origimage{45.8}{16.2}{46.3}{78.2}{scival-miller-topic-wheel.png}
-\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
-\note{Part B. About a minute. My SciVal topic wheel: indoor thermal comfort and building energy among the related topics. My own culture, told honestly.}
-\end{frame}
-
-% ---- 22. Built environment engineering: me (S023) ----
-\begin{frame}
-\frametitle{Built Environment Engineering: Me}
-\origimage{10.1}{18.1}{38.2}{42.4}{bdg2-dataset.png}
-\origimage{54.1}{18.1}{32.4}{48.1}{gepiii-kaggle.png}
-\origimage{33.2}{50.4}{30.2}{42.0}{cozie-apple-watch.png}
-\srefnote{Screenshots: Building Data Genome 2, the Great Energy Predictor III competition and the Cozie smartwatch app, from the instructor's INTS701 Week 5 deck (Sep 2026)}
-\note{Part B. About two minutes; second frame, droppable if short of time. Building Data Genome 2 (an open dataset), the Great Energy Predictor III competition and the Cozie smartwatch app.}
-\end{frame}
-
-% ---- 23. Research design in physical systems (new) ----
-\designframe{Physical Systems}{scival-legend-physical-systems.png}{%
-Typical Question & How well does this system work, and how can we make it better? \\
-Typical Designs & Controlled experiments and testbeds; field monitoring with sensors; simulation and machine-learning models checked against measured data; benchmark competitions \\
-Who or What Is Sampled & Buildings, systems, components and time periods, often from large open datasets \\
-What Makes a Good Measure & Precise, calibrated and repeatable \\
-Example From This Lecture & Building Data Genome 2 and the Great Energy Predictor III competition \\}
-
-% ---- 24. Natural world (S024) ----
-% "reduce the impact with have on it" is verbatim from S024 (typo for "we have").
-\begin{frame}
-\frametitle{Natural World}
-\origimage{3.0}{24.3}{34.1}{20.6}{scival-legend-natural-world.png}
-\origtext{39.2}{22.5}{57.4}{\large\setstretch{1.1}\textbf{What's important: Figure out how nature works so that we can either get value from it and/or reduce the impact with have on it}}
-\origtext{3.1}{52.0}{94}{\setstretch{1.1}%
-\bul{Publishing papers is paramount -- but publishing in ``high-profile'' venues is valued above all else (\emph{Nature} papers! Yeah!!)}
-\bul{General definitions of problems are often also taken for granted (i.e.: ``Humans are hurting the planet.'')}
-\bul{``Discovering things'' is a big deal -- i.e.: new planet, species, etc.}}
-\sref{ElsevierSciValW5}
-\note{Part B. About two minutes. Figure out how nature works; high-profile venues above all; discovery is a big deal.}
-\end{frame}
-
-% ---- 25. Climate change and urban climate: Winston Chow (S025) ----
-\begin{frame}
-\frametitle{Climate Change and Urban Climate: Winston Chow}
-\origimage{4.1}{28.1}{42.4}{50.1}{chow-portrait.jpg}
-\origimage{48.0}{17.9}{44.7}{77.5}{scival-chow-topic-wheel.png}
-\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
-\note{Part B. About a minute. His SciVal topic wheel highlights urban heat islands and thermal comfort.}
-\end{frame}
-
-% ---- 26. IPCC Working Group II Co-Chair (S026) ----
-\begin{frame}
-\frametitle{IPCC Working Group II Co-Chair}
-\origimage{21.0}{17.8}{54.1}{70.8}{ipcc-chow-profile.png}
-\srefnote{Screenshot: IPCC Working Group II profile page, from the instructor's INTS701 Week 5 deck (Sep 2026)}
-\note{Part B. About a minute; second frame, droppable if short of time. One field, all the way up to global assessment.}
-\end{frame}
-
-% ---- 27. Research design in the natural world (new) ----
-\designframe{the Natural World}{scival-legend-natural-world.png}{%
-Typical Question & What is happening in nature, why, and what comes next? \\
-Typical Designs & Long-term observation networks and field campaigns; remote sensing; lab analysis of samples; models and future projections \\
-Who or What Is Sampled & Places and times: stations, grid cells, seasons, decades \\
-What Makes a Good Measure & Consistent over long periods and comparable across places, with its uncertainty stated \\
-Example From This Lecture & Urban heat island research; IPCC assessment, which brings many studies together \\}
-
-% ---- 28. Human health (S027) ----
-\begin{frame}
-\frametitle{Human Health}
-\origimage{3.8}{23.4}{34.9}{21.5}{scival-legend-human-health.png}
-\origtext{45.4}{25.6}{49.1}{\large\setstretch{1.1}\textbf{What's important: Extending the life span and life quality of human beings.}}
-\origtext{3.8}{52.9}{94}{\setstretch{1.1}%
-\bul{Publishing papers is paramount -- but publishing in ``high-profile'' venues is valued above all else. Papers seem to have many more co-authors.}
-\bul{Human health and life make the culture here special -- it's much ``higher stakes'' when people directly live or die.}
-\bul{A lot of funding, commercialisation, and practical (clinical research)}
-\bul{``Discovering things'' is a big deal -- i.e.: cancer treatment, etc.}}
-\sref{ElsevierSciValW5}
-\note{Part B. About two minutes. Higher stakes, many co-authors, funding and clinical research.}
-\end{frame}
-
-% ---- 29. Physiology and heat stress: Jason Lee (S028) ----
-\begin{frame}
-\frametitle{Physiology and Heat Stress: Jason Lee}
-\origimage{1.8}{25.9}{51.1}{62.1}{lee-portrait.jpg}
-\origimage{54.7}{23.6}{40.0}{70.7}{scival-lee-topic-wheel.png}
-\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
-\note{Part B. About a minute. His SciVal topic wheel: thermoregulation and performance in the heat.}
-\end{frame}
-
-% ---- 30. Physiology and heat stress: Jason Lee (S029) ----
-\begin{frame}
-\frametitle{Physiology and Heat Stress: Jason Lee}
-\origimage{12.4}{15.4}{71.6}{77.0}{heatsafe-website.png}
-\srefnote{Screenshot: Project HeatSafe website, from the instructor's INTS701 Week 5 deck (Sep 2026)}
-\note{Part B. About a minute; second frame, droppable if short of time. Project HeatSafe.}
-\end{frame}
-
-% ---- 31. Research design in human health (new) ----
-\designframe{Human Health}{scival-legend-human-health.png}{%
-Typical Question & What harms or protects health, and does this intervention work? \\
-Typical Designs & Randomised controlled trials as the gold standard; lab trials in controlled conditions; cohort and case-control studies; systematic reviews \\
-Who or What Is Sampled & Participants recruited against criteria; sample size planned in advance; randomisation and control groups \\
-What Makes a Good Measure & Clinically validated instruments and measures; ethics approval and informed consent \\
-Example From This Lecture & Thermoregulation research; Project HeatSafe \\}
-
-% ---- 32. Human behaviour (S030) ----
-\begin{frame}
-\frametitle{Human Behaviour}
-\origimage{5.5}{20.4}{38.2}{23.4}{scival-legend-human-behavior.png}
-\origtext{46.6}{22.0}{49.1}{\large\setstretch{1.1}\textbf{What's important: Characterising human behaviour and discussing/analysing the human experience}}
-\origtext{3.8}{52.9}{94}{\setstretch{1.1}%
-\bul{``Publishing'' becomes a lot more complicated and diverse -- papers are still valued, but so are lots of other things}
-\bul{Uncertainty and messiness are embraced (and even celebrated)}
-\bul{Personal observation: It feels weird to me that these fields often seem to be the least understood of all categories, given that we humans are simply studying ourselves. (which is why it fascinates me so much)}}
-\sref{ElsevierSciValW5}
-\note{Part B. About two minutes. Publishing is more varied; messiness is embraced; my personal observation.}
-\end{frame}
-
-% ---- 33. Environmental history: Fiona Williamson (S031) ----
-\begin{frame}
-\frametitle{Environmental History: Fiona Williamson}
-\origimage{4.4}{27.8}{44.7}{52.8}{williamson-portrait.jpg}
-\origimage{50.0}{24.2}{40.2}{70.2}{scival-williamson-topic-wheel.png}
-\srefnote{Portrait: from the instructor's INTS701 Week 5 deck (Sep 2026)}\sref{ElsevierSciValW5}
-\note{Part B. About a minute. Her SciVal topic wheel: historical climate variability and its impacts on society.}
-\end{frame}
-
-% ---- 34. Environmental history: Fiona Williamson (S032) ----
-\begin{frame}
-\frametitle{Environmental History: Fiona Williamson}
-\origimage{32.1}{15.4}{30.9}{77.0}{imperial-weather-cover.jpg}
-\srefnote{Book cover: \emph{Imperial Weather} (University of Pittsburgh Press), from the instructor's INTS701 Week 5 deck (Sep 2026)}
-\note{Part B. About a minute; second frame, droppable if short of time. Evidence from archives: a history of weather built from the records.}
-\end{frame}
-
-% ---- 35. Research design in human behaviour (new) ----
-\designframe{Human Behaviour}{scival-legend-human-behavior.png}{%
-Typical Question & What do people do, think and experience, and why? \\
-Typical Designs & Surveys; interviews, focus groups and ethnography; archives and documents; case studies; mixed methods \\
-Who or What Is Sampled & Probability samples (random, stratified, cluster) for surveys; purposive, snowball and theoretical samples until saturation for qualitative work; documents, for archives \\
-What Makes a Good Measure & Does the number capture what matters (concept $\rightarrow$ operationalisation $\rightarrow$ measure)? For qualitative work, credibility and transparency \\
-Example From This Lecture & \emph{Imperial Weather}: a history built from archives \\}
-
-% ---- 36. One question, four cultures (new) ----
-\begin{frame}
-\frametitle{One Question, Four Cultures}
-\centering
-\heatquestion
-
-\smallskip
-{\footnotesize\setstretch{1}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}>{\bfseries\raggedright}p{2.4cm}>{\raggedright}p{6.0cm}>{\raggedright}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
-\toprule
-\textbf{Family} & \textbf{What They Would Ask} & \textbf{Design} & \textbf{Data} \\
-\midrule
-Physical Systems & How much energy does cooling our buildings take, and how can we cut it while keeping people comfortable? & Sensor monitoring plus models & Meter and sensor readings \\
-Natural World & How much hotter is the city than its surroundings, and how will that change? & Weather-station networks, remote sensing, projections & Temperature records \\
-Human Health & At what heat levels do outdoor workers' bodies and performance suffer? & Lab and field trials & Core temperature, heart rate, performance \\
-Human Behaviour & How have people lived with, talked about and adapted to the heat, then and now? & Archives, interviews, surveys & Documents, transcripts, survey responses \\
-\bottomrule
-\end{tabular}\par}
-\note{Part B. About three minutes. The payoff frame: the W1 question designed four ways. Same subject, different questions, designs and data. Your Proposal Step 3 today draws on one or more of these cultures.}
-\end{frame}
-
-% ---- 37. Which culture is yours? (optional) ----
+% ---- X3. Which culture is yours? (optional) ----
 %% OPTIONAL: a question to the room, only if time allows (no pair work in Part B).
 \begin{frame}
 \frametitle{Which Culture Is Yours?}
@@ -611,7 +1098,7 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \note{Part B. Optional, only if time allows: a question to the room, a few answers. No pair work.}
 \end{frame}
 
-% ---- 38. Practical tools (optional) ----
+% ---- X4. Practical tools (optional) ----
 %% OPTIONAL. TODO: check which survey platform SMU licenses for students.
 \begin{frame}
 \frametitle{Practical Tools}
@@ -622,108 +1109,7 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \note{Part B. Optional. TODO: check which survey platform SMU licenses for students before class.}
 \end{frame}
 
-% ---- 39. Break ----
-\breakslide{10 min}
-
-% =========================================================== Part C
-% Instruction about 20 min (frames 41-52), then two discussions (53-54); Part C ends on the Economist discussion.
-% No pair work. Prediction Machines ch. 7-8 is presented here, not discussed separately.
-% ---- 40. Divider C ----
-\partslide[][Every research culture makes its design decisions differently. AI can predict, but you decide.]{C}{Prediction vs Judgment}{45 min}
-\note{Part C, 10:15--11:00. Read the bridge line: each culture in Part B designs its research differently, and those are decisions. AI can predict; you decide.}
-
-% ---- 41. Six dimensions (Dim 3 highlighted; all six weigh the same) ----
-\begin{frame}
-\frametitle{Six Dimensions}
-\begin{columns}[c]
-\begin{column}{0.6\textwidth}
-\centering
-\dimwheel[0.8]{3}
-\end{column}
-\begin{column}{0.38\textwidth}
-\begin{itemize}
-\item One a week, W1--6
-\item All six weigh the same
-\item All six in the W7 debate
-\item Today: \dimtag{3}{\dimname{3}}
-\end{itemize}
-\end{column}
-\end{columns}
-\note{Part C. About a minute. W1: emotional investment. W2: scales of context. Today, Dim 3, friction and judgment: which part of a decision is prediction and which is judgment, and who should push back?}
-\end{frame}
-
-% ---- 42. The anatomy of a decision (Prediction Machines ch. 7; recreated, not copied) ----
-%% TODO: check the element names and arrows against the ch. 7 diagram before class.
-\begin{frame}
-\frametitle{The Anatomy of a Decision}
-\centering
-\vfill
-\begin{tikzpicture}[el/.style={card, minimum width=2.4cm, minimum height=0.95cm, font=\normalsize\bfseries},
-                    dat/.style={card, minimum width=2.4cm, minimum height=0.7cm, fill=gray!12}]
-  \node[el, fill=partC!25] (p) at (0,0) {Prediction};
-  \node[el, fill=white, draw=partC, line width=1.2pt] (j) at (3.4,0) {Judgment};
-  \node[el, fill=gray!12] (a) at (6.8,0) {Action};
-  \node[el, fill=gray!12] (o) at (10.2,0) {Outcome};
-  \node[dat] (in) at (-1.6,2.0) {Input data};
-  \node[dat] (tr) at (1.6,2.0) {Training data};
-  \node[dat] (fb) at (3.4,-2.0) {Feedback data};
-  \draw[arrow] (in) -- (p);
-  \draw[arrow] (tr) -- (p);
-  \draw[arrow] (p) -- (j);
-  \draw[arrow] (j) -- (a);
-  \draw[arrow] (a) -- (o);
-  \draw[arrow] (o) |- (fb);
-  \draw[arrow] (fb) -| (p);
-  \node[font=\small, text=partC, align=center] at (0,-0.95) {AI makes this cheap};
-  \node[font=\small, text=partC, align=center] at (3.4,0.95) {Stays with people};
-\end{tikzpicture}
-\vfill
-\raggedright
-Judgment: deciding what each outcome is worth, and to whom
-\sref{Agrawal2018}
-\note{Part C. About four minutes. Prediction Machines ch. 7--8 (required): a decision has a prediction, a judgment, an action and an outcome, fed by input, training and feedback data. Walk one example through it. Diagram recreated in our own design (TODO: check the terms against the book).}
-\end{frame}
-
-% ---- 43. Cheap prediction, valuable judgment (from the instructor's COR3001 W13 slides) ----
-\begin{frame}
-\frametitle{Cheap Prediction, Valuable Judgment}
-\begin{itemize}
-\item Prediction is becoming better, faster, and cheaper
-\item Prediction is valuable because it is an input for decision-making
-\item Judgement is the process of determining what the reward is to a particular action in a particular environment
-\end{itemize}
-\vfill
-\al{When prediction gets cheap, judgment gets more valuable.}
-\vfill
-\sref{Agrawal2018}
-\note{Part C. About three minutes. When something gets cheap we use more of it, and what goes with it (here, judgment) becomes more valuable. The three lines are from my COR3001 Big Questions slides on Prediction Machines; ``judgement'' is spelt as on those slides.}
-\end{frame}
-
-% ---- 44. Taking the human out of the loop (Prediction Machines ch. 9 and 11) ----
-%% TODO: check the case against ch. 9 and 11 before class; no figures or examples beyond the book.
-\begin{frame}
-\frametitle{Taking the Human Out of the Loop}
-\lead{Case: self-driving cars (\emph{Prediction Machines}, ch.~9 and 11)}
-\centering
-{\setstretch{1.1}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright}p{5.0cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
-\toprule
- & \textbf{With a Driver} & \textbf{Fully Automated} \\
-\midrule
-Prediction & The driver predicts what happens next & The machine predicts \\
-Judgment & Weighed in the moment & Decided in advance, by people \\
-Action & The driver acts & The machine acts \\
-\bottomrule
-\end{tabular}\par}
-\vfill
-\raggedright
-Every judgment a driver makes in the moment has to be encoded before the car leaves
-\sref{Agrawal2018}
-\note{Part C. About three minutes. Self-driving cars show how much judgment a fully automated decision has to encode in advance. Ask: who made those judgments, and who answers for them? (Next week's Dim 4.) TODO: check against ch. 9 and 11.}
-\end{frame}
-
-% ---- 45. Who decides when prediction is cheap (Power and Prediction; optional) ----
+% ---- X5. Who decides when prediction is cheap (Power and Prediction; optional) ----
 \begin{frame}
 \frametitle{Who Decides When Prediction Is Cheap}
 \lead{Case: \emph{Power and Prediction} (optional reading)}
@@ -739,218 +1125,7 @@ Every judgment a driver makes in the moment has to be encoded before the car lea
 \note{Part C. About three minutes. Power and Prediction (optional): when a prediction tool arrives, decision rights, and power, move inside the organisation. Keep it to the idea; no examples beyond the book.}
 \end{frame}
 
-% ---- 46. Pushing forward, pushing back (from the instructor's COR3001 W13 S047) ----
-%% TODO: paste the full S047 bullets from the COR3001 W13 slides (not in the repo); only
-%% the first line is quoted here, cut where the source text was cut.
-\begin{frame}
-\frametitle{Pushing Forward, Pushing Back}
-\begin{itemize}
-\item Your future boss and/or client don't know or understand everything\ldots
-\item \textbf{Pushing forward:} advocating for what your judgment supports
-\item \textbf{Pushing back:} challenging what it doesn't
-\end{itemize}
-\vfill
-\centering
-\begin{tikzpicture}
-  \node[card, fill=partC!20, text width=4.6cm, minimum height=1.1cm] (m) at (0,0) {\textbf{Momentum}\\{\small push a decision forward}};
-  \node[card, fill=white, draw=partC, line width=1pt, text width=4.6cm, minimum height=1.1cm] (f) at (6.4,0) {\textbf{Friction}\\{\small slow it down, ask why}};
-  \draw[arrow, {Stealth[length=2mm]}-{Stealth[length=2mm]}] (m) -- (f);
-\end{tikzpicture}
-\vfill
-\note{Part C. About two minutes. From my Big Questions W13 slides: creating momentum or friction in a decision. Push forward on what your judgment supports; push back on what it doesn't. TODO: full S047 text.}
-\end{frame}
-
-% ---- 47. AI agrees with you (sycophancy; the two clips, played from the links) ----
-\begin{frame}
-\frametitle{AI Agrees With You}
-\begin{itemize}
-\item Language models tend to agree with their user: \textbf{sycophancy}
-\item So the friction has to come from somewhere else
-\end{itemize}
-\medskip
-\textbf{Two clips} (played from the links):
-\begin{itemize}
-\item No Rules Film School, ``When your AI is as dumb as you are''\quad \href{https://youtube.com/shorts/5klhOEkdCQ4}{\color{srclink}youtube.com/shorts/5klhOEkdCQ4}
-\item Jim the AI Whisperer, ``\,`French fries into salad?' South Park nails AI sycophancy''\quad \href{https://youtu.be/sDf_TgzrAv8}{\color{srclink}youtu.be/sDf\_TgzrAv8}
-\end{itemize}
-\vfill
-{\small Optional: Sharma et al. (2024), on sycophancy in language models\par}
-\sref{NoRules2025,JimAI2025,Sharma2024}
-\note{Part C. About two minutes, plus the clips. Play both from the links (no stills from the shows on the slides). TODO: preview both (length, language; the South Park clip may be crude) and note where to stop each. Discussed after the instruction (the first discussion).}
-\end{frame}
-
-% ---- 48. Does AI stop children from learning? (the required Economist reading) ----
-%% TODO: the body needs the PDF text: the article's chart and its argument in one line,
-%% paraphrased. Don't fill it from memory.
-\begin{frame}
-\frametitle{When AI Saves You the Struggle}
-\lead{The required reading: The Economist, ``Does AI stop children from learning?'' (Graphic detail, 18 August 2026)}
-\vfill
-\centering
-\visual[0.7\textwidth][3.2cm]{The article's chart and its argument in one line, paraphrased from the PDF}
-\vfill
-\raggedright
-{\small\textTBA{One-line argument}\par}
-\sref{Economist2026Children}
-\note{Part C. About two minutes. Present the article's chart and argument (from the PDF; TODO) as the case that struggle is part of how skills form, so removing friction can remove the learning: a link back to Dim 1 in W1. Discussed after the instruction.}
-\end{frame}
-
-% ---- 49. AI ideas converge (optional readings, presented here) ----
-\begin{frame}
-\frametitle{AI Ideas Converge}
-\begin{columns}[t]
-\begin{column}{0.48\textwidth}
-\textbf{Doshi \& Hauser (2024)}
-\begin{itemize}
-\item AI help made individual stories more creative
-\item But the stories became more alike: less diversity across the group
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}
-\textbf{Lee et al. (2025)}
-\begin{itemize}
-\item Knowledge workers reported less effort on critical thinking with AI
-\item More confidence in the AI went with less critical thinking
-\end{itemize}
-\end{column}
-\end{columns}
-\vfill
-\al{Your trio is the friction AI won't give you.}
-\vfill
-{\small Both optional\par}
-\sref{Doshi2024,Lee2025}
-\note{Part C. About three minutes. Doshi and Hauser: generative AI enhanced individual creativity but reduced the collective diversity of novel content. Lee et al.: a survey of knowledge workers; self-reported reductions in cognitive effort, and higher confidence in AI associated with less critical thinking. Check the wording against both papers before class.}
-\end{frame}
-
-% ---- 50. Epistemia (Quattrociocchi, Capraro & Perc, arXiv preprint, Dec 2025) ----
-\begin{frame}
-\frametitle{Epistemia: When Plausible Feels Like Knowing}
-\lead{A preprint, not yet peer reviewed: Quattrociocchi, Capraro \& Perc (2025)}
-\begin{itemize}
-\item Language models are pattern-completion systems, not reasoners forming beliefs
-\item \textbf{Epistemia:} plausible language stands in for evaluation, so you get the feeling of knowing without the work of judging
-\item It persists even when the answer is right: ``Judgment is not exercised; it is consumed''
-\item Their remedy: know how the answer was produced, and verify in proportion to the stakes
-\end{itemize}
-\vfill
-{\small A live example: the ``what is a culture?'' frames opened with ``Great question''. It fit; did we check? (The Geertz line holds.)\par}
-\sref{Quattrociocchi2025}
-\note{Part C. About four minutes (the next frame too). Say ``preprint'': arXiv v1, December 2025; check for a published version before class. Epistemia: linguistic plausibility substitutes for evaluation, producing the feeling of knowing without the work of judgment. Better accuracy doesn't fix it; persuasive gets mistaken for correct.}
-\end{frame}
-
-% ---- 51. Seven fault lines (after the paper's side-by-side pipelines; own design) ----
-\begin{frame}
-\frametitle{Seven Fault Lines}
-\centering
-{\small\setstretch{1}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
-\toprule
- & \textbf{A Human} & \textbf{A Language Model} \\
-\midrule
-Grounding & Senses and social cues & Text only \\
-Parsing & Meaningful scenes & Tokens \\
-Experience & Memory and intuitive physics & Statistical associations \\
-Motivation & Goals and stakes & Optimisation \\
-Causality & Causal models & Correlations \\
-Metacognition & Knows when to say ``I don't know'' & Always produces an answer, so hallucination is built in \\
-Value & Judgments with consequences & Next-token prediction, with no accountability \\
-\bottomrule
-\end{tabular}\par}
-\sref{Quattrociocchi2025}
-\note{Part C. Two minutes. A human's path to a judgment against a model's, after the paper's side-by-side pipeline figure (recreated as a table, not copied). Metacognition and value are the two to dwell on for Dim 3.}
-\end{frame}
-
-% ---- 52. Dim 3 questions ----
-\begin{frame}
-\frametitle{Dim 3 Questions}
-\dimtag{3}{\dimname{3}}: Agreement is fine $\rightarrow$ Some challenge $\rightarrow$ Disagreement essential
-
-\medskip
-\begin{enumerate}\setstretch{1.1}
-\item Which part of this decision is prediction and which is judgment?
-\item Is the AI predicting, or quietly deciding?
-\item What would make me push back?
-\item Is it just agreeing with me?
-\item Are ideas converging?
-\item Whose decision rights shift?
-\item Does this feel true because it fits, or because I checked it?
-\end{enumerate}
-\note{Part C. About two minutes. The questions students should be able to ask of any task by the end of the week. The last one is epistemia.}
-\end{frame}
-
-% ---- 53. Discussion 1 (Part C): the two friction clips ----
-\begin{frame}
-\frametitle{Discussion}
-\vfill
-{\large\setstretch{1.1} When did an AI last agree with you when it shouldn't have? What would pushing back have looked like?\par}
-\bigskip
-Follow-up:
-\begin{itemize}
-\item Is the AI predicting, or quietly deciding?
-\end{itemize}
-\vfill
-{\small Draws on: the two friction clips\sref{NoRules2025,JimAI2025}\par}
-\note{Part C, first discussion. Start from the clips and students' prepared comments on them.}
-\end{frame}
-
-% ---- 54. Discussion 2 (Part C): the Economist article ----
-\begin{frame}
-\frametitle{Discussion}
-\vfill
-{\large\setstretch{1.1} When does the struggle AI saves you also save you the learning?\par}
-\bigskip
-Follow-ups:
-\begin{itemize}
-\item In a decision you'll face in your field, which part is prediction and which is judgment?
-\item When should you push back on a confident prediction?
-\item When did an AI answer last give you the feeling of knowing without the work?
-\end{itemize}
-\vfill
-{\small Draws on: The Economist, ``Does AI stop children from learning?''; \emph{Prediction Machines}, ch.~7--8\sref{Economist2026Children,Agrawal2018}\par}
-\note{Part C, second discussion. Start from students' prepared comments on the article; Prediction Machines comes in through the follow-ups. The third follow-up (epistemia) is optional.}
-\end{frame}
-
-% =========================================================== Part D
-% Individual studio in trios: alone 8, trio pushback 17, debate teams 5.
-% ---- 55. Divider D ----
-\partslide[Individual studio with your trio]{D}{Draft Research Question}{30 min}
-\note{Part D, 11:00--11:30. Alone 8 minutes, trio pushback 17, then the debate teams.}
-
-% ---- 56. Kinds of research questions (moved here from last year's Part B) ----
-\begin{frame}
-\frametitle{Kinds of Research Questions}
-\centering
-\begin{tikzpicture}[rq/.style={card, text width=4.1cm, minimum height=2.5cm, align=center, font=\small}]
-  \node[rq, fill=gray!12] at (0,0) {\textbf{\normalsize Descriptive}\\[1mm] What is happening?\\[1mm] \emph{How hot do outdoor workplaces in Singapore get in the afternoon?}};
-  \node[rq, fill=gray!12] at (4.6,0) {\textbf{\normalsize Explanatory}\\[1mm] Why is it happening?\\[1mm] \emph{Why do some neighbourhoods stay hotter at night than others?}};
-  \node[rq, fill=gray!12] at (9.2,0) {\textbf{\normalsize Exploratory}\\[1mm] What is going on, when little is known?\\[1mm] \emph{How do outdoor workers talk about coping with the heat?}};
-\end{tikzpicture}
-
-\medskip
-\raggedright
-\textbf{Answerable?} Scoped to a place, a group and a time; the evidence exists or can be collected; someone would care about the answer
-\note{Part D. About two minutes. Three kinds, each from the W1 heat question. Then: what makes a question answerable. The examples are illustrations, not claims about the evidence.}
-\end{frame}
-
-% ---- 57. Proposal Step 3: draft research question (with the challenge-statement prompts from W2's old Part D) ----
-\begin{frame}
-\frametitle{Proposal Step 3: Draft Research Question}
-\lead{Alone (8 min): reopen your competency snapshot and Proposal Step 2, then draft Proposal Step 3}
-\begin{enumerate}
-\item Your research question
-\item The problem it addresses, and who it matters to
-\item The kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales
-\item The competency areas you bring, and the disciplines it needs
-\item Which track it fits (capstone or thesis), and why
-\item Which research culture(s) it draws on; one way to design it, and one sampling choice
-\end{enumerate}
-\medskip
-About half a page. Due before W4 on eLearn.
-\note{Part D, 11:00--11:08 alone. Students reopen their INTS101 competency snapshot and their Proposal Step 2, then draft Proposal Step 3. Items 2 and 3 are the challenge-statement prompts that used to be W2's Part D (the problem, who it matters to, the kinds of knowledge and scales it needs; item 3 uses W2's Parts B and C). Item 4 names the competency areas from the snapshot. Item 5 uses Part A; item 6 uses today's Part B.}
-\end{frame}
-
-% ---- 58. Trio pushback rules ----
+% ---- X6. Trio pushback rules ----
 \begin{frame}
 \frametitle{Trio Pushback Rules}
 \centering
@@ -975,22 +1150,7 @@ About half a page. Due before W4 on eLearn.
 \note{Part D, 11:08--11:25. Keep time visibly. The rule is friction: Dim 3 in practice.}
 \end{frame}
 
-% ---- 59. Your debate teams ----
-%% TODO: team names go on eLearn only; team size to be confirmed after add/drop.
-\begin{frame}
-\frametitle{Your Debate Teams}
-\begin{itemize}
-\item Formed from the class's competency evidence (IM Build)
-\item Each team groups students whose two strongest areas match
-\item Balanced by year
-\item Team size: \textTBA{Team size}
-\item The team list is on eLearn
-\item First group studio: W4
-\end{itemize}
-\note{Part D, 11:25--11:30. How the teams were formed: course competency evidence, matching students' two strongest areas, balanced by year. Names on eLearn only, not on the slide. TODO: team size after add/drop.}
-\end{frame}
-
-% ---- 60. The debate template and seed roles (W07 group debate game plan) ----
+% ---- X7. The debate template and seed roles (W07 group debate game plan) ----
 %% TODO: each team's seed roles once the allocation is re-run after add/drop.
 \begin{frame}
 \frametitle{The Debate Template and Seed Roles}
@@ -1010,33 +1170,58 @@ About half a page. Due before W4 on eLearn.
 \note{Part D. About a minute. The motion template; each team picks its job role in W4, informed by what members said they were curious about in W1. TODO: seed roles.}
 \end{frame}
 
-% =========================================================== Close
-% ---- 61. Before next week ----
-%% TODO: the link to the muscle-study video (legacy Week 4 slides).
+% ---- X8. Discussion: the two clips ----
 \begin{frame}
-\frametitle{Before Next Week}
-\begin{itemize}\setstretch{1.1}
-\item Proposal Step 3 due before W4 on eLearn
-\item Save 3--5 real job postings in one or two sectors you care about (analysed in W4)
-\item Read The Economist, ``For artificial intelligence to thrive, it must explain itself'' (Science \& technology, 17 Feb 2018; PDF on eLearn; discussed in Part C): \href{https://economist.com/science-and-technology/2018/02/17/for-artificial-intelligence-to-thrive-it-must-explain-itself}{\color{srclink}economist.com}\sref{Economist2018Explain}
-\item Watch the muscle-study video (discussed in Part B): \textTBA{Link}
-\item Bring one or two comments on each
+\frametitle{Discussion: The Two Clips}
+\vfill
+{\large\setstretch{1.1} When did an AI last agree with you when it shouldn't have? What would pushing back have looked like?\par}
+\bigskip
+Follow-up:
+\begin{itemize}
+\item Is the AI predicting, or quietly deciding?
 \end{itemize}
-\note{By 11:30. W4: the first group studio with your team. Part B critiques a quantitative study and its media coverage; Part C asks who answers for AI-assisted work (Dim 4).}
+\vfill
+{\small Draws on: the two clips\sref{NoRules2025,JimAI2025}\par}
+\note{Part C, first discussion, straight after the clips (with the clips, about 10 minutes). Start from what students just watched.}
 \end{frame}
 
-% ---- 62. Sources ----
+% ---- X9. Taking the human out of the loop (Prediction Machines ch. 9 and 11) ----
+%% TODO: check the case against ch. 9 and 11 before class; no figures or examples beyond the book.
 \begin{frame}
-\frametitle{Sources}
-\begin{multicols}{2}
-\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
-\setlength{\bibitemsep}{0.9mm}
-\printbibliography[heading=none]
-\end{multicols}
-\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide.}
+\frametitle{Taking the Human Out of the Loop}
+\lead{Case: self-driving cars (\emph{Prediction Machines}, ch.~9 and 11)}
+\centering
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright}p{5.0cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+ & \textbf{With a Driver} & \textbf{Fully Automated} \\
+\midrule
+Prediction & The driver predicts what happens next & The machine predicts \\
+Judgment & Weighed in the moment & Decided in advance, by people \\
+Action & The driver acts & The machine acts \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\raggedright
+Every judgment a driver makes in the moment has to be encoded before the car leaves
+\sref{Agrawal2018}
+\note{Part C. About two minutes. Self-driving cars show how much judgment a fully automated decision has to encode in advance. Ask: who made those judgments, and who answers for them? (Next week's Dim 4.) TODO: check against ch. 9 and 11.}
 \end{frame}
 
-% ---- 63. Questions ----
-\lastslide
+% ---- X10. Your debate teams (moved to Extras Dec 2026: teams are posted on eLearn before W4) (the announcement; the template and timeline are in Part A) ----
+\begin{frame}
+\frametitle{Your Debate Teams}
+\vfill
+\begin{itemize}\setstretch{1.2}\large
+\item Your team list is on eLearn
+\item Teams were formed from the class's competency evidence (IM Build): students whose two strongest areas match, balanced by year
+\item First group studio: W4, where your team chooses its job role
+\end{itemize}
+\vfill
+\note{Part D, end of class. How the teams were formed: course competency evidence, matching students' two strongest areas, balanced by year. Names on eLearn only, not on the slide. The motion, team sizes and timeline were covered in Part A.}
+\end{frame}
+
+\fi
 
 \end{document}

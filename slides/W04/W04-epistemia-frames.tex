@@ -1,0 +1,51 @@
+% SUPERSEDED (12 Dec 2026): both frames are now in W04.tex (frames 37-38, after "Who Decides,
+% Who Signs Off", as the W04 plan's skeleton orders them; notes updated). Edit them there.
+% This file is kept for reference only and is not \input.
+%
+% W04 Part C: the two epistemia frames, moved here from the W03 deck (12 Dec 2026).
+% There is no W04.tex yet. When the deck is built, paste these two frames into Part C right
+% after the Economist frame ("For artificial intelligence to thrive, it must explain itself"),
+% as in background-work/plans/W04_lesson_plan.md, Part C. They use only ints101.sty macros
+% (\lead is defined in ints101.sty.)
+% Bib: Quattrociocchi2025 is already in course/references.bib.
+% Renumber the "C?." comments when the deck is built.
+
+% ---- C?. Epistemia (Quattrociocchi, Capraro & Perc, arXiv preprint, Dec 2025) ----
+\begin{frame}
+\frametitle{Epistemia: When Plausible Feels Like Knowing}
+\lead{A preprint, not yet peer reviewed: Quattrociocchi, Capraro \& Perc (2025)}
+\begin{itemize}
+\item Language models are pattern-completion systems, not reasoners forming beliefs
+\item \textbf{Epistemia:} plausible language stands in for evaluation, so you get the feeling of knowing without the work of judging
+\item It persists even when the answer is right: ``Judgment is not exercised; it is consumed''
+\item Their remedy: know how the answer was produced, and verify in proportion to the stakes
+\end{itemize}
+\vfill
+\al{If an answer only sounds like judgment, whoever passes it on answers for it.}
+\vfill
+\sref{Quattrociocchi2025}
+\note{Part C, right after the Economist piece (``For artificial intelligence to thrive, it must explain itself''). About four minutes (the next frame too). The tie to Dim 4: if a model's output only sounds like judgment, the person who passes it on is the one accountable for it. Say ``preprint'': arXiv v1, December 2025; check for a published version before class. Epistemia: linguistic plausibility substitutes for evaluation, producing the feeling of knowing without the work of judgment. Better accuracy doesn't fix it; persuasive gets mistaken for correct.}
+\end{frame}
+
+% ---- C?. Seven fault lines (after the paper's side-by-side pipelines; own design) ----
+\begin{frame}
+\frametitle{Seven Fault Lines}
+\centering
+{\small\setstretch{1}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+ & \textbf{A Human} & \textbf{A Language Model} \\
+\midrule
+Grounding & Senses and social cues & Text only \\
+Parsing & Meaningful scenes & Tokens \\
+Experience & Memory and intuitive physics & Statistical associations \\
+Motivation & Goals and stakes & Optimisation \\
+Causality & Causal models & Correlations \\
+Metacognition & Knows when to say ``I don't know'' & Always produces an answer, so hallucination is built in \\
+Value & Judgments with consequences & Next-token prediction, with no accountability \\
+\bottomrule
+\end{tabular}\par}
+\sref{Quattrociocchi2025}
+\note{Part C. Two minutes. A human's path to a judgment against a model's, after the paper's side-by-side pipeline figure (recreated as a table, not copied). Metacognition and value are the two to dwell on for Dim 4: a model always produces an answer, and nothing in it answers for the consequences, so the accountability stays with the person who uses it.}
+\end{frame}

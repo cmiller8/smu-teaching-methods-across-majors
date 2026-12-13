@@ -22,6 +22,8 @@ Practical tools: spreadsheets and statistics software.
 
 Dimension 4: accountability. Whose name is on the work, and who answers for it? What will I be hired for if AI does part of the job? Scale: no accountability → a lot.
 
+**Epistemia (moved from W3, December 2026).** Two frames, "Epistemia: When Plausible Feels Like Knowing" and "Seven Fault Lines" (Quattrociocchi, Capraro and Perc, arXiv 2512.19466, a preprint; `Quattrociocchi2025`), sit right after the Economist piece, "For artificial intelligence to thrive, it must explain itself". They tie to accountability: if a model's output only sounds like judgment, the person who passes it on answers for it. The frames are ready in `slides/W04/W04-epistemia-frames.tex`; the planned Part C order is in `slides/W04/outline.md`.
+
 ## Part D: In-Class Studio
 
 **Group studio (debate teams formed from the competency evidence; size to be confirmed).** <!-- TODO: debate team size still undecided. --> Team kickoff: choose your problem and motion, map the knowledge and competencies it needs, and run an AI-assisted evidence scan. Submission: Team Log 1.

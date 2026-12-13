@@ -1,79 +1,64 @@
-# W10 Outline: Designing Your Degree and Your Proposal (Stub)
+# W10 Outline: Building the Proposal: Design, Ethics and the Oral Exam
 
-Week 10 · Thursday 18 March 2027 (W1 plus nine weeks, recess counted as W8; confirm) · SOSS/CIS Classroom 3-2. Theme: "Designing your degree and your proposal: mixed methods, ethics and AI disclosure". The last in-person class. 35 frames.
+Week 10, Thursday 18 March 2027 (to check against the academic calendar; W8 is recess). Deck: [W10.tex](W10.tex), built from `background-work/plans/W10_lesson_plan.md` (snapshot 13 December 2026, refreshed 13 December), following its Draft Deck Skeleton (W10). Oral-exam format, rubric and questions from `background-work/plans/W11-13_proposal_and_oral_exam.md`. Structure and look follow W09, W05 and W04. Every visual is TikZ; the Milgram screenshot is still to come (see [figures/SOURCES.md](figures/SOURCES.md)).
 
-**Status: stub.** The structure and timings are set; most content frames are placeholders (`\visual`, or `\imageframe` with a missing file, which shows a `\visual`). Fill them as images and text arrive; list what is left with `./scripts/check-placeholders.sh W10`. The deck is `W10.tex` (stub; builds clean).
+W10 is the last in-person teaching week. Run sheet: Part A 9:00–9:15; Part B 9:15–9:55, then the Economist discussion 9:55–10:05; break 10:05–10:15; Research Plan Workshop 2 (Parts C and D merged, trios) 10:15–11:30 (briefing 10, round 1 30, round 2 30, close 5). Required reading: The Economist, "Don't let AI kill the author" (Leaders, 24 September 2026). Optional: the *Nature* editorial (2023) and Dillion et al. (2023). Proposal Step 5 is due before next week's class.
 
-Sources: `course/weeks/W10/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/references.bib`. Part C follows COR3001 Big Questions W7 (welfare and meritocracy in Singapore), slides 41–55, which go deeper than W1's short version of the curiosity thread (W01 frames 34–48). Images go in `figures/` (see `figures/README.md`) and are logged in `figures/SOURCES.md`.
+The old stub (degree map, curiosity thread, Remix video) is in `background-work/old-W10-stub-2026-12/`.
 
-Preparation: watch *Everything is a Remix Part 4: Artificial Creativity* (Ferguson, 2023) and note one or two comments or questions on it. Optional (for interest): the *Nature* (2023) editorial, a model for the proposal's AI-use statement. No Part B reading or video.
+## Opening
 
-## Timing
+1. Cover
+2. Agenda (A 15 · B 50 with the discussion · break 10 · workshop 75)
 
-| Block | Frames | Time |
-| --- | --- | --- |
-| Front | 1–2 | before 9:00 |
-| Part A: Designing Your Degree | 3–4 | 9:00–9:20, 20 min |
-| Part B: Choosing and Combining Methods | 5 divider; instruction 6–10; discussion 11 | 9:20–9:50 instruction; 9:50–10:05 discussion |
-| Break | 12 | 10:05–10:15 |
-| Part C: Coming Back to Curiosity: AI as a Remix of Human Knowledge | 13 divider; instruction 14–29; discussion 30 | 10:15–10:45 instruction; 10:45–11:00 discussion |
-| Part D: Full Proposal Draft and Trio Review | 31–32 | 11:00–11:30 |
-| Close | 33–35 | by 11:30 |
+## Part A: The Oral Exam: The Game Plan (15 min)
 
-## Front (2 frames)
+3. Divider A. Subtitle: "This is our last in-person teaching week."
+4. Where We Are (2 min; timeline W10 → W11 → W12–13; proposal and video pitch due W11, `\textTBA{eLearn deadline}`; groups and slots published today)
+5. Why a Proposal and an Oral Exam (2 min; two cards, 15% and 25%; the CIS Colloquium line)
+6. How a Slot Runs (4 min; TikZ timeline of the 25-minute slot: ground rules 0–2, four walk-throughs of about 4 minutes 2–18, cluster round 18–23, you leave 23–25; facts box)
+7. How It's Graded (3 min; understanding and buy-in 50%, motivation 30%, conversation with peers 20%; strong / adequate / weak, condensed from the W11-13 rubric)
+8. How to Prepare (4 min; four preparation points; the three questions; mock exam in the W11 recording)
 
-1. Cover: Week 10.
-2. Agenda. Already done: watched *Everything is a Remix Part 4*, with one or two comments or questions on it. Today: A Designing Your Degree – 20; B Choosing and Combining Methods – 45; Break – 10; C Coming Back to Curiosity: AI as a Remix of Human Knowledge – 45; D Full Proposal Draft and Trio Review – 30.
+## Part B: Design, Scope and Ethics (40 min, then the reading and discussion, 10 min)
 
-## Part A: Designing Your Degree (20 min; frames 3–4)
+9. Divider B. Bridge line: "Last week you scoped your study. This week: can you actually carry it out, and should you?"
+10. Combining Methods (5 min; convergent, explanatory sequential, exploratory sequential as three TikZ flows; triangulation; thesis-style and capstone-style heat examples; "Mixed methods is also the easiest way to overreach.")
+11. How Many Is Enough (4 min; sample size and power in plain words vs saturation; lead: "W9's Scoping (2) asked: how much, and how deep? Now: how many is enough?"; callback to W5; what a student project can do)
+12. Can You Actually Do It? (4 min; the scoping section starts, ~12 min over frames 12–15; lead: "W9: your four scoping choices. Now test them."; five checks: time, with SMU-IRB up to two months; access; skills; resources; energy)
+13. When AI Proposes the Ideal Study (3 min; AI-style design, illustrative, vs realistic version on the heat question; Dim 3: give the AI your constraints, and push back)
+14. Cutting the Scope Without Losing the Question (2 min; six strategies; "A smaller question answered well beats a big one answered badly.")
+15. Pair Check: Your Riskiest Part (3 min; riskiest part and one cut; "Bring your parked feasibility questions from W9's parking box"; feeds Proposal Step 5)
+16. Justifying the Design (4 min; three questions of the justification criterion, now with doability; booktabs table: the three criteria as columns, Weak and Strong (both illustrative) as rows of short phrases)
+17. Research Ethics: The Principles (3 min; five equal cards in a 3 + 2 grid, second row centred; Dim 5 and Dim 6 chips in the lead strip above)
+18. Would It Pass Review Today? (6 min with the clip; Milgram video, screenshot TBA; Milgram and Asch in our own words)
+19. Synthetic Participants (3 min; Dillion et al. 2023: where AI can help, where it can't stand in; "Groups thin in its training data (Dim 2)")
+20. Approvals in Practice (3 min; CITI → SMU-IRB → approval (up to two months) → data; capstones and theses; "the wait belongs in your timeline")
+21. From the Reading: Don't Let AI Kill the Author (2 min; three points from the leader; no chart in the PDF)
+22. Discussion: Don't Let AI Kill the Author (8 min; Dim 4 chip at the end of the prompt line)
 
-3. Divider A.
-4. Your study plan with your advisor. *Placeholder.*
+## Break (10 min)
 
-## Part B: Choosing and Combining Methods (45 min; frames 5–11)
+23. Break
 
-5. Divider B.
-6. Mixed-methods designs. *Placeholder.*
-7. Triangulation. *Placeholder.*
-8. Sample size vs saturation. *Placeholder.*
-9. Preparing for ethics review. *Placeholder.*
-10. A mixed-methods case (carries the discussion). *Placeholder; case to choose and source.*
-11. Your comments (~15 min): draws on the case. *Prompt TBA.*
+## Research Plan Workshop 2 (75 min)
 
-No required item in Part B, so the discussion draws on the case from the instruction.
+24. Divider: Research Plan Workshop 2. Strap: "Research Plan Workshop in trios · Parts C and D · 75 min". Subtitle: "Two rounds, each solo, then trios, then the class. You leave with a draft of Proposal Step 5."
+25. How to Give Peer Review (5 min, briefing; two strengths, two fixes, one feasibility check; swap drafts the evening before, suggested)
+26. The AI-Use Statement (5 min, briefing; CIS footnote, about 150 words, *Nature* as a model; skeleton with three labelled blanks)
+27. Round 1: Design and Feasibility (30 min; solo 10 · trios 12 · class 8)
+28. Round 2: Ethics and the AI-Use Statement (30 min; solo 10 · trios 12 · class 8)
+29. What Proposal Step 5 Needs (5 min, close; five-item checklist; due before next week's class)
 
-## Break (frame 12)
+## Close
 
-12. Break – 10 min.
+30. Before Next Week (Proposal Step 5; W11 submission with `\textTBA{eLearn deadline}`; your exam group and slot; the W11 recording and its mock exam; body \Large, spread with \vfill)
+31. Sources
+32. Questions
 
-## Part C: Coming Back to Curiosity: AI as a Remix of Human Knowledge (45 min; frames 13–30)
+## Extras (in `\iffalse`, not printed)
 
-13. Divider C. Subtitle (draft): "AI remixes the evidence people recorded with these methods; your proposal has to add something of your own."
-14. Two truths at the same time, in depth. *Placeholder (S041–S043).*
-15. The sports analogy. *Placeholder (S044).*
-16. "Assessment-based" career activities. *Placeholder (S045).*
-17. "Curiosity-based" career activities. *Placeholder (S046).*
-18. Are you a geek, nerd, dork or dweeb? *`\imageframe`, file to add (S047); `\sref{Bailes2011}` (Energy Vanguard).*
-19. Geeks and nerds. *`\imageframe`, file to add (S048); xkcd 747, `\sref{Munroe2010}`, CC BY-NC 2.5, credited.*
-20. The toilet example. *`\imageframe`, file to add (S049).* TODO: my story and image.
-21. S050. *`\imageframe` without a title.* TODO: image.
-22. S051. *`\imageframe` without a title.* TODO: image.
-23. Genuine curiosity. *Placeholder (S052).*
-24. Assessment-based thinking. *Placeholder (S053; W1 frame 45 had the short version).*
-25. The dark side of "assessment-based" career motivation. *Placeholder (S054); any income figures need a verified source.*
-26. Providing value in your career. *Placeholder (S055).*
-27. Your AI-use statement. *Placeholder; the Nature (2023) ground rules as an optional model, `\sref{Nature2023}`.*
-28. From the video: *Everything is a Remix Part 4*. *`\sref{Ferguson2023}`; argument and one moment TBA.*
-29. A still from the video at the moment to discuss. *`\imageframe`, file to add; `\sref{Ferguson2023}`; check the video's licence.*
-30. Your comments (~15 min): "If AI remixes what people have made, what will your proposal add that's your own? Which curiosity-based career activities do you already do?" Source line: the Remix video.
-
-## Part D: Full Proposal Draft and Trio Review (30 min; frames 31–32)
-
-31. Divider D.
-32. Proposal Step 5: your full proposal draft, with trio peer review. *Brief TBA.*
-
-## Close (frames 33–35)
-
-33. Before next week: W11 is a recorded lecture with no class; the proposal and Proposal Step 6 (video pitch) are due at the end of W11.
-34. Sources.
-35. `\lastslide`.
+- X1. The Capstone in Practice (stub)
+- X2. Your Major and Its Title (stub)
+- X3. The Degree Map (stub)
+- X4. Coming Back to Curiosity (stub; now in W6)

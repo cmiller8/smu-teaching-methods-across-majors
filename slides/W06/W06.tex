@@ -27,6 +27,12 @@ pdftitle={INTS101 Methods Across Majors -- Week 6: Rigour and Trust: Causal Clai
 \newcommand{\weeklabel}{Week 6}
 \newcommand{\classdate}{Thursday 18 February 2027}
 
+% Person icon for TikZ, copied from W01: \personicon{<x>}{<y>}{<colour>} (frame 45 reuses W01's threshold figure)
+\newcommand{\personicon}[3]{%
+  \fill[#3] (#1,#2+0.62) circle (0.2);
+  \fill[#3] (#1-0.32,#2) -- (#1-0.32,#2+0.18) arc[start angle=180, end angle=0, radius=0.32]
+    -- (#1+0.32,#2) -- cycle;}
+
 \title{Rigour and Trust: Causal Claims, Reflexivity and What Only People Can Earn}
 
 % Multi-line text inside figures is single-spaced and never hyphenated (as in W04 and W05).
@@ -39,7 +45,7 @@ pdftitle={INTS101 Methods Across Majors -- Week 6: Rigour and Trust: Causal Clai
     minimum height=0.45cm}
 }
 % Lead line under a frame title: \lead{<text>}
-\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% \lead is defined in ints101.sty.
 % Image placeholder (as W04 and W05): a light-grey box with a \textTBA inside.
 % \tbabox{<width>}{<height>}{<text width>}{<content>}
 \newcommand{\tbabox}[4]{\begin{tikzpicture}
@@ -118,27 +124,27 @@ What I would like to cover today (times approximate):
 \note{Part A, 9:00. About two minutes. Team Log 3 is due before next week's class. The debate is next week (W7); W8 is the recess; the proposal resumes in W9 with Proposal Step 4.}
 \end{frame}
 
-% ---- 5. Alex Tan's map, again (added 13 Dec; opens positioning the way W5 opened planning) ----
+% ---- 5. Alex Tan's map, again (added 13 Dec; opens positioning the way W5 opened planning; radar cropped from the W2 screenshot as in W05, score list dropped) ----
 \begin{frame}
 \frametitle{Alex Tan's Map, Again}
 \lead{Last week: planning with the map. This week: positioning with it.}
 \begin{columns}[c]
-\begin{column}{0.68\textwidth}
+\begin{column}{0.58\textwidth}
 \centering
-\oldincludegraphics[width=\linewidth]{figures/alex-radar-scores.png}
+\oldincludegraphics[width=\linewidth, height=0.75\textheight, keepaspectratio]{figures/alex-radar-crop.png}
 \end{column}
-\begin{column}{0.3\textwidth}
-{\large\setstretch{1.15}
+\begin{column}{0.4\textwidth}
+{\large\setstretch{1.15}\raggedright
 \textbf{Anchor}\par
 sustainable finance\par\medskip
 \textbf{Primary accelerator}\par
-Data \& Analytics\par\medskip
+Data \& Analytics (9)\par\medskip
 \textbf{Secondary accelerator}\par
-Sustainability \& ESG\par}
+Sustainability \& ESG (8)\par}
 \end{column}
 \end{columns}
 \alexsrc
-\note{Part A. About a minute; a refresher. Alex Tan is the synthetic student from the IM Build demo. His IM architecture comes from his advisor report: anchor, sustainable finance; primary accelerator, Data \& Analytics; secondary accelerator, Sustainability \& ESG. Last week we used the map to plan; today we use it to position.}
+\note{Part A. About a minute; a refresher. Alex Tan is the synthetic student from the IM Build demo. The radar is cropped from his W2 snapshot; his highest scores are Data \& Analytics (9) and Sustainability \& ESG (8). His IM architecture comes from his advisor report: anchor, sustainable finance; primary accelerator, Data \& Analytics; secondary accelerator, Sustainability \& ESG. Last week we used the map to plan; today we use it to position.}
 \end{frame}
 
 % ---- 6. From planning to positioning ----
@@ -244,32 +250,26 @@ Value & I turn messy sustainability data into comparable analysis that investors
 \frametitle{Coming in Years 3--4: IM Build}
 \lead{A prototype I'm developing: agentic prompt instructions that bring these pieces together}
 \centering
-\begin{tikzpicture}[f/.style={card, fill=gray!8, text width=2.6cm, minimum height=1.2cm, font=\small},
+\begin{tikzpicture}[f/.style={card, fill=gray!8, text width=2.6cm, minimum height=1.45cm, align=center, font=\small},
                     x=2.9cm]
   \node[f] (a) at (0,0) {\textbf{Competency snapshot}\\(as in W2)};
-  \node[f] (b) at (1,0) {\textbf{Guided AI session}\\an instructions file turns an AI notebook into a step-by-step guide};
+  \node[f] (b) at (1,0) {\textbf{Guided AI session}};
   \node[f] (c) at (2,0) {\textbf{Competency Map report}};
   \node[f] (d) at (3,0) {\textbf{Advisor conversation}};
   \node[f, fill=white, draw=partA, line width=1.1pt] (e) at (4,0) {\textbf{Your pitch}};
   \foreach \u/\v in {a/b, b/c, c/d, d/e}{\draw[arrow] (\u) -- (\v);}
 \end{tikzpicture}
 \par\smallskip
-\begin{columns}[T]
-\begin{column}{0.79\textwidth}
-\begin{itemize}\small\setstretch{1}
+{\small\color{DarkGray} Guided AI session: an instructions file turns an AI notebook into a step-by-step guide\par}
+\medskip
+\raggedright
+\begin{itemize}\setstretch{1.05}
 \item In the session you name an anchor, choose accelerators and a supporting critical core skill, add internship and capstone evidence, and draft a competency statement: the base of your pitch
 \item The evidence comes from your course data; the choices stay with you; the AI doesn't assign or recommend a role
 \item Expected in Year 3, possibly Year 4
 \end{itemize}
-\end{column}
-\begin{column}{0.17\textwidth}
-\centering
-{\setlength{\fboxsep}{0pt}\fbox{\oldincludegraphics[width=0.95\linewidth, height=0.24\textheight, keepaspectratio]{figures/alex-advisor-report.png}}}\par
-{\scriptsize\color{DarkGray} Alex's report (top)\par}
-\end{column}
-\end{columns}
 \alexsrc
-\note{Part A. About two minutes; a heads-up, not a lesson. Say plainly that it is a prototype and promise no dates or features. A student gets their competency snapshot (as in W2) and an instructions file that turns an AI notebook into a step-by-step guide; in that session they name an anchor, choose accelerators and a supporting critical core skill, add internship and capstone evidence, draft a competency statement and download a Competency Map report to discuss with their advisor. The evidence is fixed by course data; the choices belong to the student; the AI doesn't assign a role or recommend one. The thumbnail is the top of Alex's report (synthetic). Source: the im-build repository README (the student IM Build session).}
+\note{Part A. About two minutes; a heads-up, not a lesson. Say plainly that it is a prototype and promise no dates or features. A student gets their competency snapshot (as in W2) and an instructions file that turns an AI notebook into a step-by-step guide; in that session they name an anchor, choose accelerators and a supporting critical core skill, add internship and capstone evidence, draft a competency statement and download a Competency Map report to discuss with their advisor. The evidence is fixed by course data; the choices belong to the student; the AI doesn't assign a role or recommend one. The thumbnail of Alex's report is now in the Extras. Source: the im-build repository README (the student IM Build session).}
 \end{frame}
 
 % ---- 12. The debate: how it's graded (W06 plan; cross-checked with the W07 game plan) ----
@@ -664,22 +664,16 @@ Follow-ups:
 \begin{frame}
 \frametitle{Back to Week 1: Assessment and Curiosity}
 \begin{columns}[T]
-\begin{column}{0.6\textwidth}
+\begin{column}{0.52\textwidth}
 \textbf{Assessment-Based Learning and Its Critics}\par\smallskip
-{\small\setstretch{1}
-{\color{DarkGray}The good side: talent and hard work are rewarded, and people are ``better matched'' with their careers\par}\smallskip
-\textbf{Criticisms of meritocracy}
-\begin{itemize}\setlength{\itemsep}{1pt}
+\begin{itemize}
+\item Talent and hard work are rewarded, and people are ``better matched'' with their careers
 \item Accumulated advantage can make for unequal starting points
-\item The ``arms race'' for this advantage can create counterproductive behaviours
-\item It rests on the ``measurement of performance'', which differs from what people actually do in their careers
+\item Externally motivated; anxiety- and fear-driven
+\item A zero-sum game: if I do well, others are bumped down
 \end{itemize}
-\textbf{Assessment-based education}
-\begin{itemize}\setlength{\itemsep}{1pt}
-\item Externally motivated, anxiety-driven and zero-sum: if I do well, others are bumped down
-\end{itemize}\par}
 \end{column}
-\begin{column}{0.37\textwidth}
+\begin{column}{0.44\textwidth}
 \textbf{Curiosity-Based Learning}\par\smallskip
 \begin{itemize}
 \item ``The joy of learning''
@@ -689,10 +683,10 @@ Follow-ups:
 \end{itemize}
 \medskip
 \centering
-\oldincludegraphics[width=0.85\linewidth, height=0.2\textheight, keepaspectratio]{figures/curiosity-sticks.png}
+\oldincludegraphics[width=\linewidth, height=0.3\textheight, keepaspectratio]{figures/curiosity-sticks.png}
 \end{column}
 \end{columns}
-\note{Part C. About two minutes; a recap of W1's two frames (``Assessment-Based Learning and Its Critics'' and ``Curiosity-Based Learning''), in their own words. W1's four points on assessment-based education are folded into one line here; the fourth (the competition incites anxiety in students, parents and teachers) is left for the spoken version. The photo is the stick collection from W1: no one asked for it and no one graded it.}
+\note{Part C. About two minutes; a recap of W1's two frames (``Assessment-Based Learning and Its Critics'' and ``Curiosity-Based Learning''), under the same titles and in W1's words. Four of W1's lines on assessment are shown; say the rest aloud: the ``arms race'' for advantage can create counterproductive behaviours, it rests on the ``measurement of performance'', which differs from what people actually do in their careers, and the competition incites anxiety in students, parents and teachers. The photo is the stick collection from W1: no one asked for it and no one graded it.}
 \end{frame}
 
 % ---- 32. C5 Two truths can exist at the same time (BQ W7 slide 41 was an AI overview: rewritten here, not shown) ----
@@ -733,13 +727,13 @@ Follow-ups:
 \frametitle{Two Truths: Assessment and Curiosity}
 \centering
 \vfill
-\begin{tikzpicture}[t/.style={card, fill=gray!8, text width=13.4cm, align=left, inner sep=7pt, font=\Large}]
-  \node[t] (a) at (0,0) {Education assessments are necessary in some form. Sometimes, even anxiety is helpful. An ``assessment-driven mentality'' can guide national and organisational efficiency.};
+\begin{tikzpicture}[t/.style={card, fill=gray!8, text width=13.4cm, align=center, inner sep=7pt, font=\Large}]
+  \node[t] (a) at (0,0) {\textbf{Assessment}\\[1mm]Necessary in some form\\Drives national and organisational efficiency};
   \node[font=\LARGE\bfseries, text=partC, below=2mm of a] (and) {AND};
-  \node[t, below=2mm of and] {Curiosity and self-motivation can't be measured by exams. And they are a fundamental part of providing real value to an organisation and differentiating yourself in the job market.};
+  \node[t, below=2mm of and] {\textbf{Curiosity}\\[1mm]Can't be measured by exams\\Creates real value and sets you apart};
 \end{tikzpicture}
 \vfill
-\note{Part C. About two minutes. BQ W7 slide 43, spelled out in full. Both are true at once; neither cancels the other.}
+\note{Part C. About two minutes. The two statements are word for word W1's ``Two Truths at the Same Time''; now, with dialectical thinking behind them, spell them out (BQ W7 slide 43): education assessments are necessary in some form; sometimes, even anxiety is helpful; an ``assessment-driven mentality'' can guide national and organisational efficiency. AND curiosity and self-motivation can't be measured by exams, and they are a fundamental part of providing real value to an organisation and differentiating yourself in the job market. Both are true at once; neither cancels the other.}
 \end{frame}
 
 % ---- 35. C8 "Assessment-based" career activities (BQ W7 slide 45, word for word; British spelling) ----
@@ -796,6 +790,8 @@ Essentially, being a geek, or even dweeb, nerd or dork!}
 \item Ticking boxes and only acting when ``arrowed'' rarely creates value AI can't replace
 \item Become a nerd, do nerd things, build nerd habits in your job
 \end{itemize}
+\vfill
+{\normalsize\color{DarkGray}W1: curiosity becomes a craving to solve a problem. This is what that looks like in a career.\par}
 \note{Part C. About three minutes, in the instructor's voice. From BQ W13 slide 48 (``Develop the Skills and Reputation for Being a Nerd'') and the plan's narrative. TODO: W13 slide 48 said there is ``a 90\% chance'' your first job is something you won't be passionate about, with no source. Keep the number off the slide unless a source is found.}
 \end{frame}
 
@@ -830,14 +826,14 @@ Essentially, being a geek, or even dweeb, nerd or dork!}
 \frametitle{Becoming a Waste-Management Nerd}
 \centering
 \begin{tikzpicture}
-  \node[inner sep=0pt, anchor=north west] (a) at (0,0) {\oldincludegraphics[height=2.9cm]{figures/bq-world-toilet-day-1.jpg}};
-  \node[inner sep=0pt, anchor=north west] (b) at ([xshift=2mm]a.north east) {\oldincludegraphics[height=2.9cm]{figures/bq-world-toilet-day-3.jpg}};
-  \node[inner sep=0pt, anchor=north west] (c) at ([xshift=2mm]b.north east) {\oldincludegraphics[height=2.9cm]{figures/bq-world-toilet-day-2.jpg}};
+    \node[inner sep=0pt, anchor=north west] (b) at (0,0) {\oldincludegraphics[height=5.5cm]{figures/bq-world-toilet-day-3.jpg}};
+  \node[inner sep=0pt, anchor=north west] (a) at ([xshift=2mm]b.north east) {\oldincludegraphics[height=2.65cm]{figures/bq-world-toilet-day-1.jpg}};
+  \node[inner sep=0pt, anchor=south west] (c) at ([xshift=2mm]b.south east) {\oldincludegraphics[height=2.65cm]{figures/bq-world-toilet-day-2.jpg}};
 \end{tikzpicture}
-\par\bigskip
-{\Large\setstretch{1.1} Find yourself in waste or facilities management, and there's real value to create. Stay long enough and you might become the nerd.\par}
+\par\medskip
+{\large\setstretch{1.05} Find yourself in waste or facilities management, and there's real value to create. Stay long enough and you might become the nerd.\par}
 \srefnote{Images: UN-Water, World Toilet Day (19 November), and World Toilet Day events; via the instructor's COR3001 Big Questions deck}
-\note{Part C. About a minute. Left: the UN-Water World Toilet Day graphic (19 November). Middle: a World Toilet Day ``urgent run'' event. Right: a giant inflatable toilet outside UN headquarters. A whole world of people care deeply about toilets, and that is where the value is.}
+\note{Part C. About a minute. Left (large): a World Toilet Day ``urgent run'' event. Top right: the UN-Water World Toilet Day graphic (19 November). Bottom right: a giant inflatable toilet outside UN headquarters. A whole world of people care deeply about toilets, and that is where the value is.}
 \end{frame}
 
 % ---- 44. C17 Genuine curiosity (BQ W7 slide 52, word for word) ----
@@ -851,15 +847,32 @@ The concern you have for the ``risk'' of something is overcome by your self-moti
 \note{Part C. About a minute. BQ W7 slide 52, word for word.}
 \end{frame}
 
-% ---- 45. C18 Assessment-based thinking (BQ W7 slide 53, a reprise of W1) ----
+% ---- 45. C18 Crossing the threshold, again (BQ W7 slide 53's words with W01's threshold figure) ----
 % OPTIONAL: drop if Part C runs short of time.
 \begin{frame}
-\frametitle{Assessment-Based Thinking}
-\vfill
-\bigtext[\LARGE]{When you do ``well enough'' on an assessment, you cross a threshold.\\[8mm]
-But you are a commodity, lumped with all the others that crossed that threshold.}
-\vfill
-\note{Part C. About a minute; optional if time is short (a reprise of W1). BQ W7 slide 53, word for word. The slide also carried a quote attributed to Steve Jobs: ``I've never found in my whole life that you could convince someone who doesn't want to work hard to work hard.'' TODO: check the source before using it.}
+\frametitle{Crossing the Threshold, Again}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+{\Large\setstretch{1.15}
+When you do ``well enough'' on an assessment, you cross a threshold.\par
+\vspace{6mm}
+But you are a commodity, lumped with all the others that crossed that threshold.\par}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+% W01's ``Crossing the Threshold'' figure, copied unchanged from W01.tex
+\begin{tikzpicture}
+  \foreach \i in {0,...,6}{\personicon{\i*0.85}{1.35}{gray!60}}
+  \draw[RubineRed, line width=1.2pt, dashed] (-0.5,1.1) -- (5.6,1.1);
+  \node[anchor=north east, font=\small\bfseries, text=RubineRed] at (5.6,1.0) {``Well enough''};
+  \personicon{1.7}{-0.3}{gray!35}
+  \personicon{3.4}{0}{gray!35}
+  \draw[arrow] (1.7,0.45) -- (1.7,0.95);
+  \draw[arrow] (3.4,0.75) -- (3.4,0.98);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{Part C. About a minute; optional if time is short (a reprise of W1). A callback to W1's ``Crossing the Threshold'' frame: the same figure, now with BQ W7 slide 53's words, word for word. The slide also carried a quote attributed to Steve Jobs: ``I've never found in my whole life that you could convince someone who doesn't want to work hard to work hard.'' TODO: check the source before using it.}
 \end{frame}
 
 % ---- 46. C19 The dark side of assessment-based career motivation (BQ W7 slide 54; chart credited to smartwealth.sg) ----
@@ -914,13 +927,12 @@ Curiosity-driven skills, vision, decision-making and networking are most often w
   \node[l, fill=gray!20, minimum width=8.6cm] (con) at (0,0) {\textbf{Connection}: effective communication};
   \node[l, fill=gray!8, minimum width=6.6cm] (cur) at (0,1.15) {\textbf{Curiosity}: makes the connection solid};
   \node[l, fill=white, draw=partC, line width=1.2pt, minimum width=4.6cm] (tr) at (0,2.3) {\textbf{Trust}};
-  \foreach \n/\x/\y in {1/-5.9/2.3, 2/-5.9/1.15, 3/-5.9/0, 4/5.9/2.3, 5/5.9/1.15, 6/5.9/0}{
-    \node[font=\normalsize] at (\x,\y) {\dimicon{\n}};
-  }
+  \node[draw=partC, rounded corners=2pt, line width=0.6pt, fill=partC!6, inner sep=4pt, anchor=north, font=\normalsize] at (0,-0.75)
+    {{\small\color{DarkGray}All six hold up the trust:}\quad\dimicon{1}\quad\dimicon{2}\quad\dimicon{3}\quad\dimicon{4}\quad\dimicon{5}\quad\dimicon{6}};
 \end{tikzpicture}
-\par\bigskip
+\par\medskip
 {\large\setstretch{1.1} Effective communication is the foundation, and genuine curiosity makes the connection solid. With the other five dimensions behind you, people feel trust and comfort working with you.\par}
-\note{Part C. About two minutes. A new synthesis frame. Connection is the base, curiosity sits on it, and trust is what they hold up. The six dimensions sit around the stack: caring about the question (1), knowing the context (2), pushing back (3), answering for the work (4) and sharing the risk (5) are what make the trust (6) real.}
+\note{Part C. About two minutes. A new synthesis frame. Connection is the base, curiosity sits on it, and trust is what they hold up. The strip under the stack names all six dimensions: caring about the question (1), knowing the context (2), pushing back (3), answering for the work (4) and sharing the risk (5) are what make the trust (6) real.}
 \end{frame}
 
 % ---- 50. C23 Callbacks: judgment, friction and liability (BQ W13 slides 45, 47 and 49, condensed) ----
@@ -1064,7 +1076,7 @@ Follow-ups:
     \draw[DarkGray, line width=1pt] (2.7,-\i) -- (7.1,-\i);
     \fill[group] (2.7,-\i) circle (3.5pt);
     \fill[group!60] (7.1,-\i) circle (3.5pt);
-    \node[font=\small\bfseries, text=partC] at (4.9,-\i+0.3) {\i.\ \n};
+    \node[font=\small\bfseries, text=partC, anchor=south, inner sep=1pt] at (4.9,-\i+0.16) {\i.\ \n};
     \node[pe] at (2.5,-\i) {\l};
     \node[oe] at (7.3,-\i) {\r};
   }
@@ -1118,14 +1130,16 @@ Follow-ups:
 \begin{frame}
 \frametitle{Team Log 3}
 \lead{Individual, due before next week's class}
-\textbf{Suggested prompts:}
-\begin{itemize}\Large\setstretch{1.15}
+\vfill
+{\large\textbf{Suggested prompts:}\par}
+\begin{itemize}\LARGE\setstretch{1.3}
 \item What I did
 \item What AI did
 \item What I checked
 \end{itemize}
 \vfill
-{\small It feeds the peer-evaluation part of the debate grade\par}
+{\large It feeds the peer-evaluation part of the debate grade\par}
+\vfill
 \note{Part D, end of class. Team Log 3 is due before next week's class. The prompts are suggestions.}
 \end{frame}
 
@@ -1134,11 +1148,13 @@ Follow-ups:
 % ---- 62. Before the debate ----
 \begin{frame}
 \frametitle{Before the Debate}
-\begin{itemize}\Large\setstretch{1.2}
+\vfill
+\begin{itemize}\LARGE\setstretch{1.2}\setlength{\itemsep}{1.2em}
 \item The evidence pack is due before W7: task audit, verification log and source list, one per team
 \item Team Log 3 is due before next week's class
 \item The debate is next week
 \end{itemize}
+\vfill
 \note{By 11:30. The evidence pack (one per team: task audit, verification log, source list) is due before W7; the W07 game plan suggests the Tuesday before, 11:59pm, but the deadline is still to be set. Team Log 3 is due before next week's class. The debate is next week.}
 \end{frame}
 
@@ -1186,6 +1202,15 @@ Follow-ups:
 \frametitle{Trust That's Earned}
 \textTBA{Frame content}
 \note{Dropped from W6 Part C (W06 plan). Stub.}
+\end{frame}
+
+% ---- Extra: Alex's advisor report thumbnail (moved off frame 11; IM Build demo, synthetic) ----
+\begin{frame}
+\frametitle{Alex Tan's Advisor Report (Top)}
+\centering
+{\setlength{\fboxsep}{0pt}\fbox{\oldincludegraphics[width=\linewidth, height=0.78\textheight, keepaspectratio]{figures/alex-advisor-report.png}}}\par
+\alexsrc
+\note{The top of Alex's IM Build advisor report (synthetic): header, course evidence snapshot and IM architecture. Moved off frame 11 because the thumbnail was too small to read.}
 \end{frame}
 
 \fi

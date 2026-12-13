@@ -40,7 +40,7 @@ pdftitle={INTS101 Methods Across Majors -- Week 5: Words and Meaning: Qualitativ
     minimum height=0.45cm}
 }
 % Lead line under a frame title: \lead{<text>}
-\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% \lead is defined in ints101.sty.
 % The W1 question, boxed: \heatquestion (as W03 and W04)
 \newcommand{\heatquestion}{\begin{tikzpicture}
   \node[card, text width=12cm, font=\normalsize\bfseries, fill=gray!12]
@@ -128,16 +128,26 @@ What I would like to cover today (times approximate):
 \note{Part A, 9:00--9:20. About two minutes. Team Log 2 is due before next week's class. Sides are drawn at random in today's studio. The debate is in two weeks (W7).}
 \end{frame}
 
-% ---- 5. Remember Alex Tan? (refresher of the W2 competency-mapping report; IM Build demo, synthetic) ----
+% ---- 5. Remember Alex Tan? (refresher of the W2 competency-mapping report; IM Build demo, synthetic; radar cropped from the W2 screenshot, score list dropped) ----
 \begin{frame}
 \frametitle{Remember Alex Tan?}
 \centering
 \oldincludegraphics[width=0.92\textwidth]{figures/alex-snapshot-header.png}\par
 \medskip
-\oldincludegraphics[width=0.92\textwidth]{figures/alex-radar-scores.png}\par
-\vfill
-{\Large In W2 you read your own snapshot the same way.\par}
-\vfill
+\begin{columns}[c]
+\begin{column}{0.58\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.66\textheight, keepaspectratio]{figures/alex-radar-crop.png}
+\end{column}
+\begin{column}{0.4\textwidth}
+\raggedright\large
+\textbf{Strongest:}\\ Data \& Analytics (9)\\ Sustainability \& ESG (8)\par
+\medskip
+\textbf{Thinnest:}\\ Marketing \& Communications (4)\\ People, Policy \& Organisation (5)\par
+\bigskip
+In W2 you read your own snapshot the same way.\par
+\end{column}
+\end{columns}
 \alexsrc
 \note{Part A. About a minute. A refresher of the W2 competency-mapping report. Alex Tan is fully synthetic, from the IM Build demo; he is finishing Year 2. Strongest: Data \& Analytics (9) and Sustainability \& ESG (8). Thinnest: Marketing \& Communications (4) and People, Policy \& Organisation (5). Ask students to have their own snapshot open.}
 \end{frame}
@@ -185,7 +195,7 @@ What I would like to cover today (times approximate):
 \midrule
 Competency & Something you can do that someone else can see evidence of \\
 Area and pillar & The seven areas and four pillars from your W2 snapshot \\
-Competency map & Your snapshot read as a picture: which areas your evidence covers, and how strongly compared with your peers \\
+Competency map & Your snapshot (W2) read as a picture: your competency mix, which areas your evidence covers, and how strongly compared with your peers \\
 Anchor & The domain you want to be known for \\
 Accelerator & The skill set that makes you valuable in that domain \\
 Gap & An area your direction needs where your evidence is still thin \\
@@ -1054,14 +1064,16 @@ Follow-ups:
 \begin{frame}
 \frametitle{Sides}
 \lead{Proposition and Opposition, drawn at random: the one fixed thing today}
-\textbf{Then, if it helps, a first strategy sketch on your side:}
-\begin{enumerate}\setstretch{1.15}
+\vfill
+{\large\textbf{Then, if it helps, a first strategy sketch on your side:}\par}
+\begin{enumerate}\large\setstretch{1.3}
 \item The tasks your case could turn on
 \item The dimensions that favour you
 \item The other side's strongest point (from the W4 camps)
 \end{enumerate}
 \vfill
-{\small Both sides keep building the shared evidence base\par}
+{\large Both sides keep building the shared evidence base\par}
+\vfill
 \note{Part D. Draw Proposition and Opposition at random for each team: this is the one fixed step today. The strategy sketch is a suggestion; teams choose how far to take it before W6.}
 \end{frame}
 
@@ -1069,15 +1081,17 @@ Follow-ups:
 \begin{frame}
 \frametitle{Team Log 2}
 \lead{Individual, due before next week's class}
-\textbf{Suggested prompts:}
-\begin{itemize}\setstretch{1.15}
+\vfill
+{\large\textbf{Suggested prompts:}\par}
+\begin{itemize}\large\setstretch{1.3}
 \item What I did
 \item What AI did
 \item What I checked
 \item If your team kept one, attach the verification log
 \end{itemize}
 \vfill
-{\small It feeds the peer-evaluation part of the debate grade\par}
+{\large It feeds the peer-evaluation part of the debate grade\par}
+\vfill
 \note{Part D, end of class. Team Log 2 is due before next week's class. The prompts are suggestions; teams and students choose how to use them. The verification log is optional: attach it only if the team kept one.}
 \end{frame}
 
@@ -1086,13 +1100,15 @@ Follow-ups:
 % ---- 55. Before next week ----
 \begin{frame}
 \frametitle{Before Next Week}
-\begin{itemize}\setstretch{1.15}
-\item Team Log 2 is due before next week's class
-\item The verification log is optional
-\item W6 required preparation: \textTBA{W6 preparation}
-\item Bring one or two comments on each
+\vfill
+\begin{itemize}\large\setstretch{1.3}
+\item Team Log 2 is due before next week's class; the verification log is optional
+\item \textbf{Read:} The Economist, ``Fraudulent scientific papers are booming'' (Science \& technology, 6 August 2025; PDF on eLearn)\sref{Economist2025Fraud}
+\item \textbf{Watch:} ``Everything Is a Remix Part 4: Artificial Creativity'' (Kirby Ferguson)\sref{Ferguson2023}
+\item Bring one or two comments or questions on each
 \end{itemize}
-\note{By 11:30. Team Log 2 is due before next week's class; attaching the team's verification log is optional. W6's reading and video to add from the W6 lesson plan once settled.}
+\vfill
+\note{By 11:30. Team Log 2 is due before next week's class; attaching the team's verification log is optional. W6 preparation: read The Economist, ``Fraudulent scientific papers are booming'' (Science \& technology, 6 August 2025; the PDF is on eLearn), and watch Kirby Ferguson's ``Everything Is a Remix Part 4: Artificial Creativity''. Students bring one or two comments or questions on each.}
 \end{frame}
 
 % ---- 56. Sources ----

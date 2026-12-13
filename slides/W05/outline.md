@@ -13,10 +13,10 @@ Run sheet: A 9:00–9:20; B 9:20–10:00 (after polish round 1, Part A takes abo
 
 3. Divider A
 4. Where We Are (2 min)
-5. Remember Alex Tan? (~1 min; W2 snapshot header and radar, IM Build demo, synthetic; "In W2 you read your own snapshot the same way.")
+5. Remember Alex Tan? (~1 min; W2 snapshot header; radar cropped to `alex-radar-crop.png` at about 58% width, score list dropped; strongest and thinnest two areas with scores beside it; IM Build demo, synthetic; "In W2 you read your own snapshot the same way.")
 6. What Your Competency Map Can Do for You (~1 min; three cards: plan, today; position, next week; generate research ideas, below and in your proposal)
 7. Two Uses of Your Competency Map (~1 min; trimmed: the closing "two jobs" line dropped)
-8. Key Terms (~3 min; table, term | plain definition)
+8. Key Terms (~3 min; table, term | plain definition; competency map: "your snapshot (W2) read as a picture: your competency mix, ...")
 9. Planning Backwards From a Direction (~3 min; three-step TikZ loop)
 10. Alex Tan's Plan: From Map to Moves (~3 min; table from the IM Build advisor report: anchor, primary and secondary accelerator × courses, internship, capstone deliverable; internship and capstone shown as planned)
 11. Alex's Gaps and Next Moves (~2 min; thinnest areas, two of his advisor questions, question to the room)
@@ -75,12 +75,12 @@ Everything is a suggestion teams pick from, except the random draw of sides. No 
 50. Verify What AI Found (suggestions; verification-log columns as an optional template)
 51. Check a Published Estimate (suggestions)
 52. Suggested: A Task Audit (retitled; SkillsFuture description and job postings as one way to find the tasks; columns as an optional template)
-53. Sides (the random draw is the one fixed thing; the strategy sketch is a suggestion)
-54. Team Log 2 (due before next week's class; suggested prompts; the verification log attached only if the team kept one)
+53. Sides (the random draw is the one fixed thing; the strategy sketch is a suggestion; body \large)
+54. Team Log 2 (due before next week's class; suggested prompts; the verification log attached only if the team kept one; body \large)
 
 ## Close
 
-55. Before Next Week (Team Log 2 due before next week's class; the verification log is optional)
+55. Before Next Week (Team Log 2 due before next week's class; the verification log is optional; W6 preparation: read The Economist, "Fraudulent scientific papers are booming" (6 August 2025, PDF on eLearn), `Economist2025Fraud`, and watch "Everything Is a Remix Part 4: Artificial Creativity" (Kirby Ferguson), `Ferguson2023`, one or two comments or questions on each; body \large)
 56. Sources
 57. Questions
 

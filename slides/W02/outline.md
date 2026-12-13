@@ -39,7 +39,7 @@ Taught, about 25 minutes, no in-class activity. Screenshots of Alex Tan's snapsh
 12. Alex's Competency Scores: `alex-radar-scores.png`; score = competencies per course ÷ the rate reached by the top 10% of the cohort × 10; Data & Analytics: 12 ÷ 19 = 0.632; 0.632 ÷ 0.720 × 10 ≈ 8.77 → 9; "Scores compare you with peers; they are not grades."
 13. How Alex's Scores Are Calculated (the plan's 9b, moved in from the backup frame): `alex-score-table.png`, the full score table area by area, so students can trace the worked example to every row before they read their own snapshot in Part D.
 14. Alex's Evidence Profile: `alex-pillar-bar.png`; strongest Data & Analytics (9), Sustainability & ESG (8); thinnest People, Policy & Organisation (5), Marketing & Communications (4); pillar shares 33 / 33 / 18 / 16%.
-15. Why It Matters, Year by Year (two boxes, left to right): Years 2–3, plan your competency mix (the courses, internships and capstone or thesis that fill it out); Years 3–4, use it to position yourself for work (job descriptions, STAR stories and proof clauses, coming in W4–6 and W10).
+15. Why It Matters, Year by Year (two boxes, left to right): Years 2–3, plan your competency mix (the courses, internships and capstone or thesis that fill it out); Years 3–4, use it to position yourself for work (job descriptions, STAR stories and proof clauses, coming in W5–6). Closing line: "Read as a picture, your mix becomes your competency map (W5–6)".
 16. Your Own Snapshot: each of you has your INTS101 competency snapshot on eLearn, released before class (your courses, their competencies, scores compared with this class, your evidence profile); you'll open it in Part D today.
 
 The earlier Part A frames ("Your Courses as Evidence": Where We Are, What Question Are You Pursuing?, The Competency Snapshot, From Course Titles to Industry Language) and the older "How Disciplines Know" stubs are in the Extras block at the end of `W02.tex`, unprinted (`\iffalse`).
@@ -74,13 +74,13 @@ About 55 minutes, 10:05–11:00, following the W02 plan's Part C storyboard. The
 
 36. C1 Divider C, bridge line: "How does Singapore's heat affect the people who live here? And how much of the answer can AI see?"
 37. C2 Six Dimensions (1 min): wheel, Dim 2 highlighted; all six weigh the same.
-38. C3 The Climate Question (2 min): the W1 question in a box; a five-step ladder (global → regional → city → group → individual) with the arrow "the closer to people, the less AI can see".
-39. C4 Global (2 min): very well studied (temperature records, climate models, international assessment reports); a huge written record. Gauge: high. Image placeholder (`\textTBA`): the globe, or a world temperature map.
-40. C5 Regional: Southeast Asia (2 min): projections refined for the region and its monsoon; still published, but thinner and more in reports than on the open web. Gauge: medium-high. Image placeholder: a map of Southeast Asia and the monsoon.
-41. C6 City: Singapore (2 min): the urban heat island, HDB flats, air-con habits, shade and cool; cultural, social and tacit, specific to Singapore. Gauge: medium. Image placeholder: an HDB estate, a hawker centre or an urban heat map of Singapore.
-42. C7 Group: A Specific Group of Outdoor Workers (2 min): the general topic is in the literature, a specific group is not; where AI starts to go blind. Gauge: low. Image placeholder: outdoor workers in the sun.
-43. C8 Individual (2 min): one person's heat in time and place; no dataset has this. Gauge: near zero. Image placeholder: one person's day, a clock and a street.
-44. C9 Scales of Context: The Climate Question (2 min): the summary diagram, five scales, "more written down" to "less written down". Line: "Where AI goes blind is where your own evidence counts most."
+38. C3 The Climate Question (2 min): the W1 question in a box; a five-step ladder (global → regional → city → group → individual) with a downward arrow running beside the ladder and the line "the closer to people, the less AI can see" set below its left end, clear of the arrow.
+39. C4 Global (2 min): very well studied (temperature records, climate models, international assessment reports); a huge written record. Gauge: high. Photo: `scale-global-globe.jpg` (Mikhail Nilov / Pexels).
+40. C5 Regional: Southeast Asia (2 min): projections refined for the region and its monsoon; still published, but thinner and more in reports than on the open web. Gauge: medium-high. Photo: `scale-regional-monsoon-rain.jpg` (Md Nadim Mahmud / Pexels).
+41. C6 City: Singapore (2 min): the urban heat island, HDB flats, air-con habits, shade and cool; cultural, social and tacit, specific to Singapore. Gauge: medium. Photo: `scale-city-singapore.jpg` (RealCereal / Pexels).
+42. C7 Group: A Specific Group of Outdoor Workers (2 min): the general topic is in the literature, a specific group is not; where AI starts to go blind. Gauge: low. Photo: `scale-group-outdoor-workers.jpg` (Komet Flicker / Pexels).
+43. C8 Individual (2 min): one person's heat in time and place; no dataset has this. Gauge: near zero. Photo: `scale-individual-surveyor.jpg` (Farah Sayyed / Pexels).
+44. C9 Scales of Context: The Climate Question (2 min): the summary diagram, five scales, each with a thumbnail of its photo, "more written down" to "less written down"; the five photo credits in the footline. Line: "Where AI goes blind is where your own evidence counts most."
 45. C10 Dim 2 Questions (2 min): the six questions, now asked about the climate question.
 46. C11 What AI Learned From, and What It Didn't (3 min): in broad terms only.
 47. C12 Running Out of Internet (3 min): `econ-w02-headline.png` beside a four-bullet outline in our own words (AI's leap came from mining the internet; appetite for text outgrowing the supply, the "data wall"; better-chosen data and paid licences; human feedback and synthetic data). `\sref{Economist2024Data}`.
@@ -105,6 +105,6 @@ The old "Proposal Step 2: Challenge Statement" divider and frame are in the Extr
 
 ## Close (frames 57–59)
 
-57. Before Next Week (one block): Proposal Step 2 due before W3 on eLearn; the W3 preparation: *Prediction Machines* ch. 7–8 (presented in class); The Economist, "Does AI stop children from learning?" (discussed in Part C); the two friction clips (discussed in Part C); comments on each.
+57. Before Next Week (one block, `\large`): Proposal Step 2 due before W3 on eLearn; the W3 preparation: *Prediction Machines* ch. 7–8; The Economist, "AI is swallowing maths. Is economics next?" (Finance & economics, 19 November 2026; discussed in Part C); the IBM Technology video, "Why AI Makes the Humanities More Important Than Ever" (discussed in Part C); comments on each. The two friction clips are played in W3's class, so they are not preparation.
 58. Sources.
 59. Questions or Comments?

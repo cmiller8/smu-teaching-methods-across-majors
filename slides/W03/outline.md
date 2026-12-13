@@ -1,105 +1,112 @@
-# W03 Outline: What You Bring
+# W03 Outline: Research Cultures and Human Judgment
 
-Week 3 · Thursday 28 January 2027 · SOSS/CIS Classroom 3-2. Theme: "What You Bring: Competencies, Research Cultures and Human Judgment". 63 frames.
+Week 3 · Thursday 28 January 2027 · SOSS/CIS Classroom 3-2. Theme: "Research Cultures and Human Judgment". 59 frames, plus 10 in an unprinted Extras block.
 
-Sources: `background-work/plans/W03_lesson_plan.md` (snapshot 12 December 2026), `course/weeks/W03/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/dimensions.md`, `course/references.bib`, the CIS guides (2026; cited by name, paraphrased). Part B is adapted from the instructor's INTS701 Studying Cities Week 5 lecture ("Research Culture and Context", 17 September 2026), slides S013–S032, with the original images in their original positions (`\origimage`, `\origtext`, `\origbox`; positions from the .pptx). S014–S017 were screenshots of an AI chatbot's answer; their text is typeset, with a footline note. Citations appear only in the footline.
+Sources: `background-work/plans/W03_lesson_plan.md` (snapshot 12 December 2026), `course/weeks/W03/README.md`, `course/outline/INTS101_Course_Outline.tex`, `course/dimensions.md`, `course/references.bib`, the CIS guides (2026; cited by name, paraphrased). Part B is adapted from the instructor's INTS701 Studying Cities Week 5 lecture ("Research Culture and Context", 17 September 2026), slides S013–S032, with the original images in their original positions (`\origimage`, `\origtext`, `\origbox`; positions from the .pptx). S014–S017 were screenshots of an AI chatbot's answer; their text is now ordinary slide content (no chat framing; a LaTeX comment records the origin). Citations appear only in the footline.
 
-Preparation: read *Prediction Machines* ch. 7–8 and The Economist, "Does AI stop children from learning?" (Graphic detail, 18 August 2026; PDF on eLearn), and watch the two friction clips, with one or two comments on each. No Part B item.
+Preparation: read *Prediction Machines* ch. 7–8 and The Economist, "AI is swallowing maths. Is economics next?" (Finance & economics, Free Exchange, 19 November 2026; PDF on eLearn), and watch IBM Technology, "Why AI Makes the Humanities More Important Than Ever" (YouTube, about 14 min), with one or two comments on each. No Part B item. The two friction clips are played in class, not set as preparation.
 
 ## Timing (Run Sheet)
 
 | Block | Frames | Time |
 | --- | --- | --- |
 | Front | 1–2 | before 9:00 |
-| Part A: Two Questions, Two Proposals | 3–9 | 9:00–9:20, 20 min (taught; no in-class activity) |
-| Part B: Research Cultures (2) | 10–38 (lecture; no set discussion) | 9:20–10:05, up to 45 min |
-| Break | 39 | 10:05–10:15 |
-| Part C: Prediction vs Judgment | 40–54: instruction 41–52 (about 20 min); discussion 1, the clips, 53 (about 10 min); discussion 2, the Economist piece, 54 (about 15 min); Part C ends on 54 | 10:15–11:00, 45 min |
-| Part D: Draft Research Question and Teams | 55–60 | 11:00–11:30, 30 min (alone 8, trio pushback 17, teams 5) |
-| Close | 61–63 | by 11:30 |
+| Part A: The Final Proposal and the Debate | 3–12 | 9:00–9:20, 20 min (taught; no in-class activity) |
+| Part B: Research Culture in Context | 13–39 (lecture; no set discussion) | 9:20–10:05, up to 45 min |
+| Break | 40 | 10:05–10:15 |
+| Part C: Prediction vs Judgment | 41–53: the clips 43 (about 5 min); instruction 42 and 44–48 (about 15 min); the Economist piece and its discussion 49–50 (about 10 min); the IBM video and its discussion 51–52 (about 10 min); AI Ideas Converge 53, optional, if time allows | 10:15–11:00, 45 min |
+| Part D: Draft Research Question | 54–56 | 11:00–11:30, 30 min (students run their own time) |
+| Close | 57–59 | by 11:30 |
 
 ## Front
 
 1. Cover.
-2. Agenda: already done (*Prediction Machines* ch. 7–8, the Economist piece and the two clips, with comments); A Two Questions, Two Proposals – 20; B Research Cultures (2): How Fields Study Heat in Cities – up to 45; Break – 10; C Prediction vs Judgment – 45; D Draft Research Question and Your Debate Teams – 30.
+2. Agenda: already done (*Prediction Machines* ch. 7–8, "AI is swallowing maths. Is economics next?" and the IBM video, with comments); A The Final Proposal and the Debate – 20; B Research Culture in Context – up to 45; Break – 10; C Prediction vs Judgment – 45; D Draft Research Question – 30.
 
-## Part A: Two Questions, Two Proposals (frames 3–9)
+## Part A: The Final Proposal and the Debate (frames 3–12)
 
 3. Divider A.
-4. Where We Are: W2–W4 strip (Proposal Step 2 "Your competency mix and where it points", Proposal Step 3 "Draft research question", Team Log 1 "Group studios start with your team"); Proposal Step 3 due before W4; debate teams at the end of class. TODO: one line of Proposal Step 2 patterns (no names).
-5. Two Tracks, Two Questions: the two organising questions (introduced in W2's Part A); built on disciplines / competencies; senior thesis / capstone. `\srefnote` to the CIS advising guide (2026), paraphrased.
+4. Where We Are: W2–W4 strip (Proposal Step 2 "Your competency mix and where it points", Proposal Step 3 "Draft research question", Team Log 1 "Group studios start with your team"); Proposal Step 3 due before W4; "Teams are posted on eLearn before W4". TODO: one line of Proposal Step 2 patterns (no names).
+5. The Research Track and the Professional Track: the two organising questions (introduced in W2's Part A); built on disciplines / competencies; senior thesis / capstone. `\srefnote` to the CIS advising guide (2026), paraphrased.
 6. The Senior Thesis Proposal: fields and word limits (150 / 500 / 500 / research plan table); the INTS101 proposal uses the same fields plus the AI-use statement (about 150 words; required, not counted, not scored).
-7. The Capstone Proposal: fields and word limits (250 / 150 / 500); the optional one-page competency map appendix.
-8. The Job-Description Exercise (IM Build): 1–2 sectors → 3–5 real postings → analysed in W4; save the postings before W4.
-9. Anchor Plus Accelerator: domain + skill set, set in a sector, a role and an industry problem. Alex Tan's version (the synthetic student from W2), paraphrased from the IM Build demo's advisor report (`im-build/examples/student-demo/04_im-build_advisor-report.html`): anchor, sustainable finance; primary accelerator, Data & Analytics; secondary accelerator, Sustainability & ESG (his two strongest areas in the W2 snapshot, 9 and 8). The note adds the report's target sector and industry problem. `\srefnote` to the CIS advising guide and the IM Build demo (synthetic data).
+7. Inside a Senior Thesis Proposal (new). Lead: "The target for everything you write this term: what each part has to do". Abstract: states your question and why it matters, and broadly how you would answer it. Motivation: the problem, what is already known and the gap that led to your question, with your hypotheses. Methodology: what data, from whom or what, how you will analyse it and why; any IRB approval. Research plan: the milestones. Paraphrased from the CIS Senior Thesis Guide (2026).
+8. The Capstone Proposal: fields and word limits (250 / 150 / 500); the optional one-page competency map appendix.
+9. Inside a Capstone Proposal (new). Lead: "The other target: what a capstone proposal has to show". The partner and the problem; the deliverable (with challenges, evaluation and a timeline); competencies and evidence (a deliverable a professional in the sector would find credible). Paraphrased from the CIS Capstone Project Guide and the Professional Track Competencies Advising Guide (2026).
+10. This Is Practice (new): the INTS101 proposal copies the real formats so you can practise them; your best guess today, not a commitment; nobody holds you to it in Years 3–4 (topic, track and partner can all change; you never have to reuse it). Path: Proposal Step 1 (W1) → Steps 2 (W2), 3 (W3), 4 (W9), 5 (W10) → Step 6 (W11) → the proposal.
+11. The Group Debate (new; takes over the old "Debate Template and Seed Roles" frame): "How much will AI change the work of a [job role] by 2035?", with the formal motion underneath ("This house believes that by 2035, AI will change the work of a [job role] in Singapore beyond recognition"); teams of 8 debate 4 v 4, one team of 6 debates 3 v 3; sides drawn at random in W5; the debate in W7, 30% of the grade; seed roles (TODO, `\textTBA`).
+12. The Road to the Debate (new): timeline W4 (choose the job role, plan the task audit; Team Log 1) → W5 (verify the evidence, finish the audit, sides drawn; Team Log 2) → W6 (build both sides, rehearse; Team Log 3) → W7 the debate. "Teams are posted on eLearn before W4." Checked against the W07 group debate game plan.
 
-## Part B: Research Cultures (2): How Fields Study Heat in Cities (frames 10–38)
+## Part B: Research Culture in Context (frames 13–39)
 
-10. Divider B.
-11. But First: A Disclaimer (S013).
-12. Why Do I Call These "Cultures"? (S014; chatbot answer, typeset; the question bubble top right). The answer opens with "Great question": a sycophancy cue for Part C.
-13. What Culture Includes (S015; chatbot answer; `\sref{Geertz1973}`).
-14. What Culture Is Not (S016; chatbot answer).
-15. Cultural Misunderstandings and Discomfort (S017; chatbot answer).
-16. Academic Cultural Elements (S018): twelve questions.
-17. Academic Cultural Elements: Dissemination (S019). `%% OPTIONAL`. Two typos fixed ("How do books…", "How do translational activities…").
-18. Categories of Academic Fields (S020; same layout as W02 frame 20).
-19. Narrowing the Context: From Cities to Heat (new): last week / this week; the four families with their researchers; the W1 question in a box.
-20. Physical Systems (S021).
-21. Built Environment Engineering: Me (S022): portrait and SciVal wheel.
-22. Built Environment Engineering: Me (S023): Building Data Genome 2, Great Energy Predictor III, Cozie (image height capped).
-23. Research Design in Physical Systems (new).
-24. Natural World (S024). "reduce the impact with have on it" is verbatim (a typo in the original).
-25. Climate Change and Urban Climate: Winston Chow (S025).
-26. IPCC Working Group II Co-Chair (S026).
-27. Research Design in the Natural World (new).
-28. Human Health (S027).
-29. Physiology and Heat Stress: Jason Lee (S028).
-30. Physiology and Heat Stress: Jason Lee (S029): Project HeatSafe (image height capped).
-31. Research Design in Human Health (new).
-32. Human Behaviour (S030).
-33. Environmental History: Fiona Williamson (S031).
-34. Environmental History: Fiona Williamson (S032): *Imperial Weather* cover (image height capped).
-35. Research Design in Human Behaviour (new).
-36. One Question, Four Cultures (new): the W1 question; family, what they would ask, design, data.
-37. Which Culture Is Yours? `%% OPTIONAL`: a question to the room (no pair work).
-38. Practical Tools. `%% OPTIONAL`: a survey platform (TODO: which one SMU licenses, `\textTBA`); a reference manager (e.g. Zotero).
+13. Divider B.
+14. But First: A Disclaimer (S013).
+15. What Is a Culture? (S014's text as ordinary content): the shared way a group makes sense of the world; the working definition (shared values, beliefs, norms, practices, symbols and habits; how a group thinks, behaves and relates); "It's the unwritten operating system of a group."
+16. What Culture Includes (S015): six layers; Geertz's "webs of significance" (`\sref{Geertz1973}`).
+17. What Culture Is Not (S016).
+18. Cultural Misunderstandings and Discomfort (S017).
+19. Academic Cultural Elements (S018): twelve questions.
+20. Academic Cultural Elements: Dissemination (S019). `%% OPTIONAL`. Text block moved up so "What am I missing?" fits, at the deck's normal size.
+21. Categories of Academic Fields (S020; same layout as W02's frame).
+22. Narrowing the Context: From Cities to Heat (new): last week / this week; the four families with their researchers; the W1 question in a box.
+23. Physical Systems (S021).
+24. Built Environment Engineering: Me (S022): portrait and SciVal wheel.
+25. Built Environment Engineering: Me (S023): the three screenshots (Building Data Genome 2, Great Energy Predictor III, Cozie) are replaced by one large placeholder, `\textTBA{Project Cozie workflow diagram, supplied by instructor}`, with a commented `\includegraphics{figures/cozie-workflow.png}`; footline "Diagram: Project Cozie workflow, supplied by the instructor". The old image files stay in `figures/`.
+26. Research Design in Physical Systems (new).
+27. Natural World (S024). "reduce the impact with have on it" is verbatim (a typo in the original).
+28. Climate Change and Urban Climate: Winston Chow (S025).
+29. IPCC Working Group II Co-Chair (S026).
+30. Research Design in the Natural World (new).
+31. Human Health (S027).
+32. Physiology and Heat Stress: Jason Lee (S028).
+33. Physiology and Heat Stress: Jason Lee (S029): Project HeatSafe (image height capped).
+34. Research Design in Human Health (new).
+35. Human Behaviour (S030).
+36. Environmental History: Fiona Williamson (S031).
+37. Environmental History: Fiona Williamson (S032): *Imperial Weather* cover (image height capped).
+38. Research Design in Human Behaviour (new).
+39. Studying Singapore's Heat: Four Research Designs (new): the W1 question; family, what they would ask, design, data.
 
-The four design frames use one macro, `\designframe`, with the same five rows: Typical Question, Typical Designs, Who or What Is Sampled, What Makes a Good Measure, Example From This Lecture (text from the plan's table). The example row says only what the slides show, not how each researcher designs their studies.
+The four design frames use one macro, `\designframe`, with the same five rows: Typical Question, Typical Designs, Who or What Is Sampled, What Makes a Good Measure, Example From This Lecture (text from the plan's table). A clean layout: no top strip (the "typical study" line and the field legend are gone) and no table rules. The example row says only what the slides show, not how each researcher designs their studies.
 
-## Break (frame 39)
+## Break (frame 40)
 
-## Part C: Prediction vs Judgment (frames 40–55)
+## Part C: Prediction vs Judgment (frames 41–53)
 
-40. Divider C, bridge line: "Every research culture makes its design decisions differently. AI can predict, but you decide."
-41. Six Dimensions: wheel, Dim 3 highlighted; all six weigh the same.
-42. The Anatomy of a Decision: TikZ, input and training data → prediction → judgment → action → outcome, feedback data looping back; `\sref{Agrawal2018}`. TODO: check the terms against ch. 7.
-43. Cheap Prediction, Valuable Judgment: three lines from the instructor's COR3001 Big Questions W13 slides.
-44. Taking the Human Out of the Loop: self-driving cars (ch. 9 and 11), with a driver vs fully automated. TODO: check against the book.
-45. Who Decides When Prediction Is Cheap: decision rights move inside the organisation; `\sref{Agrawal2022}`.
-46. Pushing Forward, Pushing Back: the first line of COR3001 W13 S047, then advocating and challenging; momentum vs friction. TODO: the full S047 text.
-47. AI Agrees With You: sycophancy; the two clips (links only, no stills); `\sref{NoRules2025,JimAI2025,Sharma2024}`.
-48. When AI Saves You the Struggle: the required Economist piece; `\sref{Economist2026Children}`. TODO: chart and one-line argument from the PDF (`\visual`, `\textTBA`).
-49. AI Ideas Converge: Doshi & Hauser; Lee et al.; "Your trio is the friction AI won't give you."
-50. Epistemia: When Plausible Feels Like Knowing (preprint; `\sref{Quattrociocchi2025}`); the live example from frame 12.
-51. Seven Fault Lines: a human vs a language model (table, after the paper's pipeline figure).
-52. Dim 3 Questions: the seven questions from the plan, with the scale.
-53. Discussion (the clips): prompt and follow-up from the plan.
-54. Discussion (the Economist piece): prompt and follow-ups from the plan, with the optional epistemia question.
+41. Divider C, bridge line: "Every research culture makes its design decisions differently. AI can predict, but you decide." Kept with the next frame, which isn't a duplicate.
+42. Six Dimensions: wheel, Dim 3 highlighted; all six weigh the same.
+43. Two Clips: When AI Just Agrees: the two supplied screenshots side by side, each with its title, channel and link underneath ("When Your AI Is as Dumb as You Are", No Rules Film School, YouTube Short; "'French Fries Into Salad?' South Park Nails AI Sycophancy", Jim the AI Whisperer, YouTube). Played in class as comic relief; no set discussion frame; `\sref{Sharma2024}` in the footline.
+44. Prediction Machines: the cover of the updated and expanded edition (`figures/prediction-machines-cover.jpg`, 493 × 741 px; a 0.45-width column, capped at 0.75\textheight); Agrawal, Gans & Goldfarb (2018; updated 2022); AI is a prediction technology, so as prediction gets cheap, judgment becomes more valuable; ch. 7–8 required.
+45. The Anatomy of a Decision: TikZ, input and training data → prediction → judgment → action → outcome, feedback data looping back; `\sref{Agrawal2018}`. TODO: check the terms against ch. 7.
+46. Cheap Prediction, Valuable Judgment: three lines from the instructor's COR3001 Big Questions W13 slides.
+47. Pushing Forward, Pushing Back: the first line of COR3001 W13 S047, then advocating and challenging; momentum vs friction. TODO: the full S047 text.
+48. Dim 3 Questions: the seven questions with the scale; the wrap-up of the instruction.
+49. AI Is Swallowing Maths (the required Economist reading): headline crop from page 1 of the PDF (`figures/econ-w03-headline.png`); a TikZ visual of the two error checks, labelled "not directly comparable" (1,000 AI-written APE papers checked by an AI verifier: none error-free, 842 with a severe error; 100 papers accepted at top-five journals, reviewed by AI and a human with Refine: about 1 in 10 with a grave error); four key points in our own words (about 1 in 4 NBER working papers in July with AI-assisted writing; AI makes checking cheap, but people still find the flaws and supply the ideas; robustness checks about 50 for a human author vs 7,000 for an AI agent; AI as a co-author). Every number checked against the PDF. `\sref{Economist2026Maths}`.
+50. Discussion: AI Is Swallowing Maths: "If AI can check research faster than any referee, which part of research is still judgment, and whose?" Follow-ups: maths (answers that can be checked) or economics (arguments people weigh)?; the two *Prediction Machines* follow-ups from the plan.
+51. Why AI Makes the Humanities More Important Than Ever (the required video): the whole screenshot (`figures/ibm-humanities-video.png`), the link and four key points; `\sref{IBM2026Humanities}`.
+52. Discussion: Judgment and the Humanities: the four questions applied to today's research question; three follow-ups from the plan.
+53. AI Ideas Converge (optional): `%% OPTIONAL`, with an "(optional)" tag in the frame title; Doshi & Hauser; Lee et al.; "Your trio is the friction AI won't give you." Only if time allows.
 
-Part C ends on the Economist discussion (54).
+Moved out of Part C: Discussion: The Two Clips and Taking the Human Out of the Loop (to Extras, December 2026); Who Decides When Prediction Is Cheap (to Extras); Epistemia and Seven Fault Lines (to W04 Part C, `slides/W04/W04-epistemia-frames.tex`). Retired: the old clips frame, the children's-article frame and the two old discussion frames (in `background-work/retired/W03-frames-retired-2026-12-12.tex`).
 
-## Part D: Draft Research Question and Teams (frames 55–60)
+## Part D: Draft Research Question (frames 54–56)
 
-55. Divider D ("Individual studio with your trio").
-56. Kinds of Research Questions: descriptive, explanatory, exploratory, each with an example from the heat question; what makes a question answerable.
-57. Proposal Step 3: Draft Research Question. Lead line for the 8 minutes alone: "reopen your competency snapshot and Proposal Step 2, then draft Proposal Step 3". Six items: your research question; the problem it addresses, and who it matters to; the kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales; the competency areas you bring, and the disciplines it needs; which track it fits (capstone or thesis), and why; which research culture(s) it draws on, one way to design it, and one sampling choice. About half a page, due before W4 on eLearn. The note says items 2 and 3 fold in the challenge-statement prompts that used to be W2's Part D.
-58. Trio Pushback Rules: alone 8, then about 5–6 min of pushback each; each partner must challenge one thing.
-59. Your Debate Teams: how teams were formed; team list on eLearn (no names on the slide); first group studio in W4. TODO: team size (`\textTBA`).
-60. The Debate Template and Seed Roles: the motion; teams choose their job role in W4. TODO: seed roles (`\textTBA`).
+54. Divider D, "Draft Research Question" ("Individual studio with your trio").
+55. Kinds of Research Questions: descriptive, explanatory, exploratory, each with an example from the heat question; what makes a question answerable.
+56. Proposal Step 3: Draft Research Question. Lead: "Reopen your competency snapshot and Proposal Step 2. Draft alone, then talk it through with your trio" (no timing; students run their own time). Six items: your research question; the problem it addresses, and who it matters to; the kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales; the competency areas you bring, and the disciplines it needs; which track it fits (capstone or thesis), and why; which research culture(s) it draws on, one way to design it, and one sampling choice. About half a page, due before W4 on eLearn. The ground rule is in the notes only: each partner challenges one thing.
 
-## Close (frames 61–63)
+Debate teams are posted on eLearn before W4, not announced in class; "Your Debate Teams" is in Extras.
 
-61. Before Next Week (one block): Proposal Step 3 due before W4; save 3–5 real job postings (analysed in W4); The Economist (2018), "For artificial intelligence to thrive, it must explain itself" (discussed in Part C; `\sref{Economist2018Explain}`); the muscle-study video (discussed in Part B; TODO: link, `\textTBA`).
-62. Sources (`\printbibliography`).
-63. Questions or Comments?
+## Close (frames 57–59)
+
+57. Before Next Week (one block, `\large`): Proposal Step 3 due before W4; "Check eLearn for your debate team"; The Economist (2018), "For artificial intelligence to thrive, it must explain itself" (discussed in Part C; `\sref{Economist2018Explain}`); Bloomberg Originals, "How Singapore Uses Science to Stay Cool" (YouTube; discussed in Part B; link `youtube.com/watch?v=PM101DvvG4Q`, as in W04; credited with `\srefnote`). Job postings are pulled in the W4 studio.
+58. Sources (`\printbibliography`).
+59. Questions or Comments?
+
+## Extras (unprinted, `\iffalse`)
+
+- The Job-Description Exercise and Anchor Plus Accelerator, tagged `%% SHELVED: possible use in W9–10`.
+- Which Culture Is Yours? and Practical Tools (from Part B).
+- Who Decides When Prediction Is Cheap, Discussion: The Two Clips and Taking the Human Out of the Loop (from Part C).
+- Trio Pushback Rules (no timing or rules slide now).
+- The Debate Template and Seed Roles (its content is in Part A's "The Group Debate").
+- Your Debate Teams (teams are posted on eLearn before W4).

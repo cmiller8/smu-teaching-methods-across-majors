@@ -1,0 +1,1335 @@
+\documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{ints101}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}% Sources frame
+\hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
+%
+% Enter presentation title to populate PDF metadata:
+pdftitle={INTS101 Methods Across Majors -- Week 4: Numbers in the Real World: Quantitative Evidence and AI at Scale}}
+
+% Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
+% Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
+% Built from background-work/plans/W04_lesson_plan.md (snapshot 12 Dec 2026; polished against the
+% 13 Dec refresh); frame order follows its "Draft Deck Skeleton (W04)". Frame list in outline.md;
+% figures logged in figures/SOURCES.md.
+% Run sheet: A 9:00-9:25; B 9:25-10:10 (the Bloomberg video discussion ~8, then ~37 of input);
+% break 10:10-10:20; C 10:20-11:00 (input ~20, the Economist discussion ~20; no required video
+% in Part C: the week's required video is in Part B); D 11:00-11:30 (teams run their own time).
+% Weekly submissions (Team Log 1) are due before the following week's class.
+% Part B's scatterplots (Guess the Correlation) are crops of the course's previous INTS101
+% slides, rendered with LibreOffice and cropped to the plot only: no old slide text, no
+% classification label (approved for W4 Part B). The fitted-line crop is used only in Extras.
+% The two epistemia frames come from W04-epistemia-frames.tex (moved from W03, Dec 2026).
+% Frames taken out are in the Extras block (\iffalse) before \end{document}.
+% Citations print only in the footline (\sref and \srefnote add no markers).
+
+\newcommand{\weeklabel}{Week 4}
+\newcommand{\classdate}{Thursday 4 February 2027}
+
+\title{Numbers in the Real World: Quantitative Evidence and AI at Scale}
+
+% Multi-line text inside figures is single-spaced and never hyphenated (as in W01 and W03).
+\tikzset{every node/.append style={execute at begin node={\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\tikzset{
+  card/.style={draw=BlackGray, rounded corners=2pt, line width=0.6pt, align=center,
+    inner sep=3pt, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=DarkGray},
+  chip/.style={rounded corners=2pt, inner sep=2pt, font=\small\bfseries, text=white,
+    minimum height=0.45cm}
+}
+% Lead line under a frame title: \lead{<text>}
+% \lead is defined in ints101.sty.
+% The W1 question, boxed: \heatquestion (as W03)
+\newcommand{\heatquestion}{\begin{tikzpicture}
+  \node[card, text width=12cm, font=\normalsize\bfseries, fill=gray!12]
+    {How does Singapore's hot, humid climate affect the people who live here?};
+\end{tikzpicture}}
+% Image placeholder (as W03's Cozie box): a light-grey box with a \textTBA inside.
+% \tbabox{<width>}{<height>}{<text width>}{<content>}
+\newcommand{\tbabox}[4]{\begin{tikzpicture}
+  \node[draw=LightGray, line width=0.8pt, fill=gray!8, minimum width=#1, minimum height=#2,
+    text width=#3, align=center, font=\small] {#4};
+\end{tikzpicture}}
+% Scatterplot with its letter at the top left: \scat{<letter>}{<n>} (Guess the Correlation)
+\newlength{\scath}\setlength{\scath}{0.295\textheight}
+\newcommand{\scat}[2]{\raisebox{\dimexpr\scath-2ex\relax}{\textbf{#1}}\,\oldincludegraphics[height=\scath]{figures/legacy-scatter-#2.png}}
+% Part B visual placeholder (data-source and method frames), right-hand column: \datavisual{\textTBA{...}}
+\newcommand{\datavisual}[1]{\tbabox{0.95\linewidth}{0.66\textheight}{0.8\linewidth}{#1}}
+% The lead line on all four judgment-call frames (W04 plan, B15-B18)
+\newcommand{\scopelead}{\lead{AI will hand you a framework. The parameters are your call: these are the scoping judgments.}\medskip}
+% The debate question card (as W03's "The Group Debate")
+\newcommand{\motioncard}{\begin{tikzpicture}
+  \node[card, text width=12.4cm, font=\large\bfseries, fill=group!15, inner sep=7pt]
+    {How much will AI change the work of a [job role] by 2035?};
+\end{tikzpicture}}
+
+\begin{document}
+
+% =========================================================== Opening
+
+% ---- 1. Cover ----
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ---- 2. Agenda (no frame title; minutes from the W4 run sheet) ----
+\begin{frame}
+What I assume you have already done:
+\begin{itemize}
+\agendaitem{prep}{Watched ``How Singapore Uses Science to Stay Cool'' (Bloomberg Originals) and read The Economist, ``For artificial intelligence to thrive, it must explain itself'', with one or two comments or questions on each}
+\end{itemize}
+\medskip
+What I would like to cover today (times approximate):
+\begin{itemize}
+\agendaitem{partA}{Your Research Plan, the Six Dimensions and the Debate -- 25 min}
+\agendaitem{partB}{Quantitative Evidence: Measuring Singapore's Heat -- 45 min}
+\agendaitem{breakgray}{Break -- 10 min}
+\agendaitem{partC}{Who Answers for AI -- 40 min}
+\agendaitem{partD}{Debate Kickoff (Group Studio) -- 30 min}
+\end{itemize}
+\note{Before 9:00. Run sheet: A 9:00--9:25; B 9:25--10:10 (the video discussion first, about 8 minutes, then about 37 minutes of input); break 10:10--10:20; C 10:20--11:00 (input about 20, then the Economist discussion about 20); D 11:00--11:30. The week's required video is Part B's; there is none in Part C.}
+\end{frame}
+
+% =========================================================== Part A
+% Taught, with no in-class activity. 25 min.
+
+% ---- 3. Divider A ----
+\partslide{A}{Your Research Plan, the Six Dimensions and the Debate}{25 min}
+\note{Part A, 9:00--9:25. Where we are (2 min), what a traditional methods course does (about 2) and how this course works (about 4), the six dimensions as a research plan (two frames, about 10), the debate ahead (about 7).}
+
+% ---- 4. Where we are ----
+\begin{frame}
+\frametitle{Where We Are}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.55cm]
+  \foreach \i/\w/\sub/\what/\c in {0/W1--3/{Proposal Steps 1--3}/{Done, with feedback returned}/indiv!60,
+                                   1/W4--6/{Group studios}/{Team Logs 1--3, one a week}/group,
+                                   2/W7/{The debate}/{With your team}/group!60,
+                                   3/W9/{Proposal Step 4}/{The proposal picks up again}/indiv}{
+    \node[draw=DarkGray, fill=gray!12, font=\small\bfseries, minimum width=3.25cm, minimum height=0.55cm] at (\i,1.2) {\w};
+    \node[chip, fill=\c, minimum width=3.25cm] at (\i,0.45) {\sub};
+    \node[anchor=north, text width=3.1cm, align=center, font=\small] at (\i,0) {\what};
+  }
+  \node[font=\small\bfseries, text=group] at (1,1.85) {Starts today};
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}
+\item \textbf{Team Log 1 is due before next week's class} (Part D)
+\end{itemize}
+\note{Part A, 9:00--9:25. About two minutes. Proposal Steps 1--3 are done and the feedback is back. The group weeks begin today: studios in W4--6, the debate in W7. Team Log 1 is due before next week's class. The proposal picks up again with Proposal Step 4 in W9.}
+\end{frame}
+
+% ---- 5. What a traditional methods course does (polish 13 Dec: split from the old methods-catalogue frame) ----
+\begin{frame}
+\frametitle{What a Traditional Methods Course Does}
+\vfill
+{\large\setstretch{1.3}
+It goes technique by technique: surveys, experiments, regression, interviews, coding and so on.
+
+\bigskip
+It dives into each one's steps, details and statistics.
+
+\bigskip
+It takes a whole course on quantitative methods, and another on qualitative methods.\par}
+\vfill
+\note{Part A. About two minutes. The contrast for the next frame: a traditional methods course walks through each technique in turn, with its steps, details and statistics, and it takes one whole course for quantitative methods and another for qualitative.}
+\end{frame}
+
+% ---- 6. How this course works (the instructor's voice, from the plan) ----
+\begin{frame}
+\frametitle{How This Course Works}
+\vfill
+{\large\setstretch{1.25}
+This is a judgment-based methods course. You will use generative AI; I know you will.
+
+\medskip
+You'll work with AI to put together a framework and flesh it out.
+
+\medskip
+Deciding whether a framework fits is usually not the hard part. The hard part is choosing the parameters inside it: which data, how much, which tools, which design choices.
+
+\medskip
+We start on that today, with quantitative research.\par}
+\vfill
+\note{Part A. About four minutes, in my own voice. You won't build a study from a blank page: the tools will offer frameworks for you to consider. Deciding whether one fits what you want to do is usually not the hard part; choosing the parameters inside it is. That is what we start covering today, with quantitative research in Part B (qualitative next week). The four judgment-call frames at the end of Part B come back to exactly these parameters.}
+\end{frame}
+
+% ---- 7. From the six dimensions to a research plan, Dims 1-3 (polish 13 Dec: the table split in two) ----
+\begin{frame}
+\frametitle{From the Six Dimensions to a Research Plan (Dims 1--3)}
+\centering
+\vfill
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.4cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{What It Does for Your Research Plan} \\
+\midrule
+Dim 1: Emotional Investment {\normalfont\color{DarkGray}(W1)} & Pick a question you care about enough to push through the hard parts; curiosity carries a project when AI makes the easy parts trivial \\
+Dim 2: Scales of Context {\normalfont\color{DarkGray}(W2)} & Find the gap: where the written record, and what AI has learned from, thins out is where new evidence is needed. Know what an AI answer rests on before you build on it \\
+Dim 3: Friction and Judgment {\normalfont\color{DarkGray}(W3)} & Make the design decisions: AI can suggest designs, samples and measures; you judge which are worth doing, and push back \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\note{Part A. About five minutes for this frame and the next. The dimensions students have met since W1 are not a separate AI topic: each one is a question they will face when they write their proposal. Walk down the rows; ask for one example from a student's own Proposal Step 3 for one or two of them.}
+\end{frame}
+
+% ---- 8. From the six dimensions to a research plan, Dims 4-6 ----
+\begin{frame}
+\frametitle{From the Six Dimensions to a Research Plan (Dims 4--6)}
+\centering
+\vfill
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.4cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{What It Does for Your Research Plan} \\
+\midrule
+Dim 4: Accountability {\normalfont\color{DarkGray}(today)} & Your name is on the proposal: you must be able to explain and defend every part, including what AI did \\
+Dim 5: Liability {\normalfont\color{DarkGray}(W5)} & Know what it costs if your evidence is wrong: check sources, and protect participants' data \\
+Dim 6: Human Connection and Trust {\normalfont\color{DarkGray}(W6)} & Earn the trust of participants, partners and supervisors, which no tool can earn for you \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\note{Part A. Dim 4 is today's (Part C), Dim 5 next week, Dim 6 in W6. Ask for one example from a student's own Proposal Step 3 for one of them.}
+\end{frame}
+
+% ---- 9. The debate: motion and teams (recap from W3, kept short; wording as W03's "The Group Debate") ----
+\begin{frame}
+\frametitle{The Debate: Motion and Teams}
+\centering
+\motioncard
+
+\smallskip
+{\small\color{DarkGray} One side argues significant impact; the other, limited impact\par}
+\medskip
+\raggedright
+\begin{itemize}
+\item Teams of 8 debate 4 v 4; one team of 6 debates 3 v 3
+\item Sides are drawn at random in W5, so prepare both
+\item The debate is in W7, and it is 30\% of your grade
+\end{itemize}
+\note{Part A. About three minutes; a recap from W3, kept short. The question on the card is the one the class is polled on before and after each debate. Sides are drawn at random in W5. The 30\% breakdown is in the W7 game plan.}
+\end{frame}
+
+% ---- 10. The debate: W4-7 and today's goal (as W03's "The Road to the Debate") ----
+\begin{frame}
+\frametitle{The Debate: W4--7 and Today's Goal}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.55cm]
+  \draw[DarkGray, line width=1pt] (0,0) -- (3,0);
+  \foreach \i/\w/\what in {0/W4/{Choose the role; sketch both camps},
+                           1/W5/{Verify the evidence; finish the task audit; draw sides},
+                           2/W6/{Build both cases; rehearse}}{
+    \fill[group] (\i,0) circle (4pt);
+    \node[font=\bfseries] at (\i,0.55) {\w};
+    \node[anchor=north, text width=3.1cm, align=center, font=\small] at (\i,-0.3) {\what};
+  }
+  \node[font=\small\bfseries, text=group] at (0,1.05) {Today};
+  \fill[partA] (3,0) circle (5pt);
+  \node[font=\bfseries] at (3,0.55) {W7};
+  \node[anchor=north, text width=3.1cm, align=center, font=\small\bfseries] at (3,-0.3) {The debate};
+\end{tikzpicture}
+\vfill
+\al{By 11:30, every team has a job role and a first sketch of both camps.}
+\vfill
+\note{Part A, closing. About four minutes. What the studios build: W4, choose the role and sketch both camps (today); W5, verify the evidence and complete the task audit, then draw sides; W6, build both cases and rehearse; W7, the debate. Today's goal for Part D is on the slide.}
+\end{frame}
+
+% =========================================================== Part B
+% About 45 min: the required video and its discussion first (~8 min), then ~37 min of input.
+% Awareness of the toolkit and the judgment calls, not a statistics tutorial. No formulas and
+% no invented numbers. The heat question from W1-3 carries on into numbers.
+
+% ---- 11. Divider B ----
+\partslide[][Last week, four research cultures studied heat. This week: how do you put a number on it?]{B}{Quantitative Evidence: Measuring Singapore's Heat}{45 min}
+\note{Part B, 9:25--10:10. Read the bridge line. The video and its discussion first (about 8 minutes), then about 37 minutes of input: four kinds of data, guess the correlation, correlation and cause, three kinds of method, and four frames of scoping judgments. Awareness and judgment, not a statistics tutorial. No formulas.}
+
+% ---- 12. B2. How Singapore uses science to stay cool (the required video; screenshot supplied by the instructor) ----
+% The video's figures (7 C, 40%, 1 million trees, twice the global rate) stay off the slide
+% until checked against their sources.
+\begin{frame}
+\frametitle{How Singapore Uses Science to Stay Cool}
+\begin{columns}[c]
+\begin{column}{0.53\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.64\textheight, keepaspectratio]{figures/bloomberg-singapore-stay-cool-video.png}\par
+\smallskip
+{\small Bloomberg Originals (CityLab), YouTube\quad\href{https://www.youtube.com/watch?v=PM101DvvG4Q}{\color{srclink}youtube.com/watch?v=PM101DvvG4Q}\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item Built-up areas run hotter than the land around them: the urban heat island
+\item Greenery cools the city, through shade and through evaporation
+\item Singapore's responses: greener buildings and streets, and district cooling
+\item Cooling Singapore's digital twin tests measures before anything is built
+\end{itemize}
+\end{column}
+\end{columns}
+\srefnote{Bloomberg Originals (CityLab), ``How Singapore Uses Science to Stay Cool'', YouTube; screenshot supplied by the instructor}
+\note{Part B. About three minutes. The required video, watched before class (about 9 minutes); it anchors Part B. The screenshot is the side-by-side heat and vegetation maps. Four key points in our own words. The speakers quote several figures: an urban--rural difference of about 7\,\textdegree C, about 40\% of electricity saved by district cooling, a plan for 1 million trees, and warming at twice the global rate. TODO: check against source before any of them goes on a slide; they are deliberately not on this one. Also TODO: note the upload date and length.}
+\end{frame}
+
+% ---- 13. B3. Discussion: the video ----
+\begin{frame}
+\frametitle{Discussion: The Video}
+\vfill
+{\large\setstretch{1.1} The video opens with two maps side by side, heat and greenery. What claim does putting them together make, and what would you need to see to believe it?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}\small
+\item Which number in the video would you check first, and where would you look?
+\item Whose experience of Singapore's heat is missing from a satellite map?
+\item The digital twin tests ideas before they are built. What would you want to know about the model before trusting its answer?
+\end{itemize}
+\vfill
+{\small Draws on: Bloomberg Originals (CityLab), ``How Singapore Uses Science to Stay Cool''\srefnote{Bloomberg Originals (CityLab), ``How Singapore Uses Science to Stay Cool'', YouTube}\par}
+\note{Part B, the first discussion, about 8 minutes, from students' prepared comments. The second follow-up is a callback to W2's scales of context. Keep it moving: the input that follows answers some of these questions.}
+\end{frame}
+
+% ---- 14. B4. What quantitative evidence is for ----
+\begin{frame}
+\frametitle{What Quantitative Evidence Is For}
+\centering
+\heatquestion
+
+\vfill
+\begin{tikzpicture}[q/.style={card, fill=gray!8, text width=2.3cm, minimum height=1.1cm, font=\normalsize\bfseries}]
+  \foreach \i/\t in {0/How Much Hotter?, 1/Where?, 2/When?, 3/For Whom?, 4/What Changes It?}{
+    \node[q] at (\i*2.8,0) {\t};
+  }
+\end{tikzpicture}
+\vfill
+\raggedright
+Numbers take you from measurements at a few places and times to claims about a whole city
+\vfill
+\note{Part B. About a minute. The W1 heat question, now in numbers. Five things numbers can tell you. The step from measurements to a claim about the whole city is where the judgment calls live: that is the thread through the rest of Part B.}
+\end{frame}
+
+% ---- 15. B5. Measuring heat: the toolkit at a glance (one map in three columns) ----
+\begin{frame}
+\frametitle{Measuring Heat: The Toolkit at a Glance}
+\centering
+\vfill
+\begin{tikzpicture}[hd/.style={chip, fill=BlackGray, minimum width=4.2cm, minimum height=0.6cm, font=\normalsize\bfseries},
+                    it/.style={card, fill=gray!8, minimum width=4.2cm, minimum height=0.5cm, inner sep=2pt}]
+  \node[hd] (h1) at (0,0) {Get the Numbers};
+  \node[hd] (h2) at (5,0) {Analyse Them};
+  \node[hd] (h3) at (10,0) {With Software};
+  \draw[arrow] (h1) -- (h2);
+  \draw[arrow] (h2) -- (h3);
+  \foreach \j/\t in {1/Sensors on the ground, 2/Sensors on people, 3/Satellites, 4/Thermal-comfort surveys, 5/Field experiments, 6/Simulation}{
+    \node[it] at (0,-\j*0.62) {\t};
+  }
+  \foreach \j/\t in {1/Describe, 2/Map, 3/Relate, 4/Compare, 5/Model}{
+    \node[it] at (5,-\j*0.62) {\t};
+  }
+  \foreach \j/\t in {1/Spreadsheets, 2/Statistics packages, 3/Python notebooks, 4/GIS, 5/AI assistants}{
+    \node[it] at (10,-\j*0.62) {\t};
+  }
+\end{tikzpicture}
+\vfill
+\note{Part B. About two minutes. The map for the rest of Part B: each tool is a way to measure, map or explain Singapore's heat. Left: ways to get numbers. Middle: ways to analyse them. Right: the software that does it (spreadsheets and statistics software are this week's practical tools). We take them roughly in order.}
+\end{frame}
+
+% ---- 16. B5a. Who counts heat? Research cultures, revisited (echoes W03's four families) ----
+\begin{frame}
+\frametitle{Who Counts Heat? Research Cultures, Revisited}
+\centering
+\vfill
+\begin{tikzpicture}[fam/.style={card, text width=3.6cm, align=left, fill=gray!8, minimum height=0.62cm},
+                    txt/.style={anchor=west, text width=9.6cm, align=flush left, font=\small}]
+  \foreach \i/\f/\t in {
+      0/Physical Systems/{Sensors, building energy use, simulation},
+      1/Natural World/{Weather stations, satellites, climate projections},
+      2/Human Health/{Physiology trials: core temperature, heart rate}}{
+    \node[fam] at (0,-\i*0.95) {\textbf{\f}};
+    \node[txt] at (2.1,-\i*0.95) {\t};
+  }
+  \node[fam] at (0,-3*0.95-0.25) {\textbf{Human Behaviour}\\{\footnotesize the social sciences}};
+  \node[txt] at (2.1,-3*0.95-0.25) {Economics counts heat's costs (lost work hours and productivity, wages, energy bills), using surveys, administrative and firm data, regression and natural experiments};
+\end{tikzpicture}
+\vfill
+\raggedright
+Next week the same families come back, for qualitative evidence
+\note{Part B. About two minutes. The four families from W3, in the same order and on the same cards as in W3's frame on narrowing the context, now by the numbers each produces on heat. Economics sits under the social sciences, in the human behaviour family: it counts heat's costs. Next week the same families come back for qualitative evidence, so W3, W4 and W5 read as one arc.}
+\end{frame}
+
+% ---- 17. B6. Sensors: physical systems and the natural world (polish 13 Dec: merges the first build's
+% "Sensors on the Ground" with building sensors; list left, visual placeholder right) ----
+\begin{frame}
+\frametitle{Sensors: Physical Systems and the Natural World}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Weather stations
+\item Dense networks of low-cost sensors
+\item Mobile transects: sensors on bikes or cars
+\item Building sensors and meters: indoor temperature, energy use
+\end{itemize}
+\smallskip
+{\small\setstretch{1.05}
+\textbf{They record:} air temperature, humidity, wind, radiation, energy\par
+\smallskip
+\textbf{Judgment calls:} calibration and placement\par}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/data-sensors.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Sensors in the city and in buildings, and what they record. Calibration and placement are where a number can quietly go wrong: an uncalibrated sensor, or one in the sun or against a warm wall, measures its spot, not the street. TODO: the visual, figures/data-sensors.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 18. B7. Sensors on people (Cozie as the instructor's own example) ----
+\begin{frame}
+\frametitle{Sensors on People}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Wearables and smartwatch micro-surveys: Cozie, from W3
+\item Thermal-comfort surveys: how hot people say they feel
+\item Personal exposure is not the city average
+\item Self-report: who answered, and when?
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/data-people.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Cozie, my own example and a callback to W3: a smartwatch app that asks people short questions about their comfort. Thermal-comfort surveys ask people to rate how hot they feel. Personal exposure against city averages. What self-report can and can't tell you: who answers (and who doesn't), and when they were asked, shape the number. TODO: the visual, figures/data-people.png (supplied by the instructor; the Project Cozie workflow diagram would fit).}
+\end{frame}
+
+% ---- 19. B8. Spatial data (replaces "Seeing From Space"; takes the useful lines of "Putting It on a Map") ----
+\begin{frame}
+\frametitle{Spatial Data}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item Satellites: land-surface temperature and a vegetation index, the video's two maps. Surface temperature is not the air people feel
+\item Geospatial layers (land use, roads, buildings, water) joined by location in GIS
+\item Building information models (BIM) and 3D city models
+\item The unit of analysis, a grid cell or a neighbourhood, is a choice: results can change with the boundaries
+\end{itemize}
+\smallskip
+{\small\textbf{Judgment calls:} resolution, time of day, cloud cover\par}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/data-spatial.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. The two maps in the video are satellite products; a roof or a road can be far hotter than the air above it. Resolution (what one pixel covers), the time of the overpass and cloud cover in the tropics decide what a satellite map can show. Layers of the same place, joined by location in GIS, let you ask how temperature goes with greenery, density, roads and water; BIM and 3D city models add the buildings themselves. The unit of analysis is a choice, and results can change with how the boundaries are drawn (the modifiable areal unit problem, if anyone asks). TODO: the visual, figures/data-spatial.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 20. B9. Data you don't have to collect (new; generic, no named portals until checked) ----
+\begin{frame}
+\frametitle{Data You Don't Have to Collect}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item Official statistics and open-data portals
+\item Weather records
+\item Economic and business data: wages, productivity, prices, energy use, firm and administrative records
+\item Observational studies and natural experiments that use them: before and after a new park, against a similar area
+\end{itemize}
+\smallskip
+{\small\color{DarkGray} The business and economics side of quantitative research\par}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/data-existing.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Public and existing datasets: the business and economics side of quantitative research. Described generically on purpose: check every named source (a portal, an agency, a dataset) before it goes on the slide. Natural experiments use such data to compare an area before and after a change (a new park) with a similar area that didn't change. TODO: the visual, figures/data-existing.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 21. B10. Guess the correlation (legacy scatterplots, cropped to the plot; no answers on the slide;
+% the credit is in SOURCES.md and on the Sources frame, not in the footline) ----
+\begin{frame}
+\frametitle{Guess the Correlation}
+{\small\setstretch{1.05}
+Across Singapore's neighbourhoods: \textbf{x = greenery} (share of vegetation cover), \textbf{y = temperature}\par
+\textbf{Hypothesis:} greener neighbourhoods are cooler (a negative correlation). Which plot would support it, and how strongly?\par}
+\smallskip
+\centering
+\begin{tikzpicture}
+  \node[inner sep=0pt] (grid) {%
+    \begin{tabular}{@{}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
+    \scat{A}{1} & \scat{B}{2} & \scat{C}{3} \\[1.5mm]
+    \scat{D}{4} & \scat{E}{5} & \scat{F}{6} \\
+    \end{tabular}};
+  \node[anchor=north, font=\small\bfseries, inner sep=2pt] at (grid.south) {Greenery $\rightarrow$};
+  \node[anchor=south, rotate=90, font=\small\bfseries, inner sep=2pt] at ([xshift=-1mm]grid.west) {Temperature $\rightarrow$};
+\end{tikzpicture}
+\note{Part B. About four minutes. The class votes: which plot would support the hypothesis (greener neighbourhoods are cooler, a negative correlation), and how strongly? The plots are generic patterns from the old INTS101 activity, not real Singapore data. The legacy deck's six labels are: strong positive relationship; unrelated and scattered; weak negative relationship; strong negative relationship; unrelated and clustered; curvilinear relationship. It lists them but doesn't pair them with the plots, so this pairing is my reading of the plots (check before class): A unrelated and scattered; B unrelated and clustered; C weak negative; D strong negative; E strong positive; F curvilinear. So D supports the hypothesis strongly, C weakly; E would contradict it.}
+\end{frame}
+
+% ---- 22. B11. Correlation is not causation ----
+\begin{frame}
+\frametitle{Correlation Is Not Causation}
+\centering
+\vfill
+\begin{tikzpicture}[b/.style={card, fill=gray!8, text width=3.0cm, minimum height=0.9cm, font=\normalsize\bfseries}]
+  \node[b] (g) at (0,0) {More Greenery};
+  \node[b] (t) at (8,0) {Cooler Area};
+  \node[card, fill=white, text width=4.4cm, minimum height=1.0cm] (c) at (4,1.9) {\textbf{Or something else?}\\less dense, nearer water, better off};
+  \draw[arrow, dashed] (g) -- node[below, font=\small, text=DarkGray] {goes with} (t);
+  \draw[arrow] (c) -- (g);
+  \draw[arrow] (c) -- (t);
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}
+\item \textbf{Confounders:} greener areas may also be less dense, nearer water or better off
+\item A city can't randomise its trees, so researchers, economists especially, look for \textbf{natural experiments}: before and after a new park, against a similar area that didn't get one
+\end{itemize}
+\note{Part B. About two minutes. Greener areas may also be less dense, nearer water or better off, and each of those could cool an area too. You can't randomly assign trees across a city, so researchers (economists especially) look for natural experiments: compare an area before and after it gets a new park with a similar area that didn't get one. The legacy mean-line plots (Week 3 slides 22--27) were not used: they show a mean line, not a confounder.}
+\end{frame}
+
+% ---- 23. B12. Simulation (polish 13 Dec: split from "Experiments and Simulation") ----
+\begin{frame}
+\frametitle{Simulation}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Digital twins: Cooling Singapore's, from the video
+\item Urban climate and building energy models
+\item Test scenarios before anything is built
+\end{itemize}
+\vspace{6mm}
+\al{A model is only as good as the measurements it is checked against.}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/method-simulation.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Simulation, like Cooling Singapore's digital urban climate twin from the video, or urban climate and building energy models, tests scenarios before anything is built. But a model is only as good as the measurements it is checked against, which brings us back to the sensors. TODO: the visual, figures/method-simulation.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 24. B13. Machine learning ----
+\begin{frame}
+\frametitle{Machine Learning}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item Models that learn patterns from large datasets
+\item For example: estimating street-level temperature from satellite or street-view images, classifying land cover, forecasting demand
+\item Prediction, not explanation: W3's \emph{Prediction Machines}
+\item Needs lots of data, and is hard to explain (Part C)
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/method-ml.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Machine learning finds patterns in large datasets: for example, estimating street-level temperature from satellite or street-view images, classifying land cover, or forecasting demand. It predicts well but doesn't explain (a callback to W3's Prediction Machines); it needs lots of data, and it is hard to explain, which is Part C's problem. TODO: the visual, figures/method-ml.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 25. B14. Intervention-based research ----
+\begin{frame}
+\frametitle{Intervention-Based Research}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\lead{You change something and measure the difference}
+\begin{itemize}\small\setstretch{1.05}
+\item Field trials: cool roofs, shading, misting
+\item Before and after, against a comparison site
+\item Randomised trials, where they're possible
+\item Natural experiments: the observational cousin
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/method-intervention.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. You change something and measure the difference: field trials (cool roofs, shading, misting), before-and-after with a comparison site, randomised trials where they're possible. Natural experiments are the observational cousin: the change happened anyway, and you find a fair comparison. TODO: the visual, figures/method-intervention.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 26. B15. Judgment calls (1): which data? (polish 13 Dec: the first build's checklist became four frames) ----
+\begin{frame}
+\frametitle{Judgment Calls (1): Which Data?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item Existing data, or collect your own?
+\item What exactly is measured: surface or air, and where does the sensor sit?
+\item Who and where is missing: indoors, at night, outdoor workers?
+\end{itemize}
+\note{Part B. About two minutes. The first of four frames of scoping judgments: the parameters inside the framework that AI hands you (Part A, ``How This Course Works'').}
+\end{frame}
+
+% ---- 27. B16. Judgment calls (2): how much data? ----
+\begin{frame}
+\frametitle{Judgment Calls (2): How Much Data?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item How many sensors, sites or participants?
+\item For how long, how often, at what resolution?
+\item Enough to detect an effect that matters to people, not just a statistically significant one?
+\item What does each extra unit cost in time and money?
+\end{itemize}
+\note{Part B. About two minutes. More data is not free: every extra sensor, site or participant costs time and money. Enough means enough to see an effect that matters to people, not merely one that is statistically significant.}
+\end{frame}
+
+% ---- 28. B17. Judgment calls (3): which tools and techniques? (takes the first build's Software frame) ----
+\begin{frame}
+\frametitle{Judgment Calls (3): Which Tools and Techniques?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item Spreadsheets, statistics packages, Python or R, GIS, simulation, machine learning: which does the question need, and can you run it?
+\item Can you explain and reproduce every step the AI wrote?
+\item Did the analysis choose itself: the grid size, which variables, hundreds of variants?
+\end{itemize}
+\note{Part B. About two minutes. The tools, from spreadsheets (Excel) and statistics packages (JASP, R) to Python notebooks and GIS (QGIS); AI assistants now write much of the analysis code, so you must still be able to explain and reproduce every step. ``Did the analysis choose itself'': trying hundreds of variants until one works is p-hacking, which comes back in W6. Explaining every step is Dim 4 (Part C): your name is on it.}
+\end{frame}
+
+% ---- 29. B18. Judgment calls (4): are you intervening? ----
+\begin{frame}
+\frametitle{Judgment Calls (4): Are You Intervening?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item If you change something: what, compared with what, for how many and for how long?
+\item With whose permission?
+\item If you don't: what claim can your design support, correlation or cause?
+\end{itemize}
+\note{Part B, closing. About two minutes. Permission is ethics, which comes in W10; scoping comes back in W10 too. If you don't intervene, be honest about the claim your design can support. Bridge to the break and to Part C: AI is very good at this kind of number crunching at scale, so who answers for what it concludes?}
+\end{frame}
+
+% ---- 30. Break ----
+\breakslide{10 min}
+
+% =========================================================== Part C
+% 40 min: input ~20 (skit to Dim 4 questions), then the Economist discussion ~20, which closes
+% Part C. No required video in Part C (the week's required video is in Part B). No takeaway frame.
+
+% ---- 31. Divider C ----
+\partslide[][Quantitative evidence at scale is exactly what AI is good at, so who answers for what it concludes?]{C}{Who Answers for AI}{40 min}
+\note{Part C, 10:20--11:00. Read the bridge line. Input about 20 minutes (the skit through the Dim 4 questions), then the Economist discussion, about 20, which closes Part C. No required video in Part C: this week's is Part B's.}
+
+% ---- 32. Opening skit: every meeting about AI (played in class; screenshot supplied by the instructor) ----
+\begin{frame}
+\frametitle{Opening Skit: Every Meeting About AI}
+\centering
+\oldincludegraphics[height=0.62\textheight]{figures/skit-every-meeting-about-ai.png}\par
+\smallskip
+{\small\textbf{``Every Meeting About AI''}\quad @fentifriedchicken (YouTube Short)\quad\href{https://www.youtube.com/shorts/nu7QDAr0mes}{\color{srclink}youtube.com/shorts/nu7QDAr0mes}\par}
+\srefnote{@fentifriedchicken, ``Every Meeting About AI'', YouTube Short; screenshot supplied by the instructor}
+\note{Part C, 10:20. Comic relief, about 1 minute; no discussion frame. Play it from the link. TODO: preview it first (length, language, where to stop).}
+\end{frame}
+
+% ---- 33. Six dimensions (Dim 4 highlighted; all six weigh the same) ----
+\begin{frame}
+\frametitle{Six Dimensions}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\centering
+\dimwheel[0.8]{4}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{itemize}
+\item One a week, W1--6
+\item All six weigh the same
+\item All six in the W7 debate
+\item Today: \dimtag{4}{\dimname{4}}
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part C. About a minute. W1: emotional investment. W2: scales of context. W3: friction and judgment. Today, Dim 4, accountability: whose name is on the work, and who answers for it when AI did part of it?}
+\end{frame}
+
+% ---- 34. What accountability is ----
+\begin{frame}
+\frametitle{What Accountability Is}
+\lead{Being answerable: having to explain, justify and own a decision and its outcome}
+\centering
+\vfill
+\begin{tikzpicture}[p/.style={card, fill=gray!8, text width=3.8cm, minimum height=1.7cm, font=\normalsize}]
+  \node[p] (a) at (0,0) {\textbf{A Named Person}\\{\small answers}};
+  \node[p] (b) at (4.6,0) {\textbf{To Someone}\\{\small a supervisor, a client, a regulator, the public}};
+  \node[p] (c) at (9.2,0) {\textbf{For Something}\\{\small they could influence}};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\vfill
+\al{A tool can't be accountable: it can't be asked to explain itself and be held to its answer.}
+\vfill
+\note{Part C. About two minutes. Accountability has three parts: a named person answers; to someone with the standing to ask (a supervisor, a client, a regulator or the public); for something they could influence. A tool can't be accountable, because it can't be asked to explain itself and held to its answer.}
+\end{frame}
+
+% ---- 35. Accountability and liability (two columns) ----
+\begin{frame}
+\frametitle{Accountability and Liability}
+\begin{columns}[t]
+\begin{column}{0.48\textwidth}
+\textbf{Accountability} {\color{DarkGray}(today, Dim 4)}
+\begin{itemize}\small\setstretch{1.1}
+\item Who must answer and explain, before and after a decision
+\item It stays with people: it can't be handed to a tool
+\item Often no money is involved: your name on a proposal or a report
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Liability} {\color{DarkGray}(next week, Dim 5)}
+\begin{itemize}\small\setstretch{1.1}
+\item Who pays when harm is done
+\item Set by law or contract
+\item Settled after the fact
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\al{They can come apart.} {\small An analyst whose AI-drafted report misleads a manager may face no lawsuit but still has to answer for it; a company can be found liable while no person inside it is held to account.\par}
+\vfill
+\note{Part C. About two minutes. Accountability: who must answer and explain; liability: who pays. The two can come apart, in both directions (the examples at the bottom). W5's Air Canada case is the preview of liability.}
+\end{frame}
+
+% ---- 36. AI Snake Oil, the book (cover placeholder; figures/ai-snake-oil-cover.jpg to be supplied) ----
+\begin{frame}
+\frametitle{AI Snake Oil}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.62\linewidth}{0.7\textheight}{0.52\linewidth}{\textTBA{Book cover, supplied by instructor}}
+% When the cover is supplied, replace the box with (as W03's Prediction Machines cover):
+% \oldincludegraphics[width=\linewidth, height=0.75\textheight, keepaspectratio]{figures/ai-snake-oil-cover.jpg}
+\end{column}
+\begin{column}{0.51\textwidth}
+\textbf{Narayanan \& Kapoor} (Princeton University Press, 2024)
+\begin{itemize}\setstretch{1.1}
+\item Much of what is sold as ``AI'' for predicting people's futures doesn't work
+\item The people it judges rarely get an explanation
+\item Each case that follows: a prediction tool that decided something about a person
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes. The book behind the cases; chapter 1 is optional reading this week (chapter 2 is required next week). Its argument in one line: much of what is sold as AI for predicting people's futures doesn't work, and the people it judges rarely get an explanation. Each of the next three cases is a prediction tool that decided something about a person. TODO: the cover, figures/ai-snake-oil-cover.jpg.}
+\end{frame}
+
+% ---- 37. Case: EAB Navigate (image placeholder; brief to be written and checked against the book) ----
+\begin{frame}
+\frametitle{EAB Navigate}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Image, supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.6\textheight, keepaspectratio]{figures/case-eab-navigate.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Software that flagged students as likely to drop out
+\item \textTBA{Case brief: check against the book}
+\end{itemize}
+\vfill
+\textbf{Who decided? Who had to answer for it?}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes per case. TODO: the half-page brief, in our own words, checked against AI Snake Oil; the image, figures/case-eab-navigate.png (supplied by the instructor). End on the two questions: who decided, and who had to answer for it?}
+\end{frame}
+
+% ---- 38. Case: HireVue ----
+\begin{frame}
+\frametitle{HireVue}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Image, supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.6\textheight, keepaspectratio]{figures/case-hirevue.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Video job interviews scored by software
+\item \textTBA{Case brief: check against the book}
+\end{itemize}
+\vfill
+\textbf{Who decided? Who had to answer for it?}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes. TODO: the half-page brief, in our own words, checked against AI Snake Oil; the image, figures/case-hirevue.png (supplied by the instructor). End on the two questions.}
+\end{frame}
+
+% ---- 39. Case: UnitedHealth ----
+\begin{frame}
+\frametitle{UnitedHealth}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Image, supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.6\textheight, keepaspectratio]{figures/case-unitedhealth.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Predicted lengths of care that staff were pressed to follow
+\item \textTBA{Case brief: check against the book}
+\end{itemize}
+\vfill
+\textbf{Who decided? Who had to answer for it?}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes. TODO: the half-page brief, in our own words, checked against AI Snake Oil, including which chapter covers UnitedHealth; the image, figures/case-unitedhealth.png (supplied by the instructor). End on the two questions.}
+\end{frame}
+
+% ---- 40. Who decides, who signs off (draws on the instructor's Big Questions W13 slides) ----
+\begin{frame}
+\frametitle{Who Decides, Who Signs Off}
+\centering
+\vfill
+\begin{tikzpicture}[s/.style={card, text width=3.6cm, minimum height=1.5cm, font=\normalsize}]
+  \node[s, fill=gray!8] (a) at (0,0) {\textbf{The AI}\\{\small produces an output}};
+  \node[s, fill=gray!8] (b) at (4.6,0) {\textbf{A Person}\\{\small decides to use it}};
+  \node[s, fill=white, draw=partC, line width=1.2pt] (c) at (9.2,0) {\textbf{A Person}\\{\small signs off, and answers for it}};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}
+\item AI tools, and the companies that make them, don't take responsibility for what their output causes
+\end{itemize}
+\vfill
+\al{The signature stays with a person.}
+\vfill
+\note{Part C. About two minutes. This draws on my Big Questions W13 slides, which are not in this repo; content in my own words. AI and the companies that make it don't take responsibility for what their output causes, so the signature stays with a person: the one who decides to use the output and signs off on it.}
+\end{frame}
+
+% ---- 41. Epistemia (Quattrociocchi, Capraro & Perc, arXiv preprint, Dec 2025; from W04-epistemia-frames.tex) ----
+\begin{frame}
+\frametitle{Epistemia: When Plausible Feels Like Knowing}
+\lead{A preprint, not yet peer reviewed: Quattrociocchi, Capraro \& Perc (2025)}
+\begin{itemize}
+\item Language models are pattern-completion systems, not reasoners forming beliefs
+\item \textbf{Epistemia:} plausible language stands in for evaluation, so you get the feeling of knowing without the work of judging
+\item It persists even when the answer is right: ``Judgment is not exercised; it is consumed''
+\item Their remedy: know how the answer was produced, and verify in proportion to the stakes
+\end{itemize}
+\vfill
+\al{If an answer only sounds like judgment, whoever passes it on answers for it.}
+\vfill
+\sref{Quattrociocchi2025}
+\note{Part C, after ``Who Decides, Who Signs Off''. About four minutes (the next frame too). The tie to Dim 4: if a model's output only sounds like judgment, the person who passes it on is the one accountable for it. Say ``preprint'': arXiv v1, December 2025; check for a published version before class. Epistemia: linguistic plausibility substitutes for evaluation, producing the feeling of knowing without the work of judgment. Better accuracy doesn't fix it; persuasive gets mistaken for correct.}
+\end{frame}
+
+% ---- 42. Seven fault lines (after the paper's side-by-side pipelines; own design; from W04-epistemia-frames.tex) ----
+\begin{frame}
+\frametitle{Seven Fault Lines}
+\centering
+{\small\setstretch{1}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+ & \textbf{A Human} & \textbf{A Language Model} \\
+\midrule
+Grounding & Senses and social cues & Text only \\
+Parsing & Meaningful scenes & Tokens \\
+Experience & Memory and intuitive physics & Statistical associations \\
+Motivation & Goals and stakes & Optimisation \\
+Causality & Causal models & Correlations \\
+Metacognition & Knows when to say ``I don't know'' & Always produces an answer, so hallucination is built in \\
+Value & Judgments with consequences & Next-token prediction, with no accountability \\
+\bottomrule
+\end{tabular}\par}
+\sref{Quattrociocchi2025}
+\note{Part C. Two minutes. A human's path to a judgment against a model's, after the paper's side-by-side pipeline figure (recreated as a table, not copied). Metacognition and value are the two to dwell on for Dim 4: a model always produces an answer, and nothing in it answers for the consequences, so the accountability stays with the person who uses it. ``Causality'' links back to Part B: correlation is not causation.}
+\end{frame}
+
+% ---- 43. Dim 4 questions (from course/dimensions.md and the W04 plan) ----
+\begin{frame}
+\frametitle{Dim 4 Questions}
+\dimtag{4}{\dimname{4}}: No accountability $\rightarrow$ Some $\rightarrow$ A lot
+
+\medskip
+\begin{enumerate}\setstretch{1.1}
+\item Whose name is on it?
+\item Can I explain and defend every part?
+\item Who decides and who signs off?
+\item Who gains: novices or experts?
+\item What will I be hired for?
+\item What does my profession expect?
+\end{enumerate}
+\note{Part C. About two minutes. The wrap-up of the input, before the discussion. The questions students should be able to ask of any task by the end of the week; the debate teams will use them in W7.}
+\end{frame}
+
+% ---- 44. For artificial intelligence to thrive, it must explain itself (the required Economist reading) ----
+% Headline crop: page 1 of the subscriber PDF (background-work/readings/economist/
+% W04_economist_ai-must-explain-itself.pdf), rendered at 200 dpi and cropped; the PDF unchanged.
+\begin{frame}
+\frametitle{For AI to Thrive, It Must Explain Itself}
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]{figures/econ-w04-headline.png}
+\end{column}
+\begin{column}{0.6\textwidth}
+\lead{From 2018: it predates today's large language models}
+\begin{itemize}\small\setstretch{1.05}
+\item Deep-learning systems learn patterns that even their designers can't fully trace: a black box
+\item Researchers try to open it: a second network that describes the first, and stress tests that probe a hiring system for bias
+\item Some argue the most useful decisions are the hardest to explain
+\item If neither the machine nor its makers can explain a decision, it may be impossible to say which person is at fault
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Economist2018Explain}
+\note{Part C, 10:40. With its discussion, about 20 minutes (this frame about three). The required reading, in our own words (no sentences from the article on the slide). From February 2018, before today's large language models. The article's examples: a bird-recognition system that explains itself in words; stress-testing a removals firm's hiring system by swapping applicants' sex and weightlifting ability; AlphaGo's unexplained moves; and the legal problem: if a loan system or a driverless taxi can't be cross-examined, who is at fault? That last point is today's theme.}
+\end{frame}
+
+% ---- 45. Discussion: the Economist piece ----
+\begin{frame}
+\frametitle{Discussion: For AI to Thrive, It Must Explain Itself}
+\vfill
+{\large\setstretch{1.1} If an AI can't explain itself, can you still put your name on what it produced?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}\small
+\item The piece predates today's large language models. Is it easier or harder now to explain why an AI gave an answer?
+\item In your team's job role, who signs off on the work today?
+\item If you were flagged by EAB Navigate, would you want to know, and who should have to explain it to you?
+\end{itemize}
+\vfill
+{\small Draws on: The Economist, ``For artificial intelligence to thrive, it must explain itself'' (2018)\sref{Economist2018Explain}\par}
+\note{Part C, the one discussion, about 20 minutes with the frame before (10:40--11:00); it closes Part C. No takeaway frame. Start from students' prepared comments on the article. The second follow-up leads into Part D; the third brings back the AI Snake Oil cases.}
+\end{frame}
+
+% =========================================================== Part D
+% Group studio with the debate teams; teams run their own time (no minute-by-minute slide).
+% Five teams of 8 and one of 6 (W7 group debate game plan). No team names or rosters.
+
+% ---- 46. Divider D ----
+\partslide[Group studio with your debate team]{D}{Debate Kickoff}{30 min}
+\note{Part D, 11:00--11:30. Teams run their own time; the instructor circulates. Rough shape: choose the role (about 5 minutes), halves sketch the two camps (about 15), regroup, hear both camps and plan the task audit (about 10).}
+
+% ---- 47. Recap ----
+\begin{frame}
+\frametitle{Recap}
+\centering
+\motioncard
+\medskip
+\raggedright
+\begin{itemize}
+\item Your team is on eLearn
+\item W4 choose the role; W5 verify and draw sides; W6 build both cases; W7 the debate
+\item Team Log 1 is due before next week's class
+\end{itemize}
+\note{Part D. About two minutes; kept short, since Part A set the context. The motion, your team, the W4--7 road, and Team Log 1, due before next week's class.}
+\end{frame}
+
+% ---- 48. Today's objectives ----
+\begin{frame}
+\frametitle{Today's Objectives}
+By 11:30, your team has
+\begin{enumerate}\small\setstretch{1.1}
+\item Chosen its job role from the team's seed shortlist and written the motion in the template
+\item Split into two halves (4 and 4; 3 and 3 in the team of 6), each sketching one camp, significant or limited impact: its three strongest arguments and the evidence each would need
+\item Come back together, heard both camps, and listed the role's key tasks to audit, with who pulls the SkillsFuture description and 3--5 real job postings before W5
+\end{enumerate}
+\medskip
+{\small Seed roles: \textTBA{Seed roles}\par}
+\vfill
+\al{Halves are for brainstorming: sides are drawn at random in W5, so everyone needs both camps.}
+\note{Part D. Teams run their own time; no minute-by-minute slide. The instructor circulates. Halves are for brainstorming only: sides are still drawn at random in W5. Decision for the instructor: keep the random draw, or let the halves become the sides. TODO: each team's seed-role shortlist and the SkillsFuture links.}
+\end{frame}
+
+% ---- 49. Team Log 1 ----
+\begin{frame}
+\frametitle{Team Log 1}
+\lead{Individual, about half a page, due before next week's class}
+\vfill
+\begin{enumerate}\Large\setstretch{1.3}\setlength{\itemsep}{3mm}
+\item What I did
+\item What AI did
+\item What I checked
+\item Which camp I sketched
+\end{enumerate}
+\vfill
+{\large It feeds the peer-evaluation part of the debate grade\par}
+\vfill
+\note{Part D, end of class. Team Log 1: what I did, what AI did, what I checked, plus which camp I sketched. It feeds the peer-evaluation part of the debate grade (individual contribution, informed by Team Logs 1--3).}
+\end{frame}
+
+% =========================================================== Close
+
+% ---- 50. Before next week ----
+\begin{frame}
+\frametitle{Before Next Week}
+\vfill
+\begin{itemize}\large\setstretch{1.15}\setlength{\itemsep}{2.5mm}
+\item Team Log 1 is due before next week's class
+\item Each member: ask an AI about your team's role and log the claims it makes (we verify them in W5)
+\item One member: pull the SkillsFuture description and 3--5 real job postings
+\item Read The Economist, ``AI models' values are very different from most people's'' (Briefing, 25 June 2026; PDF on eLearn)
+\item Watch MOM, ``How to stay safe from heat stress (2)'', and Bloomberg Television, ``Why AI Might Not Replace Your Job After All'' (YouTube)
+\item Bring one or two comments on each
+\end{itemize}
+\vfill
+\note{By 11:30. The AI claims each member logs are verified in W5's studio, before sides are drawn. The W5 reading and the two W5 videos are from the W5 lesson plan (13 Dec): MOMsingapore, https://www.youtube.com/watch?v=SlXYe00RRW8, and Bloomberg Television (Wall Street Week), https://www.youtube.com/watch?v=EGskcTRnLJ0. None has an entry in references.bib yet, so none carries a footline citation.}
+\end{frame}
+
+% ---- 51. Sources ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\vfill
+{\tiny\setstretch{1}\raggedright
+\textbf{Also shown:} Bloomberg Originals (CityLab), ``How Singapore Uses Science to Stay Cool'', YouTube, \href{https://www.youtube.com/watch?v=PM101DvvG4Q}{\color{srclink}https://www.youtube.com/watch?v=PM101DvvG4Q} \textperiodcentered\ @fentifriedchicken, ``Every Meeting About AI'', YouTube Short, \href{https://www.youtube.com/shorts/nu7QDAr0mes}{\color{srclink}https://www.youtube.com/shorts/nu7QDAr0mes} \textperiodcentered\ Scatterplots and the fitted-line plot adapted from the course's previous INTS101 materials (instructor-provided)\par}
+\note{Not a teaching frame. Generated from course/references.bib (everything cited on a slide), plus the videos and figures that have no bib entry.}
+\end{frame}
+
+% ---- 52. Questions ----
+\lastslide
+
+% =========================================================== Extras (not printed)
+% Frames taken out of the class, kept for reuse. Not compiled.
+\iffalse
+
+%% SHELVED from the old Part A: possible homes W6 Part A (with STAR and the capstone rubric) or W9--10.
+% ---- X1. The capstone partner and mentor (stub; no matching W03 frame) ----
+\begin{frame}
+\frametitle{The Capstone Partner and Mentor}
+\begin{itemize}
+\item \textTBA{The capstone partner and the industry mentor}
+\end{itemize}
+\note{Shelved from the old W4 Part A. Stub: W03 has no frame on this (its ``Inside a Capstone Proposal'' covers the partner only in passing).}
+\end{frame}
+
+%% SHELVED from the old Part A.
+% ---- X2. Reading a job description (stub; W03 Extras X1, "The Job-Description Exercise", launched it) ----
+\begin{frame}
+\frametitle{Reading a Job Description}
+\begin{itemize}
+\item Competency clusters
+\item The sector's language
+\item What each posting asks you to prove
+\item Your gaps
+\end{itemize}
+\textTBA{Frame content}
+\note{Shelved from the old W4 Part A. Stub: the four things to read for, from the W04 plan. W03 Extras X1 (``The Job-Description Exercise'') set up the postings this frame would analyse.}
+\end{frame}
+
+%% SHELVED from the old Part A.
+% ---- X3. Two kinds of competency (stub; no matching W03 frame) ----
+\begin{frame}
+\frametitle{Two Kinds of Competency}
+\textTBA{Frame content}
+\note{Shelved from the old W4 Part A. Stub.}
+\end{frame}
+
+%% SET ASIDE from Part B.
+% ---- X4. The ChatGPT-and-creativity experiment (stub) ----
+\begin{frame}
+\frametitle{The ChatGPT-and-Creativity Experiment}
+\textTBA{Frame content and source}
+\note{Set aside from Part B (W04 plan). Stub: the study isn't named in the plan; add its source to references.bib before use.}
+\end{frame}
+
+%% SET ASIDE from Part C: reuse in W6 or W7, or drop.
+% ---- X5. AI and entry-level jobs (the two Big Questions W13 videos; stub) ----
+\begin{frame}
+\frametitle{AI and Entry-Level Jobs}
+\begin{itemize}
+\item \linkTBA{Big Questions W13 video 1}
+\item \linkTBA{Big Questions W13 video 2}
+\end{itemize}
+\note{Set aside from Part C (W04 plan). The two entry-level-jobs videos from the instructor's Big Questions W13 slides (not in this repo). Tied to the debate question. Stub.}
+\end{frame}
+
+%% REMOVED 13 Dec 2026 (polish round 1). Kept verbatim from the first build.
+% ---- X6. Putting it on a map (TikZ layer stack; no real data) ----
+\begin{frame}
+\frametitle{Putting It on a Map}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[layer/.style={draw=DarkGray, line width=0.6pt, xslant=0.9, yscale=0.5}]
+  \foreach \i/\t/\c in {0/Water/gray!10, 1/Roads/gray!20, 2/Building Density/gray!30, 3/Greenery/gray!40, 4/Temperature/gray!50}{
+    \begin{scope}[yshift=\i*0.72cm]
+      \fill[\c, layer] (0,0) rectangle (3.2,1.0);
+      \draw[layer] (0,0) rectangle (3.2,1.0);
+      \draw[layer, LightGray, line width=0.3pt] (0.8,0) -- (0.8,1.0) (1.6,0) -- (1.6,1.0) (2.4,0) -- (2.4,1.0) (0,0.5) -- (3.2,0.5);
+    \end{scope}
+    \node[anchor=west, font=\small] at (3.9,\i*0.72+0.25) {\t};
+  }
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{itemize}\setstretch{1.15}
+\item Layers are joined by location
+\item The unit of analysis: a grid cell or a neighbourhood
+\item Results can change with how the boundaries are drawn
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part B. About three minutes. A schematic, not real data. Each layer is a map of the same place; joining them by location lets you ask how temperature goes with greenery, density, roads and water. The unit of analysis is a grid cell or a neighbourhood, and the result can change with how the boundaries are drawn (the modifiable areal unit problem, if anyone asks; plain words are enough).}
+\end{frame}
+
+% ---- X7. Regression in plain words (legacy fitted-line plot, cropped; its equation removed) ----
+\begin{frame}
+\frametitle{Regression in Plain Words}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.66\textheight, keepaspectratio]{figures/legacy-regression-groceries.png}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item A fitted line sums up how one thing moves with another: here, bigger households, bigger grocery bills
+\item For heat: temperature explained by greenery, holding building density and distance to water constant
+\item The coefficient answers: other things equal, how much cooler goes with more greenery?
+\end{itemize}
+\end{column}
+\end{columns}
+\srefnote{Plot adapted from the course's previous INTS101 materials (instructor-provided)}
+\note{Part B. About two minutes. The mechanics first, on the legacy plot (household size against weekly groceries, with a fitted line; its equation was cropped out). Then the heat example in words only: no formula and no numbers, since any coefficient has to come from real data. ``Holding constant'' is how regression tries to deal with the confounders on the previous frame, but only the ones you measured.}
+\end{frame}
+
+% ---- X8. Software (text only) ----
+\begin{frame}
+\frametitle{Software}
+\centering
+\vfill
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{4.2cm}>{\raggedright\arraybackslash}p{9.0cm}@{}}
+\toprule
+\textbf{Kind} & \textbf{Examples} \\
+\midrule
+Spreadsheets & Excel \\
+Statistics packages & JASP, R \\
+Python notebooks & Code, results and notes in one place \\
+GIS & QGIS, for putting it on a map \\
+AI assistants & Now write much of the analysis code \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\note{Part B. About a minute. Text only. This week's practical tools: spreadsheets and statistics software. AI assistants now write much of the analysis code, which is why the next frame matters: you still have to be able to explain and reproduce every step.}
+\end{frame}
+
+% ---- X9. Back to the video ----
+\begin{frame}
+\frametitle{Back to the Video}
+\centering
+\begin{tikzpicture}
+  \node[card, text width=8cm, font=\large\bfseries, fill=gray!12, inner sep=6pt] {``Greenery cools the city''};
+\end{tikzpicture}
+
+\vfill
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+What data? & Which sensors, satellites or surveys? \\
+Which design? & A comparison across areas, a natural experiment, a field trial or a simulation? \\
+Which analysis? & Describe, map, relate, compare or model? \\
+What it still can't show & \ldots \\
+\end{tabular}\par}
+\vfill
+\note{Part B, closing, about two minutes. One claim from the video, with the new vocabulary. Ask the room for each row. The last row is the one to dwell on: even a good test of this claim leaves things out (whose heat, indoors, at night). Bridge to the break and to Part C: AI is very good at this kind of number crunching at scale, so who answers for what it concludes?}
+\end{frame}
+
+% ---- X10. Accountability in practice ----
+\begin{frame}
+\frametitle{Accountability in Practice}
+\centering
+\vfill
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{4.4cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+Journals and professional bodies & Authorship rules: a named person stands behind the work \\
+CIS & Cite AI output in a footnote that states the prompt \\
+INTS101 & The AI-use statement in your proposal \\
+\end{tabular}\par}
+\vfill
+\note{Part C. About two minutes. What accountability looks like in practice: journal and professional-body authorship rules; the CIS convention of citing AI output in a footnote that states the prompt; the AI-use statement in the INTS101 proposal.}
+\end{frame}
+
+% ---- X11. The required video (placeholder until it is chosen) ----
+\begin{frame}
+\frametitle{The Required Video}
+\begin{columns}[c]
+\begin{column}{0.53\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.5\textheight}{0.8\linewidth}{\textTBA{Required video, to choose}}\par
+\smallskip
+{\small\linkTBA{Video}\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small
+\item \textTBA{Key points}
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part C. With its discussion, about 13 minutes (this frame about two). Placeholder: a video on who answers for decisions made with AI, still to be chosen. When it is: the whole screenshot, the link, and three or four key points in our own words, as W03's video frame.}
+\end{frame}
+
+% ---- X12. Discussion: the video (closes Part C; draft prompt) ----
+\begin{frame}
+\frametitle{Discussion: The Video}
+\vfill
+{\large\setstretch{1.1} When AI is part of a decision, who should have to explain it, and to whom?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}\small
+\item \textTBA{Follow-ups, once the video is chosen}
+\end{itemize}
+\vfill
+{\small Draws on: \textTBA{The required video}\par}
+\note{Part C, the second discussion, about 13 minutes with the video frame; it closes Part C. Draft prompt from the plan; the follow-ups should pick apart specifics from the video once it is chosen. Bridge to Part D: your team's role, and who answers for its work.}
+\end{frame}
+
+%% SUPERSEDED 13 Dec 2026: replaced by the four data-source frames, the three method frames and the four judgment-call frames. Kept verbatim from the first build.
+% ---- X13. Sensors on the ground ----
+\begin{frame}
+\frametitle{Sensors on the Ground}
+\begin{itemize}\setstretch{1.15}
+\item \textbf{Weather stations}
+\item \textbf{Dense networks} of low-cost sensors
+\item \textbf{Mobile transects:} sensors carried on bikes or cars through a neighbourhood
+\item \textbf{What they record:} air temperature, humidity, wind, radiation
+\end{itemize}
+\vfill
+\textbf{Judgment calls:} calibration, and placement (in the shade or the sun, how high, how far from a wall)
+\vfill
+\note{Part B. About three minutes. Three ways to put sensors on the ground, and what they record. The judgment calls are where a number can quietly go wrong: an uncalibrated sensor, or one in the sun or against a warm wall, measures its spot, not the street.}
+\end{frame}
+
+% ---- X14. Sensors on people (Cozie as the instructor's own example; text only) ----
+\begin{frame}
+\frametitle{Sensors on People}
+\begin{itemize}\setstretch{1.15}
+\item \textbf{Personal exposure} is not the city average
+\item \textbf{Wearables and smartwatch micro-surveys:} Cozie, from last week
+\item \textbf{Thermal-comfort surveys:} how hot people say they feel
+\end{itemize}
+\vfill
+\textbf{What a survey number can't tell you on its own:} it is self-report; who answered, and when?
+\vfill
+\note{Part B. About three minutes. Personal exposure against city averages. Cozie, my own example and a callback to W3: a smartwatch app that asks people short questions about their comfort. Text only for now; the Project Cozie workflow diagram is still to be supplied for W3 and could be reused here. Thermal-comfort surveys ask people to rate how hot they feel. A survey number is self-report: who answers (and who doesn't), and when they were asked, shape it.}
+\end{frame}
+
+% ---- X15. Seeing from space ----
+\begin{frame}
+\frametitle{Seeing From Space}
+\begin{itemize}\setstretch{1.15}
+\item Satellites give land-surface temperature, and a vegetation index for greenery: the video's two maps
+\item Surface temperature is not the air temperature people feel
+\end{itemize}
+\vfill
+\textbf{Judgment calls:} the resolution (what one pixel covers), the time of day of the pass, and cloud cover in the tropics
+\vfill
+\note{Part B. About three minutes. The two maps in the video are satellite products. A roof or a road can be far hotter than the air above it, so surface temperature is not what people feel. Resolution, the time of the overpass and cloud cover in the tropics all decide what the map can show.}
+\end{frame}
+
+% ---- X16. Guess the correlation (legacy scatterplots, cropped to the plot; no answers on the slide) ----
+\begin{frame}
+\frametitle{Guess the Correlation}
+\centering
+\begin{tabular}{@{}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
+\scat{A}{1} &
+\scat{B}{2} &
+\scat{C}{3} \\[2mm]
+\scat{D}{4} &
+\scat{E}{5} &
+\scat{F}{6} \\
+\end{tabular}
+
+\medskip
+\raggedright
+{\small Then: temperature against greenery across Singapore's neighbourhoods. What would the plot look like, and what would its correlation tell you?\par}
+\srefnote{Plots adapted from the course's previous INTS101 materials (instructor-provided)}
+\note{Part B. About four minutes. Whole class, show of hands: for each plot, strong or weak, positive or negative, or no straight-line relationship? The legacy deck's six labels are: strong positive relationship; unrelated and scattered; weak negative relationship; strong negative relationship; unrelated and clustered; curvilinear relationship. It lists them but doesn't pair them with the plots, so this pairing is my reading of the plots (check before class): A unrelated and scattered; B unrelated and clustered; C weak negative; D strong negative; E strong positive; F curvilinear. Then the question the video raises, on the slide.}
+\end{frame}
+
+% ---- X17. Experiments and simulation ----
+\begin{frame}
+\frametitle{Experiments and Simulation}
+\centering
+\vfill
+\begin{tikzpicture}[col/.style={card, fill=gray!8, text width=6.0cm, minimum height=2.4cm, align=left, font=\normalsize}]
+  \node[col] at (0,0) {\textbf{Field Trials}\\[1mm]{\small Test a change on real sites: cool roofs, shading on test sites}};
+  \node[col] at (6.8,0) {\textbf{Simulation}\\[1mm]{\small Cooling Singapore's digital urban climate twin tests scenarios before anything is built}};
+\end{tikzpicture}
+\vfill
+\al{A model is only as good as the measurements it is checked against.}
+\vfill
+\note{Part B. About two minutes. Field trials test a change on real sites (cool roofs, shading). Simulation, like Cooling Singapore's digital twin from the video, tests scenarios before anything is built. But a model is only as good as the measurements it is checked against: which brings us back to the sensors.}
+\end{frame}
+
+% ---- X18. Judgment calls when AI helps (the checklist, in heat terms) ----
+\begin{frame}
+\frametitle{Judgment Calls When AI Helps}
+\begin{itemize}\setstretch{1.05}
+\item[$\square$] What exactly is measured: surface or air, and where does the sensor sit?
+\item[$\square$] Who and where is missing: indoors, at night, outdoor workers?
+\item[$\square$] Correlation or cause?
+\item[$\square$] Is the effect big enough to matter to people, not just statistically significant?
+\item[$\square$] Did the analysis choose itself: the grid size, which variables, hundreds of variants?
+\item[$\square$] Can you explain and reproduce every step the AI wrote?
+\end{itemize}
+\note{Part B. About three minutes. The checklist to run whenever AI helps design or analyse a quantitative study, in heat terms. ``Did the analysis choose itself'': trying hundreds of variants until one works is p-hacking, which comes back in W6. The last question is Dim 4 (Part C): your name is on it.}
+\end{frame}
+
+%% SUPERSEDED 13 Dec 2026 (polish round 1): split into "From the Six Dimensions to a Research Plan (Dims 1-3)" and "(Dims 4-6)".
+% ---- X19. From the six dimensions to a research plan (the one-frame table, first build) ----
+\begin{frame}
+\frametitle{From the Six Dimensions to a Research Plan}
+\centering
+{\small\setstretch{1}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{4.1cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{What It Does for Your Research Plan} \\
+\midrule
+Dim 1: Emotional Investment {\normalfont\color{DarkGray}(W1)} & Pick a question you care about enough to push through the hard parts; curiosity carries a project when AI makes the easy parts trivial \\
+Dim 2: Scales of Context {\normalfont\color{DarkGray}(W2)} & Find the gap: where the written record, and what AI has learned from, thins out is where new evidence is needed. Know what an AI answer rests on before you build on it \\
+Dim 3: Friction and Judgment {\normalfont\color{DarkGray}(W3)} & Make the design decisions: AI can suggest designs, samples and measures; you judge which are worth doing, and push back \\
+Dim 4: Accountability {\normalfont\color{DarkGray}(today)} & Your name is on the proposal: you must be able to explain and defend every part, including what AI did \\
+Dim 5: Liability {\normalfont\color{DarkGray}(W5)} & Know what it costs if your evidence is wrong: check sources, and protect participants' data \\
+Dim 6: Human Connection and Trust {\normalfont\color{DarkGray}(W6)} & Earn the trust of participants, partners and supervisors, which no tool can earn for you \\
+\bottomrule
+\end{tabular}\par}
+\note{Part A. About ten minutes. The dimensions students have met since W1 are not a separate AI topic: each one is a question they will face when they write their proposal. Walk down the rows; ask for one example from a student's own Proposal Step 3 for two or three of them. Dim 4 is today's (Part C), Dim 5 next week, Dim 6 in W6.}
+\end{frame}
+
+%% SUPERSEDED 13 Dec 2026: split into "What a Traditional Methods Course Does" and "How This Course Works".
+% ---- X20. Why this course isn't a methods catalogue (first build) ----
+\begin{frame}
+\frametitle{Why This Course Isn't a Methods Catalogue}
+\vfill
+{\setstretch{1.25}
+A tour of every research method would take a whole course on quantitative methods, and another on qualitative methods.
+
+\medskip
+The step-by-step how-to of a technique, or of building a dataset, is now one of the easiest things to get help with. AI can help with it too.
+
+\medskip
+What is hard is choosing the method that fits the question, knowing what to check, and keeping the judgment calls yourself. That is what this course trains.
+
+\medskip
+So in W4--6, Part B gives you a map of each toolkit and its judgment calls, not a manual. You will go deeper on the methods your own proposal needs.\par}
+\vfill
+\note{Part A. About five minutes. In my own words, as on the slide. The point to land: how-to is cheap now, including from AI; choosing, checking and judging is not. Parts B in W4--6 are maps (quantitative today, qualitative next week), not manuals.}
+\end{frame}
+
+\fi
+\end{document}

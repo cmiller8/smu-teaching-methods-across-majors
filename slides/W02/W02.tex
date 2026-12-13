@@ -46,7 +46,7 @@ pdftitle={INTS101 Methods Across Majors -- Week 2: Fields of Knowledge: How Disc
 % Credit for the Alex Tan screenshots and figures (frames 6-14)
 \newcommand{\alexsrc}{\srefnote{IM Build student demo: Alex Tan, a synthetic student (no real student's data)}}
 % Lead line under a frame title: \lead{<text>}
-\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% \lead is defined in ints101.sty.
 % The W1 question, boxed (frames 18, 38 and 44): \heatquestion
 \newcommand{\heatquestion}{\begin{tikzpicture}
   \node[card, text width=12cm, font=\normalsize\bfseries, fill=gray!12]
@@ -62,8 +62,20 @@ pdftitle={INTS101 Methods Across Majors -- Week 2: Fields of Knowledge: How Disc
   \node[anchor=west, font=\small\bfseries] at (4.15,0.21) {#2\vphantom{Mgh}};
 \end{tikzpicture}}
 % One scale of the climate question (C4-C8), all in the same layout:
-% \scaleframe{<title>}{<\item lines>}{<image description>}{<gauge fill 0-1>}{<gauge level>}{<step 1-5>}
-\newcommand{\scaleframe}[6]{%
+% \scaleframe{<title>}{<\item lines>}{<photo in figures/>}{<gauge fill 0-1>}{<gauge level>}{<step 1-5>}{<credit>}
+% The photo fills the 6.9 x 5.9 cm slot at the same size on every frame (\coverimg).
+% \coverimg{<width>}{<height>}{<file>}: scale the photo to cover the box, then clip
+% it in LaTeX (portrait photos lose top and bottom, landscape photos the sides).
+% The image files themselves are not cropped. Used on C4-C8 and the C9 thumbnails.
+\newsavebox{\coverimgbox}
+\newcommand{\coverimg}[3]{%
+  \sbox{\coverimgbox}{\oldincludegraphics[width=#1]{#3}}%
+  \ifdim\ht\coverimgbox<#2\relax\sbox{\coverimgbox}{\oldincludegraphics[height=#2]{#3}}\fi
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \path[use as bounding box, clip] (0,0) rectangle (#1,#2);
+    \node[inner sep=0pt] at ($(0,0)!0.5!(#1,#2)$) {\usebox{\coverimgbox}};
+  \end{tikzpicture}}
+\newcommand{\scaleframe}[7]{%
 \begin{frame}[t]
 \frametitle{#1\vphantom{Igp}}
 \begin{columns}[T]
@@ -78,12 +90,10 @@ pdftitle={INTS101 Methods Across Majors -- Week 2: Fields of Knowledge: How Disc
 \end{minipage}
 \end{column}
 \begin{column}{0.5\textwidth}
-\begin{tikzpicture}
-  \draw[DarkGray, dashed, line width=0.6pt, fill=gray!6] (0,0) rectangle (6.9,5.9);
-  \node[text width=6cm, align=center, font=\small] at (3.45,2.95) {\textTBA{#3}};
-\end{tikzpicture}
+\coverimg{6.9cm}{5.9cm}{#3}
 \end{column}
 \end{columns}
+\srefnote{#7}
 \end{frame}}
 
 \begin{document}
@@ -329,10 +339,12 @@ Pillar shares: A 33\%, B 33\%, C 18\%, D 16\% of his competency evidence
   \node[yr, fill=gray!32] (b) at (7.1,0) {Years 3--4: Use It to Position Yourself for Work};
   \draw[arrow] (a) -- (b);
   \node[dt] at (0,-0.75) {The courses, internships and capstone or thesis that fill it out};
-  \node[dt] at (7.1,-0.75) {Job descriptions, STAR stories and proof clauses, coming in W4--6 and W10};
+  \node[dt] at (7.1,-0.75) {Job descriptions, STAR stories and proof clauses, coming in W5--6};
 \end{tikzpicture}
 \vfill
-\note{Part A. About two minutes. In Years 2--3 the snapshot helps you plan your competency mix: which courses, internships and capstone or thesis fill out the thin areas. In Years 3--4 you use it to position yourself for work: job descriptions, STAR stories and proof clauses, which come in W4--6 and W10.}
+Read as a picture, your mix becomes your competency map (W5--6)
+\vfill
+\note{Part A. About two minutes. In Years 2--3 the snapshot helps you plan your competency mix: which courses, internships and capstone or thesis fill out the thin areas. In Years 3--4 you use it to position yourself for work: job descriptions, STAR stories and proof clauses, which come in W5--6. Read as a picture, the mix becomes the competency map that later weeks (W5--6) build on.}
 \end{frame}
 
 % ---- 16. Your own snapshot ----
@@ -611,7 +623,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
   \foreach \i/\s in {0/Global, 1/Regional, 2/City, 3/Group, 4/Individual}{
     \node[rung] at (\i*2.35, -\i*0.72) {\s};}
   \draw[-{Stealth[length=2.5mm]}, line width=1pt, DarkGray] (-0.4,-1.05) -- (8.0,-3.65);
-  \node[anchor=north east, font=\small, text=DarkGray, text width=4.6cm, align=left] at (3.9,-2.05)
+  \node[anchor=north west, font=\small, text=DarkGray, text width=4.6cm, align=left] at (-0.4,-3.0)
     {The closer to people, the less AI can see};
 \end{tikzpicture}
 \note{Part C. About two minutes. The W1 question, walked down five scales: global, regional, city, group, individual. At each step the context gets tighter and the written record gets thinner, so what AI can see shrinks. The next five frames take one step each.}
@@ -622,7 +634,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
   \item Singapore's place in the global climate is very well studied
   \item Global temperature records, climate models, international assessment reports
   \item A huge written record: AI can piece much of it together}%
-  {Image: the globe, or a world temperature map}{0.92}{High}{1}
+  {figures/scale-global-globe.jpg}{0.92}{High}{1}{Photo: Mikhail Nilov / Pexels}
 \note{Part C. About two minutes. The global scale is where the written record is largest, so this is where AI can see most.}
 
 % ---- 40. C5 Regional: Southeast Asia ----
@@ -630,7 +642,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
   \item The context tightens: climate projections refined for the region and its monsoon
   \item Still published, and still in what models learn from
   \item But thinner, and more of it sits in reports than on the open web}%
-  {Image: a map of Southeast Asia and the monsoon}{0.72}{Medium-high}{2}
+  {figures/scale-regional-monsoon-rain.jpg}{0.72}{Medium-high}{2}{Photo: Md Nadim Mahmud / Pexels}
 \note{Part C. About two minutes. Regional projections exist and are published, but there is less of them, and more sits in reports than on the open web.}
 
 % ---- 41. C6 City: Singapore ----
@@ -638,7 +650,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
   \item Tighter again: the urban heat island, HDB flats, air-con habits, moving between shade and cool
   \item Much of it is cultural, social and tacit, and specific to Singapore
   \item It doesn't generalise from the world's internet or literature}%
-  {Image: an HDB estate, a hawker centre or an urban heat map of Singapore}{0.5}{Medium}{3}
+  {figures/scale-city-singapore.jpg}{0.5}{Medium}{3}{Photo: RealCereal / Pexels}
 \note{Part C. About two minutes. At the city scale much of what matters is cultural, social and tacit: how people in Singapore actually live with heat. Little of that generalises from the world's internet or literature.}
 
 % ---- 42. C7 Group: a specific group of outdoor workers ----
@@ -646,7 +658,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
   \item ``Outdoor workers and heat'' is in the literature
   \item A specific group is not: one trade, one site, one season, one set of routines
   \item This is where AI starts to go blind}%
-  {Image: outdoor workers in the sun}{0.22}{Low}{4}
+  {figures/scale-group-outdoor-workers.jpg}{0.22}{Low}{4}{Photo: Komet Flicker / Pexels}
 \note{Part C. About two minutes. The general topic is published; a specific group, with its own trade, site, season and routines, is not. This is where AI starts to go blind.}
 
 % ---- 43. C8 Individual ----
@@ -654,7 +666,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
   \item One person's heat, in time and place
   \item Where they walk and when, what they wear, how their body copes, what they do about it
   \item No dataset has this}%
-  {Image: one person's day, a clock and a street}{0.04}{Near zero}{5}
+  {figures/scale-individual-surveyor.jpg}{0.04}{Near zero}{5}{Photo: Farah Sayyed / Pexels}
 \note{Part C. About two minutes. One person's heat, in time and place. No dataset holds it, so AI is nearly blind here; this is the scale where students' own evidence counts most.}
 
 % ---- 44. C9 Scales of context: the climate question ----
@@ -665,8 +677,10 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
 
 \medskip
 \begin{tikzpicture}
-  \foreach \i/\s/\e/\c in {0/Global/{The climate record}/35, 1/Regional/{Southeast Asian cities}/27,
-                           2/City/{Singapore's heat maps}/19, 3/Group/{Outdoor workers}/11, 4/Individual/{One resident's day}/5}{
+  \foreach \i/\s/\e/\c/\f in {0/Global/{The climate record}/35/global-globe, 1/Regional/{Southeast Asian cities}/27/regional-monsoon-rain,
+                           2/City/{Singapore's heat maps}/19/city-singapore, 3/Group/{Outdoor workers}/11/group-outdoor-workers,
+                           4/Individual/{One resident's day}/5/individual-surveyor}{
+    \node[anchor=south, inner sep=0pt] at (\i*2.8,0.5) {\coverimg{2.5cm}{1.5cm}{figures/scale-\f.jpg}};
     \node[draw=DarkGray, fill=partC!\c, rounded corners=2pt, minimum width=2.5cm, minimum height=0.8cm,
       font=\small\bfseries] (s\i) at (\i*2.8,0) {\s};
     \node[anchor=north, text width=2.5cm, align=center, font=\small] at (\i*2.8,-0.55) {\e};
@@ -678,6 +692,7 @@ Each publication belongs to one Topic, and each Topic to one Topic Cluster.\sref
 
 \medskip
 \al{Where AI goes blind is where your own evidence counts most.}
+\srefnote{Photos: Mikhail Nilov, Md Nadim Mahmud, RealCereal, Komet Flicker, Farah Sayyed / Pexels}
 \note{Part C. About two minutes. The summary: all five scales on one diagram, with the written record thinning as the context gets closer to people. The arrow is the question to argue about, not a measurement. Read the line: where AI goes blind is where your own evidence counts most.}
 \end{frame}
 
@@ -898,14 +913,14 @@ Submit it on eLearn.
 % ---- 57. Before next week (Proposal Step 2 and the W3 preparation only) ----
 \begin{frame}
 \frametitle{Before Next Week}
-\begin{itemize}\setstretch{1.1}
+\begin{itemize}\large\setstretch{1.1}
 \item Proposal Step 2: your competency mix and where it points, due before W3 on eLearn
-\item Read Agrawal, Gans \& Goldfarb, \emph{Prediction Machines}, ch.~7--8 (presented in class)\sref{Agrawal2018}
-\item Read The Economist, ``Does AI stop children from learning?'' (Graphic detail, 18 Aug 2026; PDF on eLearn; discussed in Part C)\sref{Economist2026Children}
-\item Watch the two friction clips (discussed in Part C): \href{https://youtube.com/shorts/5klhOEkdCQ4}{\color{srclink}youtube.com/shorts/5klhOEkdCQ4} and \href{https://youtu.be/sDf_TgzrAv8}{\color{srclink}youtu.be/sDf\_TgzrAv8}\sref{NoRules2025,JimAI2025}
+\item Read Agrawal, Gans \& Goldfarb, \emph{Prediction Machines}, ch.~7--8\sref{Agrawal2018}
+\item Read The Economist, ``AI is swallowing maths. Is economics next?'' (Finance \& economics, 19 Nov 2026; PDF on eLearn; discussed in Part C)\sref{Economist2026Maths}
+\item Watch ``Why AI Makes the Humanities More Important Than Ever'' (IBM Technology, about 14 min; discussed in Part C): \href{https://www.youtube.com/watch?v=l-QPwk_f4eE}{\color{srclink}youtube.com/watch?v=l-QPwk\_f4eE}\sref{IBM2026Humanities}
 \item Bring one or two comments on each
 \end{itemize}
-\note{By 11:30. W3: Part B continues research cultures, narrowing from cities to heat; Part C is prediction vs judgment. Debate teams are announced at the end of W3.}
+\note{By 11:30. W3: Part B continues research cultures, narrowing from cities to heat; Part C is prediction vs judgment; the two friction clips are played in class, so they are not preparation. Debate teams are posted on eLearn before W4.}
 \end{frame}
 
 % ---- 58. Sources ----

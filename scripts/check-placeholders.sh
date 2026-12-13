@@ -1,9 +1,10 @@
 #!/bin/sh
-# List the placeholders left in a deck: \visual, \linkTBA, \qrTBA, and any
+# List the placeholders left in a deck: \visual, \linkTBA, \qrTBA, \textTBA, and any
 # \imageframe whose image is not yet in the deck's figures/ folder (it renders a
 # \visual placeholder until the file is added).
 # Usage: ./scripts/check-placeholders.sh W01   (or: template)
-# Prints file:line, the macro and its description; ignores LaTeX comments.
+# Prints file:line, the macro and its description; ignores LaTeX comments and
+# unprinted \iffalse ... \fi blocks (e.g. a deck's Extras).
 # Exit status: 0 when none remain (the deck is finished), 1 when some remain.
 set -eu
 
@@ -32,8 +33,11 @@ awk -v f="${file#"$root"/}" -v figdir="$(dirname "$file")/figures" '
         if (c == "%") break
         out = out c
     }
+    # Skip unprinted blocks: from a line starting \iffalse to the line starting \fi
+    if (out ~ /^[ \t]*\\iffalse([^A-Za-z]|$)/) { skipping = 1; next }
+    if (skipping) { if (out ~ /^[ \t]*\\fi([^A-Za-z]|$)/) skipping = 0; next }
     rest = out
-    while (match(rest, /\\(visual|linkTBA|qrTBA)([^A-Za-z]|$)/)) {
+    while (match(rest, /\\(visual|linkTBA|qrTBA|textTBA)([^A-Za-z]|$)/)) {
         tail = substr(rest, RSTART)
         macro = substr(rest, RSTART + 1, RLENGTH - 1); sub(/[^A-Za-z]$/, "", macro)
         desc = ""

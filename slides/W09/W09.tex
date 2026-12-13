@@ -1,0 +1,744 @@
+\documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{ints101}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}% Sources frame
+\hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
+%
+% Enter presentation title to populate PDF metadata:
+pdftitle={INTS101 Methods Across Majors -- Week 9: Building the Proposal: From Question to Method}}
+
+% Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
+% Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
+% Built from background-work/plans/W09_lesson_plan.md (snapshot 13 Dec 2026, refreshed); frame
+% order follows its "Draft Deck Skeleton (W09)". Field tables and rubric from
+% background-work/plans/W11-13_proposal_and_oral_exam.md. Structure and look follow W05 and W04
+% (both after polish round 1). Frame list in outline.md. No figure files: every visual is TikZ.
+% W9 opens the Creating Knowledge half. Parts A and B merge into one lecture; Parts C and D merge
+% into Research Plan Workshop 1 (trios).
+% Run sheet:
+%   9:00-10:05   merged lecture, Parts A and B: A ~15; B ~40, then the discussion ~10
+%   10:05-10:15  break
+%   10:15-11:30  Research Plan Workshop 1: briefing 10; round 1 30 (solo 10, trios 12, class 8);
+%                round 2 30 (solo 10, trios 12, class 8); close 5
+% Proposal Step 4 is due before next week's class.
+% TODO: check the class date against the academic calendar (W8 is recess).
+% The CIS guides are paraphrased only (no copied text, no screenshots).
+% Frames taken out are in the Extras block (\iffalse) before \end{document}.
+% Citations print only in the footline (\sref and \srefnote add no markers).
+
+\newcommand{\weeklabel}{Week 9}
+\newcommand{\classdate}{Thursday 11 March 2027}% TODO: check against the academic calendar (W8 is recess)
+
+\title{Building the Proposal: From Question to Method}
+
+% Multi-line text inside figures is single-spaced and never hyphenated (as in W03-W05).
+\tikzset{every node/.append style={execute at begin node={\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\tikzset{
+  card/.style={draw=BlackGray, rounded corners=2pt, line width=0.6pt, align=center,
+    inner sep=3pt, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=DarkGray},
+  chip/.style={rounded corners=2pt, inner sep=2pt, font=\small\bfseries, text=white,
+    minimum height=0.45cm}
+}
+% Lead line under a frame title: \lead{<text>}
+% \lead is defined in ints101.sty.
+% The lead line on all four scoping frames (as the W04 and W05 judgment-call frames)
+\newcommand{\scopelead}{\lead{AI will hand you a framework. The parameters are your call: these are the scoping judgments.}}
+% A scoping frame body (W4 and W5 merged): \scopecols{<numbers items>}{<words items>}{<your call>}
+\newcommand{\scopecols}[3]{%
+  \par\smallskip
+  \begin{tikzpicture}[hd/.style={chip, fill=BlackGray, minimum width=7.0cm, minimum height=0.62cm, font=\normalsize\bfseries},
+                      bx/.style={card, fill=gray!8, text width=6.7cm, minimum height=2.75cm, align=left, font=\normalsize, anchor=north, inner sep=5pt}]
+    \node[hd] at (0,0)    {If your evidence is numbers};
+    \node[hd] at (7.35,0) {If your evidence is words and observations};
+    \node[bx] at (0,-0.42)    {\begin{itemize}\setlength{\itemsep}{2pt}#1\end{itemize}};
+    \node[bx] at (7.35,-0.42) {\begin{itemize}\setlength{\itemsep}{2pt}#2\end{itemize}};
+  \end{tikzpicture}\par
+  \medskip
+  \begin{tikzpicture}
+    \node[card, fill=gray!20, draw=BlackGray, text width=14.0cm, align=left, font=\large, inner sep=5pt]
+      {\textbf{Your call:} #3};
+  \end{tikzpicture}\par}
+% A workshop round as a three-step strip: \roundstrip{<solo>}{<trios>}{<class>}
+\newcommand{\roundstrip}[3]{%
+  \begin{tikzpicture}[st/.style={chip, fill=partD, minimum width=4.3cm, minimum height=0.75cm, font=\large\bfseries},
+                      tk/.style={card, fill=gray!8, text width=4.0cm, minimum height=2.9cm, anchor=north, font=\normalsize, inner sep=5pt}]
+    \foreach \i/\t in {0/Solo \textperiodcentered\ 10 min, 1/Trios \textperiodcentered\ 12 min, 2/Class \textperiodcentered\ 8 min}{
+      \node[st] (s\i) at (\i*4.85,0) {\t};
+    }
+    \draw[arrow] (s0) -- (s1);
+    \draw[arrow] (s1) -- (s2);
+    \node[tk] at (0,-0.6)    {#1};
+    \node[tk] at (4.85,-0.6) {#2};
+    \node[tk] at (9.7,-0.6)  {#3};
+  \end{tikzpicture}}
+% Divider for the merged workshop (Parts C and D), in the studio colour, laid out as \partslide.
+% \workshopslide{<title>}{<minutes>}{<subtitle>}
+\newcommand{\workshopslide}[3]{%
+  \begin{frame}[plain]
+    \centering\vfill
+    {\Huge\bfseries\singlespacing\textcolor{partD}{#1}\par}\bigskip
+    {\Large\textcolor{partD}{Research Plan Workshop in trios \textperiodcentered\ Parts C and D \textperiodcentered\ #2}\par}
+    \vspace{6mm}%
+    {\parbox{0.8\textwidth}{\centering\large\setstretch{1}\color{BlackGray}#3}\par}
+    \vfill
+  \end{frame}}
+% Credit line for frames that paraphrase the CIS proposal guides (paraphrased, never copied)
+\newcommand{\cissrc}{\srefnote{CIS Senior Thesis Guide (INTS401), 2026; CIS Capstone Project Guide (INTS402/403), 2026 (both paraphrased)}}
+
+\begin{document}
+
+% =========================================================== Opening
+
+% ---- 1. Cover ----
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ---- 2. Agenda (no frame title; minutes from the W9 run sheet) ----
+\begin{frame}
+What I assume you have already done:
+\begin{itemize}
+\agendaitem{prep}{Nothing to read or watch this week: have your Proposal Steps 1--3 to hand for the workshop}
+\end{itemize}
+\medskip
+What I would like to cover today (times approximate):
+\begin{itemize}
+\agendaitem{partA}{The Proposal: What You Submit and How It's Graded -- 15 min}
+\agendaitem{partB}{From Question to Method, With a Discussion -- 50 min}
+\agendaitem{breakgray}{Break -- 10 min}
+\agendaitem{partD}{Research Plan Workshop 1 (Trios) -- 75 min}
+\end{itemize}
+\note{Before 9:00. Run sheet: one merged lecture, 9:00--10:05 (Part A about 15 minutes; Part B about 40, then the discussion about 10); break 10:05--10:15; Research Plan Workshop 1, 10:15--11:30 (Parts C and D merged: briefing 10, round 1 30, round 2 30, close 5). No reading and no video this week. Proposal Step 4 is due before next week's class.}
+\end{frame}
+
+% =========================================================== Part A
+% Taught, with no in-class activity. About 15 min. Larger type and fewer words (as the W4-6 polish).
+
+% ---- 3. Divider A (W9 opens the Creating Knowledge half) ----
+\partslide[][W9 opens the second half of the course: Creating Knowledge.]{A}{The Proposal: What You Submit and How It's Graded}{15 min}
+\note{Part A, 9:00--9:15. Where we are (2 min), one proposal in two formats (3), the same logic underneath (2), how it's graded (3), the AI-use statement and the video pitch (2), the road from here (3).}
+
+% ---- 4. Where we are (the debate is done; the second half starts) ----
+\begin{frame}
+\frametitle{Where We Are}
+\centering
+\vfill
+\begin{tikzpicture}[h/.style={card, text width=5.6cm, minimum height=1.6cm, font=\large}]
+  \node[h, fill=gray!12] (e) at (0,0) {\textbf{Exploring and Utilising Knowledge}\\[1mm]{\normalsize\color{DarkGray}W1--7: done, with the debate}};
+  \node[h, fill=indiv!15, draw=indiv, line width=1pt] (c) at (7.4,0) {\textbf{Creating Knowledge}\\[1mm]{\normalsize\color{DarkGray}W9--13: starts today}};
+  \draw[arrow] (e) -- (c);
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}\large\setstretch{1.1}
+\item From today, the course is about your proposal
+\item You submit it in W11 and defend it in the oral exam in W12--13
+\item Consultations open in W9--10
+\end{itemize}
+\vfill
+\note{Part A, 9:00--9:15. About two minutes. The debate is done; from today the course turns fully to the proposal. It is due in W11 and defended in the oral exam in W12--13. Consultations open in W9--10; sign-ups at the end of today's workshop.}
+\end{frame}
+
+% ---- 5. One proposal, two formats (field structure as W03's "Inside a Senior Thesis Proposal" and
+% "Inside a Capstone Proposal"; fields and limits from the W11-13 plan; CIS guides paraphrased) ----
+\begin{frame}
+\frametitle{One Proposal, Two Formats}
+\centering
+\begin{tikzpicture}[hd/.style={chip, fill=indiv, minimum width=7.0cm, minimum height=0.7cm, font=\large\bfseries},
+                    fd/.style={card, fill=gray!8, text width=6.7cm, align=left, anchor=north, inner sep=4pt},
+                    tot/.style={font=\normalsize\bfseries, text=indiv}]
+  % Research Track: senior thesis proposal
+  \node[hd] at (0,0) {Senior Thesis Proposal};
+  \foreach \j/\f/\w in {0/Abstract/{Your question and why it matters},
+                        1/Motivation/{The problem, the gap, your hypotheses},
+                        2/Methodology/{Methods and data, and why; IRB if needed},
+                        3/Research Plan/{A timeline table, literature to report}}{
+    \node[fd, minimum height=1.1cm] at (0,-0.5-\j*1.2) {{\normalsize\textbf{\f}}\\{\small\color{DarkGray}\w}};
+  }
+  \node[tot, anchor=north] at (0,-5.3) {1,150 words + a timeline table};
+  % Professional Track: capstone proposal
+  \node[hd] at (7.35,0) {Capstone Proposal};
+  \foreach \j/\f/\w in {0/Executive Summary/{The problem and why it's needed},
+                        1/Partner and Industry Summary/{Sponsor, users, advisors, mentors},
+                        2/Project Description/{Solution, methods, data, timeline}}{
+    \node[fd, minimum height=1.5cm] at (7.35,-0.5-\j*1.6) {{\normalsize\textbf{\f}}\\{\small\color{DarkGray}\w}};
+  }
+  \node[tot, anchor=north] at (7.35,-5.3) {900 words};
+\end{tikzpicture}
+\par
+{\large Write the one for your track\par}
+\cissrc
+\note{Part A. About three minutes. The two CIS formats, as in W3 (``Inside a Senior Thesis Proposal'' and ``Inside a Capstone Proposal''). Senior thesis (Research Track): abstract 150 words, motivation 500, methodology 500, plus a research-plan timeline table; 1,150 words in total. Capstone (Professional Track): executive summary 250, partner and industry summary 150, project description 500; 900 words. The limits are maximums and exclude the title page, references, tables and the AI-use statement; state your word count at the end. The INTS101 additions: the degree connection sits in the motivation or the executive summary; the methods, data and why sit in the methodology or the project description. Students write the one for their track.}
+\end{frame}
+
+% ---- 6. The same logic underneath (five numbered cards) ----
+\begin{frame}
+\frametitle{The Same Logic Underneath}
+\centering
+\vfill
+{\Large Both formats ask for the same five things\par}
+\bigskip
+\begin{tikzpicture}[n/.style={card, fill=gray!8, text width=2.45cm, minimum height=3.3cm, font=\large, anchor=north}]
+  \foreach \i/\t in {1/{The problem, and who it matters to}, 2/{The question, or the aim}, 3/{The method and the data},
+                     4/{Why this method beats the obvious alternative}, 5/{A realistic plan}}{
+    \node[n] at (\i*2.9,0) {{\huge\bfseries\color{indiv}\i}\\[2mm]\t};
+  }
+\end{tikzpicture}
+\vfill
+{\large\al{The rest of W9--10 teaches these five, for both formats at once.}\par}
+\vfill
+\note{Part A. About two minutes. The two formats use different words for the same five things: the problem and who it matters to; the question (or, in a capstone, the project's aim); the method and the data; why that method beats the obvious alternative; and a realistic plan. Everything from here to the end of W10 is taught for both formats at once.}
+\end{frame}
+
+% ---- 7. How it's graded (criteria and weights from the W9 plan; "where the grader looks" from the
+% W11-13 plan, "Where the rubric reads each criterion") ----
+\begin{frame}
+\frametitle{How It's Graded}
+\centering
+\vfill
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{4.3cm}>{\centering}p{1.5cm}>{\raggedright}p{3.7cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Weight} & \multicolumn{2}{c}{\textbf{Where the Grader Looks}} \\
+\cmidrule(l){3-4}
+ & & \textbf{Thesis} & \textbf{Capstone} \\
+\midrule
+Context and Problem & 20\% & Abstract, motivation & Executive summary \\
+Connection to Your Degree and Track & 20\% & Motivation & Executive summary, partner summary \\
+Question and Scope & 15\% & Abstract & Executive summary, project description \\
+Methods & \textbf{30\%} & Methodology, research plan & Project description \\
+Justification & 15\% & Methodology & Project description \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\note{Part A. About three minutes. The five criteria and their weights, as shares of the proposal mark (the proposal is 15\% of the course grade). The two right-hand columns say where the grader reads each criterion in each format. Methods is the heaviest single criterion, and with justification it is 45\%: that is why the rest of W9--10 is about choosing and defending the method. Strong context and problem: a real problem, who it matters to, what is known and the gap. Strong justification: why these methods beat the obvious alternative, and what they can't show.}
+\end{frame}
+
+% ---- 8. Also required: AI-use statement and video pitch (two cards; W11-13 plan) ----
+\begin{frame}
+\frametitle{Also Required: AI-Use Statement and Video Pitch}
+\centering
+\vfill
+\begin{tikzpicture}[r/.style={card, fill=gray!8, text width=6.4cm, minimum height=3.9cm, align=left, font=\large, anchor=north, inner sep=6pt}]
+  \node[r] at (0,0) {\textbf{The AI-Use Statement}\\{\normalsize\color{DarkGray}With the proposal, in W11}\\[2mm]
+    About 150 words: what AI did, what you changed, what you checked\\[1.5mm]
+    Required, not scored\\[1.5mm]
+    Any AI-generated text gets a footnote: the tool and the prompt};
+  \node[r] at (7.1,0) {\textbf{Proposal Step 6: The Video Pitch}\\{\normalsize\color{DarkGray}In W11}\\[2mm]
+    Two minutes\\[1.5mm]
+    What your proposal asks, and why it matters to you\\[1.5mm]
+    Watched before your oral exam};
+\end{tikzpicture}
+\vfill
+\cissrc
+\note{Part A. About two minutes. The AI-use statement: about 150 words, not counted in the word limit; what AI was used for (search, summarising, drafting, editing, coding), what you changed or rejected, and what you checked against sources; then, using the six dimensions, where the project itself will and won't use AI. It is required but not scored: the proposal is graded on its substance, and ownership is tested in the oral exam. The footnote is the CIS convention: any AI-generated text is acknowledged with the tool and the prompt. The video pitch (Proposal Step 6, W11) is two minutes, watched before the exam, so there are no pitches in the room; it counts toward the weekly task, not the proposal grade.}
+\end{frame}
+
+% ---- 9. The road from here (TikZ timeline; the W3 message underneath) ----
+\begin{frame}
+\frametitle{The Road From Here}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.75cm]
+  \draw[DarkGray, line width=1pt] (0,0) -- (3,0);
+  \foreach \i/\w/\sub/\what in {0/W9/{Proposal Step 4}/{Question, literature, gap, draft method},
+                                1/W10/{Proposal Step 5}/{Design, scope and ethics; peer review},
+                                2/W11/{Submit}/{The proposal and the video pitch}}{
+    \fill[indiv] (\i,0) circle (5pt);
+    \node[font=\Large\bfseries] at (\i,0.65) {\w};
+    \node[anchor=north, font=\large\bfseries, text=indiv] at (\i,-0.3) {\sub};
+    \node[anchor=north, text width=3.3cm, align=center, font=\normalsize] at (\i,-0.95) {\what};
+  }
+  \node[font=\normalsize\bfseries, text=indiv] at (0,1.25) {Today};
+  \fill[BlackGray] (3,0) circle (6pt);
+  \node[font=\Large\bfseries] at (3,0.65) {W12--13};
+  \node[anchor=north, font=\large\bfseries] at (3,-0.3) {The Oral Exam};
+  \node[anchor=north, text width=3.3cm, align=center, font=\normalsize] at (3,-0.95) {Explained in W10};
+\end{tikzpicture}
+\vfill
+{\Large This is practice: the real capstone or thesis comes in Years 3--4\par}
+\vfill
+\note{Part A, closing. About three minutes. Proposal Step 4 today (question, literature, gap, draft method), due before next week's class. Proposal Step 5 in W10: design, scope and ethics, the AI-use statement and a full-draft peer review. Submission in W11, with the video pitch. The oral exam in W12--13, explained in W10. The W3 message again: the real capstone or thesis comes in Years 3--4, and the CIS guides hold the details; this proposal is practice.}
+\end{frame}
+
+% =========================================================== Part B
+% About 40 min of input, then the discussion (~10 min). Time budget from the plan: where your
+% proposal fits ~6, sharpening the question ~5, literature tools and verifying ~8, the gap ~3,
+% choosing a method ~3, scoping ~12 (with the pair check), working with AI ~3.
+% Methods are recalled, not retaught. W9 scopes the study; W10 tests whether it can be done.
+
+% ---- 10. Divider B ----
+\partslide[][You've seen how six weeks of research works. Now: where does your proposal fit, and what will you choose?]{B}{From Question to Method}{40 min}
+\note{Part B, 9:15--9:55, then the discussion to 10:05. Read the bridge line. Where your proposal fits (about 6 minutes, two frames), sharpening the question (5), literature tools and verifying (8), the gap (3), choosing a method (3), the four scoping frames and the pair check (12: the centre of Part B), working with AI (3). Then the discussion, about 10.}
+
+% ---- 11. Where does your proposal fit? The map from W1-6 (one row per week, with its dimension) ----
+\begin{frame}
+\frametitle{Where Does Your Proposal Fit? The Map From W1--6}
+\centering
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\bfseries}p{0.9cm}>{\raggedright}p{2.6cm}>{\raggedright}p{6.0cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{Week} & \textbf{What It Taught} & \textbf{What It Now Asks of Your Proposal} & \textbf{Dimension Introduced} \\
+\midrule
+W1 & Curiosity & What do you care about enough to push through the hard parts? & \dimicon{1} \dimname{1} \\
+W2 & Scales of context & At what scale does it sit: global, regional, city, group, individual? & \dimicon{2} \dimname{2} \\
+W3 & Research cultures & Which family is it in, and which kind of question is it? & \dimicon{3} \dimname{3} \\
+W4 & Quantitative evidence & Would numbers answer it? & \dimicon{4} \dimname{4} \\
+W5 & Qualitative evidence & Would words and observations answer it? & \dimicon{5} \dimname{5} \\
+W6 & Rigour and trust & What would make a reader trust your answer? & \dimicon{6} \dimname{6} \\
+\bottomrule
+\end{tabular}\par}
+\note{Part B. About three minutes. One row per week, W1--6, each with its dimension: the six dimensions are the spine of the semester, and each now asks a question of your proposal. W1, curiosity (Dim 1): what do you care about enough to push through the hard parts? W2, scales of context (Dim 2): global, regional, city, group or individual? W3, research cultures (Dim 3): which family, and which kind of question (descriptive, explanatory, exploratory)? W4 (Dim 4): would numbers answer it? W5 (Dim 5): would words and observations? W6 (Dim 6): what would make a reader trust your answer?}
+\end{frame}
+
+% ---- 12. Place yourself (a 3-minute individual prompt; the heat question as the worked example) ----
+\begin{frame}
+\frametitle{Place Yourself}
+\lead{Write four words that place your proposal}
+\centering
+\vfill
+\begin{tikzpicture}[lb/.style={chip, fill=BlackGray, minimum width=3.3cm, minimum height=1.2cm, text width=3.1cm, align=center, font=\normalsize\bfseries},
+                    bl/.style={draw=BlackGray, line width=0.6pt, minimum width=3.3cm, minimum height=1.15cm},
+                    ex/.style={text width=3.3cm, align=center, font=\large, text=gray}]
+  \foreach \i/\l/\e in {0/Research Culture/Human health, 1/{Quant, Qual or Both}/Both,
+                        2/Scale/{Group (outdoor workers)}, 3/Kind of Question/Explanatory}{
+    \node[lb] at (\i*3.6,0) {\l};
+    \node[bl] at (\i*3.6,-1.3) {};
+    \node[ex, anchor=north] at (\i*3.6,-2.65) {\e};
+  }
+  \draw[gray, dashed] (-1.65,-2.25) -- (12.45,-2.25);
+  \node[anchor=north west, font=\small\bfseries, text=gray] at (-1.65,-2.25) {Worked example: the heat question};
+\end{tikzpicture}
+\vfill
+{\large Three minutes, on your own\par}
+\vfill
+\note{Part B. About three minutes, individual: no frame beyond this prompt. Each student writes four words: research culture; quantitative, qualitative or both; the scale; the kind of question. The worked example, in grey, is the heat question from W1--5: the human-health culture; both; the group scale (outdoor workers); explanatory. The four words go into Proposal Step 4 and carry into the workshop after the break.}
+\end{frame}
+
+% ---- 13. Sharpening the question (three-step ladder; the heat example walked up it; W03's
+% "Kinds of Research Questions" as a reminder strip) ----
+\begin{frame}
+\frametitle{Sharpening the Question}
+\centering
+\begin{tikzpicture}[rg/.style={chip, fill=BlackGray, minimum width=3.5cm, minimum height=0.9cm, font=\large\bfseries},
+                    ex/.style={card, fill=gray!8, text width=8.9cm, minimum height=0.9cm, align=left, font=\normalsize, anchor=west}]
+  \node[rg] (t) at (0,0)     {Topic};
+  \node[rg] (p) at (0.6,1.25) {Problem};
+  \node[rg] (q) at (1.2,2.5)  {Answerable Question};
+  \draw[arrow] (t.north) -- ++(0,0.42) -| (p.south);
+  \draw[arrow] (p.north) -- ++(0,0.42) -| (q.south);
+  \node[ex] at (3.3,0)    {Heat in Singapore};
+  \node[ex] at (3.3,1.25) {Heat-stress guidance exists; do outdoor workers follow it?};
+  \node[ex] at (3.3,2.5)  {Why do outdoor workers on one kind of site follow, or skip, the guidance on hot afternoons?};
+\end{tikzpicture}
+\par\medskip
+\raggedright
+{\large\textbf{Answerable} for a 1--2 CU project: one group, one place, one season, and evidence you can actually reach in the time you have\par}
+\vfill
+\centering
+\begin{tikzpicture}[k/.style={card, fill=white, draw=DarkGray, text width=4.2cm, font=\small}]
+  \node[k] at (0,0)   {\textbf{Descriptive:} what is happening?};
+  \node[k] at (4.6,0) {\textbf{Explanatory:} why is it happening?};
+  \node[k] at (9.2,0) {\textbf{Exploratory:} what's going on, when little is known?};
+  \node[anchor=east, font=\small\bfseries, text=DarkGray] at (-2.3,0) {W3};
+\end{tikzpicture}
+\note{Part B. About five minutes. From topic to problem to answerable question, with the heat example carried up the ladder. The rungs are illustrations, not claims about the evidence. ``Answerable'' means answerable with the time and access a student has, for a 1--2 CU capstone or thesis: scoped to a group, a place and a time, with evidence you can actually reach. The strip at the bottom recalls W3's three kinds of question; the heat question at the top rung is explanatory.}
+\end{frame}
+
+% ---- 14. Literature tools (1): library databases, Google Scholar, citation chasing ----
+\begin{frame}
+\frametitle{Literature Tools (1): Search and Chase}
+\centering
+\vfill
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.6cm}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Tool} & \textbf{Good For} & \textbf{Misses} \\
+\midrule
+Library databases {\normalfont\color{DarkGray}(SMU Libraries)} & Peer-reviewed work in your field, with full text through SMU & Reports and local sources outside the indexed journals \\
+Google Scholar & A broad, fast first search across fields & No quality filter; much of the full text is paywalled \\
+Citation chasing & Backwards through a paper's references; forwards through ``cited by'' & Work outside that one conversation \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+{\large Start from one good paper, then chase it both ways\par}
+\vfill
+\note{Part B. About three minutes. Library databases through SMU Libraries: peer-reviewed work with full text through SMU's subscriptions, but they miss reports and local sources outside the indexed journals. Google Scholar: broad and fast, but no quality filter, and much of the full text is paywalled (use the library link). Citation chasing: from one good paper, go backwards through its references and forwards through ``cited by''; it stays inside the conversation that paper belongs to. TODO: check with SMU Libraries which databases to name for each school.}
+\end{frame}
+
+% ---- 15. Literature tools (2): AI literature tools (no tool named until SMU Libraries support is checked) ----
+\begin{frame}
+\frametitle{Literature Tools (2): AI Literature Tools}
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}
+{\large\textbf{Good for}\par}
+\begin{itemize}\large\setstretch{1.1}
+\item A fast first map of a topic
+\item Search terms you hadn't thought of
+\item Summaries to decide what to read
+\end{itemize}
+\medskip
+{\large\textbf{To show today}\par}
+\smallskip
+{\large\textTBA{AI literature tools to show}\par}
+\end{column}
+\begin{column}{0.49\textwidth}
+{\large\textbf{Misses} \dimicon{2}\par}
+\begin{itemize}\large\setstretch{1.1}
+\item Paywalled papers: often only the abstract
+\item The most recent work
+\item Non-English sources
+\item Local reports, and anything never put online
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\centering
+{\large\al{A summary is a lead to follow, not a source to cite.}\par}
+\vfill
+\note{Part B. About two minutes. AI tools that search and summarise papers: good for a fast first map, search terms and triage. What they miss is Dim 2 (scales of context): paywalls, recency, non-English and local sources; the closer to particular people and places, the thinner what they can see. TODO: choose the AI literature tools to show, and name only tools SMU Libraries supports.}
+\end{frame}
+
+% ---- 16. Verifying what you find (W05's verification-log columns; Mata v. Avianca callback) ----
+\begin{frame}
+\frametitle{Verifying What You Find}
+\lead{The verification log from W5, now for your proposal}
+\centering
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}p{5.6cm}p{4.0cm}p{4.0cm}@{}}
+\toprule
+\textbf{\large Claim} & \textbf{\large Source Found} & \textbf{\large Does It Say That?} \\
+\midrule
+ & & \\
+ & & \\
+\bottomrule
+\end{tabular}\par}
+\medskip
+\raggedright
+{\large Remember Mata v.\ Avianca: lawyers filed cases ChatGPT had made up \dimicon{5}\par}
+\vfill
+\centering
+{\Large\al{Read the abstract and the methods yourself before a paper goes in your proposal.}\par}
+\vfill
+\sref{MataAvianca2023}
+\note{Part B. About three minutes. The verification log from W5's studio (claim, source found, does it say that?), now applied to the literature scan for Proposal Step 4. Invented citations: the W5 callback to Mata v. Avianca, where lawyers filed a brief citing cases ChatGPT had made up and were sanctioned (Dim 5, liability). An AI summary can also misstate a real paper, so read the abstract and the methods yourself.}
+\end{frame}
+
+% ---- 17. Finding the gap (known, not known, for whom and where; the W2 five-scale strip) ----
+\begin{frame}
+\frametitle{Finding the Gap}
+\centering
+\begin{tikzpicture}[g/.style={card, fill=gray!8, text width=4.0cm, minimum height=1.25cm, font=\large}]
+  \node[g] at (0,0)   {\textbf{What Is Known}};
+  \node[g] at (4.6,0) {\textbf{What Isn't}};
+  \node[g] at (9.2,0) {\textbf{For Whom, and Where?}};
+\end{tikzpicture}
+\par\bigskip
+\begin{tikzpicture}[sc/.style={draw=DarkGray, fill=gray!14, rounded corners=2pt, minimum width=2.4cm, minimum height=0.75cm, font=\normalsize\bfseries}]
+  \foreach \i/\s in {0/Global, 1/Regional, 2/City, 3/Group, 4/Individual}{
+    \node[sc] at (\i*2.75,0) {\s};
+  }
+  \draw[-{Stealth[length=2.5mm]}, line width=1pt, DarkGray] (5.6,-0.75) -- (12.2,-0.75);
+  \node[anchor=north, font=\normalsize, text=DarkGray] at (8.9,-0.85) {the record thins out here};
+  \node[anchor=east, font=\small\bfseries, text=DarkGray] at (-1.4,0) {W2};
+\end{tikzpicture}
+\vfill
+{\Large\al{Write the gap in two sentences.}\par}
+\vfill
+\note{Part B. About three minutes. What is known, what isn't, and for whom and where. The W2 scales of context are one way to find a gap: the closer to particular people and places, the thinner the written record, and the less any search or AI tool can see. Two sentences: the first says what is known; the second says what isn't, for whom and where.}
+\end{frame}
+
+% ---- 18. Choosing a method: the W4 and W5 toolkits (recalled, not retaught: names only) ----
+\begin{frame}
+\frametitle{Choosing a Method: The W4 and W5 Toolkits}
+\centering
+\begin{tikzpicture}[f/.style={chip, fill=BlackGray, minimum width=3.9cm, minimum height=0.8cm, font=\normalsize\bfseries, text width=3.7cm, align=center}]
+  \node[f] (a) at (0,0)   {Kind of Question};
+  \node[f] (b) at (4.85,0) {Evidence That Would Answer It};
+  \node[f] (c) at (9.7,0) {Method};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\par\medskip
+\begin{tikzpicture}[hd/.style={card, fill=gray!20, text width=6.5cm, font=\large\bfseries},
+                    it/.style={card, fill=gray!8, text width=3.0cm, minimum height=0.62cm, font=\normalsize}]
+  \node[hd] at (0,0)   {Numbers {\normalsize\mdseries\color{DarkGray}(W4)}};
+  \node[hd] at (7.35,0) {Words and Observations {\normalsize\mdseries\color{DarkGray}(W5)}};
+  \foreach \j/\a/\b in {1/Sensors/Sensors on people, 2/Spatial data/Existing data, 3/Simulation/Machine learning, 4/Interventions/{}}{
+    \node[it] at (-1.7,-\j*0.72) {\a};
+    \ifx\b\empty\else\node[it] at (1.7,-\j*0.72) {\b};\fi
+  }
+  \foreach \j/\a/\b in {1/Interviews/Focus groups, 2/Ethnography/Documents and law, 3/History/Case studies}{
+    \node[it] at (5.65,-\j*0.72) {\a};
+    \node[it] at (9.05,-\j*0.72) {\b};
+  }
+\end{tikzpicture}
+\par\medskip
+{\large A capstone often evaluates a prototype with users\par}
+\note{Part B. About three minutes. Recalled, not retaught: names only. Work from the kind of question to the evidence that would answer it (numbers, words and observations, or both) and then to the method. The W4 toolkit: sensors, sensors on people, spatial data, existing data, simulation, machine learning, interventions. The W5 toolkit: interviews, focus groups, ethnography, documents and law, history, case studies. A capstone often builds a prototype and evaluates it with its users, which usually draws on both columns.}
+\end{frame}
+
+% ---- 19-22. Scoping (1)-(4): the centre of Part B. The W4 (quantitative) and W5 (qualitative)
+% judgment-call frames merged, with the same lead line, plus "Your call" on the student's proposal ----
+
+% ---- 19. Scoping (1): which data, and whose voices? ----
+\begin{frame}
+\frametitle{Scoping (1): Which Data, and Whose Voices?}
+\scopelead
+\centering
+\scopecols{%
+  \item Existing data, or collect your own?
+  \item What exactly is measured, and where?
+  \item Who and where is missing?}{%
+  \item Who do you talk to, watch or read?
+  \item Who can't stop to talk, or isn't heard in English?
+  \item Who controls access to them?}{%
+  which data or voices does your question need, and who will be missing?}
+\note{Part B. About two minutes. The first of four scoping frames: W4's and W5's judgment calls merged, now applied to each student's own proposal. Numbers (W4): existing data or your own; what exactly is measured (surface or air, where the sensor sits); who and where is missing (indoors, at night, outdoor workers). Words (W5): who you talk to, watch or read; who is missing (workers who can't stop to talk, non-English speakers); who controls access (employers, supervisors, gatekeepers). Then ask the room to answer the ``Your call'' line for their own proposal, silently.}
+\end{frame}
+
+% ---- 20. Scoping (2): how much, and how deep? ("something that matters", W4; "saturation", W5) ----
+\begin{frame}
+\frametitle{Scoping (2): How Much, and How Deep?}
+\scopelead
+\centering
+\scopecols{%
+  \item How many sites, sensors or participants?
+  \item For how long, and how often?
+  \item Enough to show \textbf{something that matters} (W4)}{%
+  \item How many interviews, documents or cases?
+  \item How long in the field?
+  \item Enough to reach \textbf{saturation} (W5)}{%
+  how many, for how long, and how will you know it's enough?}
+\note{Part B. About two minutes. Numbers: enough to show an effect that matters to people, not just a statistically significant one (W4). Words: saturation, the point at which new data stop adding new themes (W5). Depth against breadth. Whether one person can actually do it in a term is W10's question: park it.}
+\end{frame}
+
+% ---- 21. Scoping (3): which tools and techniques? ----
+\begin{frame}
+\frametitle{Scoping (3): Which Tools and Techniques?}
+\scopelead
+\centering
+\scopecols{%
+  \item Spreadsheet, statistics, Python or R, GIS?
+  \item Can you reproduce every step AI wrote?
+  \item Did the analysis choose itself?}{%
+  \item Record, transcribe, translate: by hand or with AI?
+  \item Code by hand, with software or with AI?
+  \item Can you explain every theme?}{%
+  what analysis does your question need, and can you run it, explain it and reproduce it?}
+\note{Part B. About two minutes. The analysis the question needs, and whether you can run it, explain it and reproduce it, including every step AI wrote (Dim 4: your name is on it). ``Did the analysis choose itself'' recalls W4 and W6: trying variants until one works. On the words side: AI transcription and participants' data (privacy and consent come back in W10's ethics), and whether you can explain every theme.}
+\end{frame}
+
+% ---- 22. Scoping (4): are you intervening, and what is your role? (W6's reflexivity) ----
+\begin{frame}
+\frametitle{Scoping (4): Are You Intervening, and What Is Your Role?}
+\scopelead
+\centering
+\scopecols{%
+  \item If you change something: compared with what?
+  \item For how many, and with whose permission?
+  \item If you don't: correlation, or cause?}{%
+  \item How does your presence change what you see?
+  \item Recall W6: \textbf{reflexivity}
+  \item Who else is in the room?}{%
+  are you changing something or watching it, and how does your role shape what you'll find?}
+\note{Part B. About two minutes. If you change something: compared with what, for how many, with whose permission (W4's interventions). If you don't, be honest about the claim your design supports. If you're in the field: how your presence changes what you see, W6's reflexivity (what changes when the interviewer is an SMU student who works in air-conditioning?), and power (is the supervisor in the room?). Permission and consent are W10's ethics.}
+\end{frame}
+
+% ---- 23. Pair check: your four scoping choices (~3 min; feasibility parked for W10) ----
+\begin{frame}
+\frametitle{Pair Check: Your Four Scoping Choices}
+\vfill
+{\Large\setstretch{1.15} In one sentence each, state your four choices.\par
+\medskip
+Your partner asks: \al{why that, and not the obvious alternative?}\par}
+\vfill
+\centering
+\begin{tikzpicture}
+  \node[draw=DarkGray, dashed, line width=0.8pt, rounded corners=2pt, fill=gray!8, text width=13.6cm,
+        align=left, inner sep=7pt, font=\large]
+    {\textbf{Parking box:} can you actually do it in a term? Time, access, skills, resources.\\[1mm]
+     That's W10. Write those questions down and bring them next week.};
+\end{tikzpicture}
+\vfill
+\note{Part B. About three minutes, in pairs: one sentence for each of the four scoping choices (which data and voices; how much and how deep; which tools; intervening and your role). The partner asks one question: why that, and not the obvious alternative? Feasibility (time, access, skills, resources) is W10's scoping session: students write those questions down, park them and bring them next week. The plan places this pair check inside Part B.}
+\end{frame}
+
+% ---- 24. Working with AI on your proposal (three prompts students would type; no AI answers shown) ----
+\begin{frame}
+\frametitle{Working With AI on Your Proposal}
+\lead{A sparring partner, not an author}
+\centering
+\begin{tikzpicture}[pr/.style={card, fill=gray!8, text width=4.15cm, minimum height=2.0cm, font=\normalsize\ttfamily, anchor=north},
+                    ck/.style={text width=4.15cm, align=left, font=\normalsize, anchor=north}]
+  \node[pr] (p1) at (0,0)    {``Suggest three alternative research questions for \ldots''};
+  \node[pr] (p2) at (4.65,0) {``What designs could answer \ldots, and what would each miss?''};
+  \node[pr] (p3) at (9.3,0)  {``What are the three weakest points of this plan?''};
+  \node[ck] at ([yshift=-1.5mm]p1.south) {\textbf{Check:} answerable in a term? Still what you care about?};
+  \node[ck] at ([yshift=-1.5mm]p2.south) {\textbf{Check:} does each fit your kind of question? Trace any study it cites};
+  \node[ck] at ([yshift=-1.5mm]p3.south) {\textbf{Check:} which are real? Fix them, or defend them};
+\end{tikzpicture}
+\par\vfill
+\begin{tikzpicture}[d/.style={card, fill=white, draw=partC, line width=0.8pt, minimum width=3.4cm, minimum height=0.8cm, font=\large}]
+  \node[d] (j) at (0,0)   {\dimicon{3}\ \textbf{Judge}};
+  \node[d] (v) at (3.9,0) {\dimicon{5}\ \textbf{Verify}};
+  \node[d] (o) at (7.8,0) {\dimicon{4}\ \textbf{Own}};
+  \draw[arrow] (j) -- (v);
+  \draw[arrow] (v) -- (o);
+  \node[anchor=west, font=\large, text width=3.0cm, align=left] at (9.6,0) {All of it goes in the AI-use statement};
+\end{tikzpicture}
+\vfill
+\note{Part B. About three minutes. AI as a sparring partner: ask it for alternative questions, competing designs, missing literature and the weaknesses of your plan. The three prompts are examples students might type; no AI answers on the slide. For each, what to check: alternatives must still be answerable in a term and still ask what you care about; designs must fit the kind of question, and any study it cites gets traced (the verification log); weaknesses: decide which are real, then fix or defend them. Then judge (Dim 3), verify (Dim 5) and own the result (Dim 4). Everything goes in the AI-use statement.}
+\end{frame}
+
+% ---- 25. Discussion: AI and your proposal (~10 min; no reading this week) ----
+\begin{frame}
+\frametitle{Discussion: AI and Your Proposal}
+\vfill
+{\Large\setstretch{1.1} Where has AI helped your question or method so far, and where did it lead you astray?\par}
+\bigskip
+Follow-up:
+\begin{itemize}\large
+\item Which part of your proposal could only you have done?
+\end{itemize}
+\vfill
+{\small Draws on: today's Part B and your Proposal Steps 1--3 (no reading this week)\par}
+\note{Part B, the discussion, 9:55--10:05, about 10 minutes. No reading or video this week: the discussion draws on students' own work with AI so far (Proposal Steps 1--3, the W4--6 studios). The follow-up is the bridge to the oral exam: ownership is what it tests.}
+\end{frame}
+
+% ---- 26. Break ----
+\breakslide{10 min}
+
+% =========================================================== Research Plan Workshop 1
+% Parts C and D merged, 75 min, individual work in trios. Briefing 10; round 1 30; round 2 30;
+% close 5. The instructor and the TA circulate, joining trios rather than running separate
+% consultations. Suggestive tone; the two-round rhythm is fixed. No minute-by-minute slide.
+
+% ---- 27. Divider: Research Plan Workshop 1 ----
+\workshopslide{Research Plan Workshop 1}{75 min}{Two rounds, each solo, then trios, then the class. You leave with a draft of Proposal Step 4.}
+\note{Workshop, 10:15--11:30. Briefing (10 min), round 1 on literature and the gap (30), round 2 on method and scoping (30), close (5). Each round: solo 10, trios 12, class 8. The instructor and the TA circulate throughout, joining trios rather than running separate consultations.}
+
+% ---- 28. What Proposal Step 4 needs (the briefing) ----
+\begin{frame}
+\frametitle{What Proposal Step 4 Needs}
+\lead{In either format: due before next week's class}
+\vfill
+\begin{itemize}\Large\setstretch{1.2}
+\item[$\square$] A verified literature scan, with its verification log
+\item[$\square$] The gap, in two sentences
+\item[$\square$] A draft method choice: what data, from whom or what, and why
+\item[$\square$] Your four scoping choices
+\item[$\square$] The four words that place your proposal
+\end{itemize}
+\vfill
+\note{Workshop briefing, 10:15--10:25. What Proposal Step 4 needs, in either format: a verified literature scan with its verification log; the gap in two sentences; a draft method choice (what data, from whom or what, and why); the four scoping choices; the four words that place the proposal (culture; quantitative, qualitative or both; scale; kind of question). Round 1 builds the first two; round 2 the rest. TODO: the Proposal Step 4 template with the verification-log table, on eLearn.}
+\end{frame}
+
+% ---- 29. Round 1: literature and the gap ----
+\begin{frame}
+\frametitle{Round 1: Literature and the Gap}
+\centering
+\vfill
+\roundstrip{Try the library, Google Scholar and one AI literature tool\\[1.5mm]Verify two sources in your log\\[1.5mm]Draft the gap in two sentences}%
+{About 4 minutes each:\\[1.5mm]\textbf{Is the gap real, or did AI invent it?}}%
+{Three or four of you share a gap, and one thing AI got wrong\\[1.5mm]The room asks one question each}
+\vfill
+\note{Round 1, 10:25--10:55. Solo 10 minutes: scan with the library, Google Scholar and one AI literature tool; verify two sources in the log; draft the gap in two sentences. Trios 12 minutes, about 4 each: is the gap real, or did AI invent it? Class 8 minutes: three or four students share a gap and one thing AI got wrong; the room asks one question each time.}
+\end{frame}
+
+% ---- 30. Round 2: method and scoping (feasibility parked for W10) ----
+\begin{frame}
+\frametitle{Round 2: Method and Scoping}
+\centering
+\vfill
+\roundstrip{Draft your method choice\\[1.5mm]Then your four scoping choices}%
+{About 4 minutes each:\\[1.5mm]\textbf{Does the method fit the question? Why that, and not the obvious alternative?}}%
+{Two or three scoping dilemmas, worked through together\\[1.5mm]Feasibility? Park it for W10}
+\vfill
+\note{Round 2, 10:55--11:25. Solo 10 minutes: draft the method choice and the four scoping choices. Trios 12 minutes, about 4 each: does the method fit the question; why that, and not the obvious alternative? Class 8 minutes: two or three scoping dilemmas worked through together (which data, how much, which tools). Feasibility questions (time, access, skills, resources) go in the parking box for W10.}
+\end{frame}
+
+% ---- 31. Close (5 min) ----
+\begin{frame}
+\frametitle{Close}
+\vfill
+\begin{itemize}\Large\setstretch{1.3}\setlength{\itemsep}{10mm}
+\item Next: turn today's drafts into Proposal Step 4
+\item Sign up for a consultation (W9--10)
+\item \textbf{Proposal Step 4 is due before next week's class}
+\end{itemize}
+\vfill
+\note{Workshop close, 11:25--11:30. Next steps; consultation sign-ups (how and where: TODO before class). Proposal Step 4 is due before next week's class.}
+\end{frame}
+
+% =========================================================== Close
+
+% ---- 32. Before next week ----
+\begin{frame}
+\frametitle{Before Next Week}
+\vfill
+\begin{itemize}\Large\setstretch{1.3}\setlength{\itemsep}{7mm}
+\item Proposal Step 4 is due before next week's class
+\item Bring your parked feasibility questions
+\item W10: design, scope and ethics, plus the oral-exam game plan
+\item Read The Economist, ``Don't let AI kill the author'' (Leaders, 24 September 2026; PDF on eLearn), with one or two comments
+\end{itemize}
+\vfill
+\note{By 11:30. Proposal Step 4 is due before W10's class. Bring the feasibility questions parked today (time, access, skills, resources). W10 covers design, scope and ethics, and the oral-exam game plan. W10's required reading from the W10 lesson plan: The Economist, ``Don't let AI kill the author'' (Leaders, 24 September 2026), https://economist.com/leaders/2026/09/24/dont-let-ai-kill-the-author; no references.bib entry yet, so no footline citation. The Milgram video is shown in class in W10, so there is no video to watch beforehand.}
+\end{frame}
+
+% ---- 33. Sources ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\vfill
+{\tiny\setstretch{1}\raggedright
+\textbf{Also used:} SMU Libraries, \href{https://library.smu.edu.sg}{\color{srclink}https://library.smu.edu.sg} \textperiodcentered\ CIS Senior Thesis Guide (INTS401), 2026, and CIS Capstone Project Guide (INTS402/403), 2026 (paraphrased; not reproduced)\par}
+\note{Not a teaching frame. Generated from course/references.bib (everything cited on a slide), plus the sources that have no bib entry.}
+\end{frame}
+
+% ---- 34. Questions ----
+\lastslide
+
+% =========================================================== Extras (not printed)
+% Frames taken out of the class, kept for reuse. Not compiled.
+\iffalse
+
+%% DROPPED from Part A (W09 plan, open items): no competency or career material in W9-10.
+% ---- X1. The senior thesis in practice (stub) ----
+\begin{frame}
+\frametitle{The Senior Thesis in Practice}
+\textTBA{Frame content}
+\note{Dropped (W09 plan). Stub.}
+\end{frame}
+
+%% DROPPED (W09 plan, open items).
+% ---- X2. The Research Track career note (stub) ----
+\begin{frame}
+\frametitle{The Research Track Career Note}
+\textTBA{Frame content}
+\note{Dropped (W09 plan). Stub.}
+\end{frame}
+
+%% SET ASIDE from Part B (13 Dec revision): the options are now recalled in one frame
+%% ("Choosing a Method: The W4 and W5 Toolkits").
+% ---- X3. Quantitative and qualitative options in detail (stub) ----
+\begin{frame}
+\frametitle{Quantitative and Qualitative Options in Detail}
+\textTBA{Frame content}
+\note{Set aside from Part B (W09 plan, revised 13 Dec): the method options are recalled, not retaught. Stub.}
+\end{frame}
+
+\fi
+\end{document}

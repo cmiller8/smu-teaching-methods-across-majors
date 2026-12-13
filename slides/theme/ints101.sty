@@ -25,6 +25,14 @@
 \definecolor{partC}{HTML}{7030A0}
 \definecolor{partD}{HTML}{ED7D31}
 
+% ---- Grey text dark enough for a projector ----
+% presentation.sty sets DarkGray to gray!65 (about #ACACAC, contrast 2.2:1 on
+% white). Lead lines, subtitles, figure labels and bullets use DarkGray, so it is
+% darkened here once for every deck: black!58 is about #6B6B6B (contrast 5.3:1).
+\colorlet{DarkGray}{black!58}
+% \lead{<text>}: grey lead-in line under a frame title (judgment and scoping frames).
+\providecommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+
 % ---- Course-structure colours (content figures only; see slides/README.md) ----
 % Individual vs group work: studios, submissions, projects and grading.
 \definecolor{indiv}{HTML}{1B7F79}
@@ -127,7 +135,7 @@
   \begin{tikzpicture}[scale=#1]% text keeps its size; only the geometry scales
     \foreach \i/\name in {1/Emotional\\Investment, 2/Scales of\\Context,
         3/Friction and\\Judgment, 4/Accountability, 5/Liability,
-        6/Human Connection\\and Trust}{%
+        6/Human\\Connection\\and Trust}{%
       \pgfmathsetmacro{\a}{90-(\i-1)*60}%
       \pgfmathsetmacro{\b}{90-\i*60}%
       \pgfmathsetmacro{\m}{90-(\i-0.5)*60}%

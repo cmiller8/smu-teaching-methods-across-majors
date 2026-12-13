@@ -4,11 +4,10 @@
 \usepackage{booktabs}
 \usepackage{multicol}
 \usepackage{array}
-\usepackage{qrcode}% repository QR code (frame 53)
 \hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
 pdftitle={INTS101 Methods Across Majors -- Week 1: Why We're Here: Motivation, Methods and Human Curiosity}}
 
-% Built from slides/W01/outline.md (60 frames); figures are logged in figures/SOURCES.md.
+% Built from slides/W01/outline.md (59 frames); figures are logged in figures/SOURCES.md.
 % Sources are cited per frame with \sref{<key>} from course/references.bib (footline)
 % and listed on the Sources frame; see slides/README.md.
 % Speaker notes give the block times: A 9:00-9:20; B 9:20-10:05 instruction only
@@ -70,7 +69,7 @@ pdftitle={INTS101 Methods Across Majors -- Week 1: Why We're Here: Motivation, M
 % a wrapped name hangs after the dash
 \newcommand{\dimcell}[2]{\setbox0\hbox{#1~--~}\hangindent=\wd0\hangafter=1 #1~--~#2}
 % Lead line under a frame title: \lead{<text>}
-\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% \lead is defined in ints101.sty.
 
 \begin{document}
 
@@ -306,7 +305,8 @@ One of four Integrative Studies Core CUs every BIS student takes\sref{CIS2026}
 \parbox{11.5cm}{\raggedright\LARGE\setstretch{1.15}%
 \leavevmode\llap{\quotemark{\textquotedblleft}\hspace{1.5mm}}I've never found in my whole life that you could convince someone who doesn't want to work hard to work hard.\rlap{\hspace{1mm}\quotemark{\textquotedblright}}
 
-\vspace{6mm}
+% Extra space: the closing mark hangs below the last line and must clear the attribution
+\vspace{11mm}
 {\raggedleft\large\color{DarkGray}\textemdash\ Steve Jobs, to Tim Cook\sref{Schlender2015}\par}}
 \vfill
 \note{Part A, 9:00--9:20. 30 seconds, then pause. Jobs said this about a talented colleague, not about students. Don't argue for it; use it to ask: if no one can make you work hard, what will? It comes back at the end of the curiosity thread in Part C.}
@@ -349,7 +349,7 @@ Which of these still works after the grade is in and the job is found?
   \foreach \i/\theme/\stype/\sub/\extra/\dim in {
       1/{Why We're Here}/indiv/{Proposal Step 1}/trios/1,
       2/{Fields of Knowledge}/indiv/{Proposal Step 2}/{}/2,
-      3/{What You Bring}/indiv/{Proposal Step 3}/{teams announced}/3,
+      3/{Research Cultures and Human Judgment}/indiv/{Proposal Step 3}/{teams announced}/3,
       4/{Numbers in the Real World}/group/{Team Log 1}/{team kickoff}/4,
       5/{Words and Meaning}/group/{Team Log 2}/{}/5,
       6/{Rigour and Trust}/group/{Team Log 3}/{}/6,
@@ -392,7 +392,7 @@ Which of these still works after the grade is in and the job is found?
 \lead{Your capstone or thesis proposal}
 \centering
 \begin{tikzpicture}[x=2.5cm]
-  \foreach \i/\w/\theme in {1/W8/Recess, 2/W9/{Into the Field}, 3/W10/{Designing Your Degree and Proposal, and Back to Curiosity},
+  \foreach \i/\w/\theme in {1/W8/Recess, 2/W9/{Building the Proposal: From Question to Method}, 3/W10/{Design, Ethics and the Oral Exam},
                             4/W11/{Recorded Lecture, No Class}}{
     \pgfmathsetmacro{\cx}{\i-0.5}
     \node[weekhead, minimum width=2.4cm] at (\cx,3.6) {\w};
@@ -418,7 +418,7 @@ Which of these still works after the grade is in and the job is found?
   \node[font=\small\bfseries] at (5,0.3) {Oral exams};
   \weeknote{5}{4.6cm}{small groups, no devices or AI}
 \end{tikzpicture}
-\note{Part A, 9:00--9:20. About a minute. Weeks 9--13 are Creating Knowledge: AI can only remix what was recorded, so this half asks you to add something new. Week 8 is recess. W9: into the field, Proposal Step 4, consultations. W10: designing your degree and proposal, and back to curiosity; a full draft with trio peer review (Proposal Step 5), consultations, and the last in-person class. W11: a recorded lecture and no class; the proposal and Proposal Step 6 (video pitch) are due at the end of that week. W12--13: oral exams in small groups, no devices or AI.}
+\note{Part A, 9:00--9:20. About a minute. Weeks 9--13 are Creating Knowledge: AI can only remix what was recorded, so this half asks you to add something new. Week 8 is recess. W9, building the proposal from question to method: question, literature, gap and method, plus Workshop 1 (Proposal Step 4) and consultations. W10, design, ethics and the oral exam: the oral-exam game plan, design, scope and ethics, plus Workshop 2 (Proposal Step 5: a full draft with trio peer review), consultations, and the last in-person class. W11: a recorded lecture and no class; the proposal and Proposal Step 6 (video pitch) are due at the end of that week. W12--13: oral exams in small groups, no devices or AI.}
 \end{frame}
 
 % ---- 18. Every class (new) ----
@@ -493,9 +493,10 @@ Optional readings are for interest: never assumed in class.
   % Group lane
   \node[anchor=east, align=right, font=\small, text width=4.3cm] at (-0.3,1.6)
     {\textbf{Group: the debate}\\Teams formed from your course histories};
-  \fill[group!25, rounded corners=2pt] (2,1.2) rectangle (7,2.0);
-  \node[chip, fill=group, minimum width=0.7cm] at (2.5,1.6) {T};
-  \node[chip, fill=group, minimum width=2.2cm] at (4.5,1.6) {Logs 1--3};
+  % T sits on the W3/W4 boundary: teams are posted on eLearn before W4
+  \fill[group!25, rounded corners=2pt] (2.5,1.2) rectangle (7,2.0);
+  \node[chip, fill=group, minimum width=0.55cm] at (3,1.6) {T};
+  \node[chip, fill=group, minimum width=1.85cm] at (4.75,1.6) {Logs 1--3};
   \node[chip, fill=group, minimum width=0.7cm] at (6.5,1.6) {D};
   % Individual lane
   \node[anchor=east, align=right, font=\small, text width=4.3cm] at (-0.3,-0.4)
@@ -509,9 +510,9 @@ Optional readings are for interest: never assumed in class.
 
 \bigskip
 \raggedright
-W7 debate: how much will AI change a job in your area? \hfill {\small T = teams announced \quad D = debate}
+W7 debate: how much will AI change a job in your area? \hfill {\small T = teams posted on eLearn before W4 \quad D = debate}
 \vfill
-\note{Part A, 9:00--9:20. About a minute. If Part A runs long, this is the first frame to cut. Group project: teams formed from your course histories (team size not yet decided), announced in W3; Team Logs 1--3 in W4--6; the debate in W7 on how much AI will change a job in your area. Individual project: your proposal, built step by step through Proposal Steps 1--6 with your trio (Step 6 is the video pitch), submitted at the end of W11 and defended in an oral exam in W12--13.}
+\note{Part A, 9:00--9:20. About a minute. If Part A runs long, this is the first frame to cut. Group project: teams formed from your course histories (team size not yet decided), posted on eLearn before W4; Team Logs 1--3 in W4--6; the debate in W7 on how much AI will change a job in your area. Individual project: your proposal, built step by step through Proposal Steps 1--6 with your trio (Step 6 is the video pitch), submitted at the end of W11 and defended in an oral exam in W12--13.}
 \end{frame}
 
 % ---- 21. How you're graded (from the course outline) ----
@@ -562,8 +563,8 @@ Oral exam & 25\% & Defend your proposal, W12--13 \\
       3/0/W4/quant/{Quantitative Evidence},
       0/1/W5/qual/{Qualitative Evidence},
       1/1/W6/mixed/{Rigour on Both Sides},
-      2/1/W9/qual/{Fieldwork, Ethics and What AI Can't Reach},
-      3/1/W10/mixed/{Mixed Methods and Curiosity}}{
+      2/1/W9/mixed/{From Question to Method},
+      3/1/W10/mixed/{Design, Scope and Ethics}}{
     \ifx\fam\quantword\def\tc{white}\else\def\tc{BlackGray}\fi
     % Fixed card: a 0.75 cm colour strip, then a 2.85 cm text area holding the week's
     % Part B title (from that week's lesson plan), centred vertically, never hyphenated.
@@ -582,7 +583,7 @@ Oral exam & 25\% & Defend your proposal, W12--13 \\
   \foreach \x/\c/\t/\tc in {0/quant/Quantitative/white, 3.4/mixed/Mixed/BlackGray, 6.8/qual/Qualitative/BlackGray}{
     \node[fill=\c, text=\tc, font=\small\bfseries, minimum width=2.9cm, minimum height=0.45cm] at (\x,0) {\t};}
 \end{tikzpicture}
-\note{Part B instruction, 9:20--10:05. About two minutes. The roadmap for Part B: each week covers research culture and methods, with the practical tools that go with them. W2 and W3 compare research cultures across fields, with cities and then heat in cities as the shared context. The colour is the week's main method family (my classification: W9 leans qualitative through fieldwork; W1, W2, W3, W6 and W10 mix both). W7 is the debate and W8 recess, so Part B skips them.}
+\note{Part B instruction, 9:20--10:05. About two minutes. The roadmap for Part B: each week covers research culture and methods, with the practical tools that go with them. W2 and W3 compare research cultures across fields, with cities and then heat in cities as the shared context. The colour is the week's main method family (my classification: W4 is quantitative and W5 qualitative; W1, W2, W3, W6, W9 and W10 mix both, since W9 and W10 take each student's own question to whichever method fits it). W7 is the debate and W8 recess, so Part B skips them.}
 \end{frame}
 
 % ---- 24. How different fields would study Singapore's heat (new) ----
@@ -877,8 +878,10 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \note{Part C, story and video, 10:15--10:33. Play in class; timestamp TODO. About three minutes with the clip (COR3001 W7, slide 35). The link is in the footline.}
 
 % ---- 39. Singapore is rethinking the stakes (COR3001 W7 S036; headline screenshots) ----
-\imageframe[Singapore Is Rethinking the Stakes]{exam-stakes-headlines.png}{\sref{Tushara2026,Ang2026,Thng2026,Tan2026}}
-\note{Part C, story and video, 10:15--10:33. About a minute and a half (COR3001 W7, slide 36); the four articles are linked in the footline. TODO (Clayton): open and check each article before class (headline, date and what it actually says), and add one sentence per article here; until then, show the headlines only and don't summarise them. The debate is about lowering the stakes of the PSLE and about exam stress. Ask: if the stakes drop, what takes the place of the exam as a motivator?}
+% A short footline keeps the screenshots large; the four articles (Tushara2026, Ang2026,
+% Thng2026, Tan2026) are \nocite'd on the Sources frame and listed there in full.
+\imageframe[Singapore Is Rethinking the Stakes]{exam-stakes-headlines.png}{\srefnote{Headlines: The Straits Times and CNA, January--February 2026; full citations on Sources}}
+\note{Part C, story and video, 10:15--10:33. About a minute and a half (COR3001 W7, slide 36); the four articles are cited in full on the Sources frame: Tushara (The Straits Times, 29 January 2026), Ang (CNA, 29 January 2026), Tan (CNA commentary, 31 January 2026) and Thng and Pereira (CNA, 6 February 2026). TODO (Clayton): open and check each article before class (headline, date and what it actually says), and add one sentence per article here; until then, show the headlines only and don't summarise them. The debate is about lowering the stakes of the PSLE and about exam stress. Ask: if the stakes drop, what takes the place of the exam as a motivator?}
 
 % ---- 40. Curiosity-based learning (own text: COR3001 W7 S037) ----
 \begin{frame}
@@ -931,7 +934,7 @@ Output & A thesis that adds to knowledge & A recommendation \\
   }
 \end{tikzpicture}
 \vfill
-\note{Part C, story and video, 10:15--10:33. About two minutes. Both are true. Assessments are necessary in some form, sometimes even a little anxiety helps, and an assessment-driven mentality can guide national and organisational efficiency. But curiosity and self-motivation can't be measured by exams, and they are a fundamental part of providing real value to an organisation and of setting yourself apart. This is the short version: W10 goes deeper, with the sports analogy and what assessment-based and curiosity-based careers look like.}
+\note{Part C, story and video, 10:15--10:33. About two minutes. Both are true. Assessments are necessary in some form, sometimes even a little anxiety helps, and an assessment-driven mentality can guide national and organisational efficiency. But curiosity and self-motivation can't be measured by exams, and they are a fundamental part of providing real value to an organisation and of setting yourself apart. This is the short version. W6 goes deeper: two truths, assessment-based and curiosity-based careers, and why being a nerd about your work matters.}
 \end{frame}
 
 % ---- 45. Crossing the threshold (own text: COR3001 W7 S053) ----
@@ -1113,36 +1116,32 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \begin{frame}
 \frametitle{How I Used AI to Build This Course}
 \begin{columns}[c]
-\begin{column}{0.46\textwidth}
+\begin{column}{0.48\textwidth}
 \centering
-\begin{tikzpicture}[loopcard/.style={card, fill=gray!12, text width=2.65cm, minimum height=1.75cm, font=\footnotesize}]
-  \node[loopcard] (pl) at (0,1.15) {\textbf{Plan}\\Claude: semester framework, testing and arguing ideas};
-  \node[loopcard] (bu) at (3.4,1.15) {\textbf{Build}\\Claude Code writes the \LaTeX{} slides in a GitHub repository};
-  \node[loopcard] (ch) at (3.4,-1.15) {\textbf{Check}\\Build, look at every slide, verify every source against the original};
-  \node[loopcard] (re) at (0,-1.15) {\textbf{Revise}\\Many rounds of my feedback};
+\begin{tikzpicture}[loopcard/.style={card, fill=gray!12, text width=2.95cm, minimum height=2.3cm, font=\small}]
+  \node[loopcard] (pl) at (0,1.4) {\textbf{Plan}\\Claude: semester framework, testing and arguing ideas};
+  \node[loopcard] (bu) at (3.75,1.4) {\textbf{Build}\\Claude Code writes the \LaTeX{} slides in a GitHub repository};
+  \node[loopcard] (ch) at (3.75,-1.4) {\textbf{Check}\\Build, look at every slide, verify every source against the original};
+  \node[loopcard] (re) at (0,-1.4) {\textbf{Revise}\\Many rounds of my feedback};
   \draw[arrow] (pl) -- (bu);
   \draw[arrow] (bu) -- (ch);
   \draw[arrow] (ch) -- (re);
   \draw[arrow] (re) -- (pl);
 \end{tikzpicture}
 \end{column}
-\begin{column}{0.52\textwidth}
-\small\setstretch{1.1}
+\begin{column}{0.5\textwidth}
+\setstretch{1.15}
 \begin{itemize}
 \item \textbf{What AI did:} drafted structure, \LaTeX{} and diagrams; suggested and reorganised ideas
 \item \textbf{What I did:} chose what to teach and why, told the stories, checked every citation and number, threw a lot out
 \item I answer for every slide \dimicon{4}
 \end{itemize}
-\al{Your proposal's AI-use statement asks the same of you}
 
 \medskip
-\begin{tabular}{@{}m{1.5cm}@{\hspace{2mm}}m{5.6cm}@{}}
-\qrcode[height=1.5cm]{https://github.com/cmiller8/smu-teaching-methods-across-majors} &
-{\scriptsize\raggedright\url{https://github.com/cmiller8/smu-teaching-methods-across-majors}\par}
-\end{tabular}
+\al{Your proposal's AI-use statement asks the same of you}
 \end{column}
 \end{columns}
-\note{Part C, after the discussion. About a minute. A disclosure that models the AI-use statement students will write. TODO before W1: the repo is private, so make it public (instructor only) or the link won't open for students. This frame closes Part C at about 10:45. Link forward to Part D: Proposal Step 1 asks what you are curious about, the first answer to what you want to learn yourself.}
+\note{Part C, after the discussion. About a minute. A disclosure that models the AI-use statement students will write. This frame closes Part C at about 10:45. Link forward to Part D: Proposal Step 1 asks what you are curious about, the first answer to what you want to learn yourself.}
 \end{frame}
 
 % =========================================================== Part D (11:00-11:30)
@@ -1209,9 +1208,11 @@ Submit it on eLearn.
 \begin{multicols}{2}
 \renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
 \setlength{\bibitemsep}{0.25mm}
+% The four exam-stakes articles on frame 39 carry a short footline there and are listed here
+\nocite{Tushara2026,Ang2026,Thng2026,Tan2026}%
 \printbibliography[heading=none]
 \end{multicols}
-\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide (\textbackslash sref), including the four exam-stakes articles on frame 39.}
+\note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide (\textbackslash sref), plus the four exam-stakes articles shown on frame 39 (\textbackslash nocite here, with a short footline on that frame).}
 \end{frame}
 
 % ---- 59. Closing ----

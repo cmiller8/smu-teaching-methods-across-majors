@@ -1,1 +1,53 @@
-License selection pending. This placeholder does not grant reuse rights.
+INTS101 Methods Across Majors: Course Materials
+Copyright (c) 2026 Clayton Miller
+
+This repository is dual-licensed. Which license applies depends on the kind of file.
+
+1. Course content: CC BY-NC-SA 4.0
+
+   The slides, lesson plans, course outline, notes, original figures and
+   other written or visual teaching material in this repository are licensed
+   under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+   International License (CC BY-NC-SA 4.0).
+
+   You may share and adapt this material for non-commercial purposes,
+   provided that you give appropriate credit, indicate if changes were made,
+   and distribute your contributions under the same license.
+
+   Full legal text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+   Summary:         https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+   Suggested attribution:
+   "INTS101 Methods Across Majors" by Clayton Miller, College of Integrative
+   Studies, Singapore Management University, licensed under CC BY-NC-SA 4.0.
+
+2. Code: MIT License
+
+   Source code, including the LaTeX style files (slides/theme/*.sty), the
+   build and check scripts (scripts/), and other files whose purpose is to
+   build or process the materials, is licensed under the MIT License; see
+   LICENSE-CODE.
+
+   slides/theme/presentation.sty is by Pascal Michaillat and is included
+   unmodified under its own MIT License; see
+   slides/theme/LICENSE-presentation.md.
+
+3. Third-party material is excluded
+
+   These licenses cover original content only. Third-party material remains
+   under its owners' terms and is not licensed by this repository. This
+   includes:
+
+   - images, screenshots, charts, video stills and excerpts from other
+     sources, listed with their credits in each deck's figures/SOURCES.md;
+   - articles, books and videos cited in the materials (cited, not copied);
+   - the Singapore Management University name and logo
+     (slides/theme/smu-logo.png and course/outline/), which are trademarks of
+     Singapore Management University and may not be reused without its
+     permission.
+
+   If you reuse or adapt these materials, check each third-party item's own
+   terms, or remove it.
+
+Student data: no real student data is included. "Alex Tan" is a synthetic
+example from the IM Build demo.

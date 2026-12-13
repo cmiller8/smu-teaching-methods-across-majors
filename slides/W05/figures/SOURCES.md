@@ -1,11 +1,12 @@
 # W05 Figure Sources
 
-Every image file in `slides/W05/figures/` (6 files). Built figures (TikZ) are drawn inline in `W05.tex`. Frame numbers follow [../outline.md](../outline.md) (numbering after polish round 1, 57 frames).
+Every image file in `slides/W05/figures/` (7 files). Built figures (TikZ) are drawn inline in `W05.tex`. Frame numbers follow [../outline.md](../outline.md) (numbering after polish round 1, 57 frames).
 
 | Frame | File | Origin | Credit / notes |
 | --- | --- | --- | --- |
 | 5 | `alex-snapshot-header.png` | Copied unchanged from `slides/W02/figures/` (W02 frame 7): IM Build demo, Alex Tan's competency snapshot, the page header (name and programme only) | Synthetic data, no real student; `\alexsrc` (`\srefnote`) on the frame |
-| 5 | `alex-radar-scores.png` | Copied unchanged from `slides/W02/figures/` (W02 frame 12): IM Build demo, Alex Tan's competency snapshot, seven-area radar chart and score list | Synthetic data, no real student; `\alexsrc` (`\srefnote`) on the frame |
+| (5, source only) | `alex-radar-scores.png` | Copied unchanged from `slides/W02/figures/` (W02 frame 12): IM Build demo, Alex Tan's competency snapshot, seven-area radar chart and score list. No longer shown on the slide; kept as the source of the crop below | Synthetic data, no real student; `\alexsrc` (`\srefnote`) on the frame |
+| 5 | `alex-radar-crop.png` | Cropped from `alex-radar-scores.png` (box left 65, top 36, right 587, bottom 548 px of 1780 × 600; 522 × 512 px): the radar chart only, score list dropped | IM Build demo, synthetic data, no real student; `\alexsrc` (`\srefnote`) on the frame |
 | 17 | `mom-heat-stress-video.png` | Screenshot of the YouTube page, supplied by the instructor; shown whole, uncropped | MOMsingapore (Ministry of Manpower), "How to stay safe from heat stress (2)", YouTube, <https://www.youtube.com/watch?v=SlXYe00RRW8>; `\srefnote` on the frame |
 | 43 | `econ-w05-chart4-singing-the-blues.png` | Cropped from the subscriber PDF of the required briefing (`background-work/readings/economist/W05_economist_ai-models-values.pdf`, page 10): the briefing's chart 4, "Singing the blues", AI models' views compared with American voters in 2020 | The Economist, "AI models' values are very different from most people's", Briefing, 25 June 2026; "Chart: The Economist" (`\srefnote`) and `\sref{Economist2026Values}` on the frame |
 | 46 | `econ-w05-chart3-model-conduct.png` | Cropped from the same subscriber PDF, page 7: the briefing's chart 3, "Model conduct", five models' responses to six statements | The Economist, as above; "Chart: The Economist" (`\srefnote`) and `\sref{Economist2026Values}` on the frame |
