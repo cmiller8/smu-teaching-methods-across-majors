@@ -1,0 +1,1193 @@
+\documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{ints101}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}% Sources frame
+\hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
+%
+% Enter presentation title to populate PDF metadata:
+pdftitle={INTS101 Methods Across Majors -- Week 6: Rigour and Trust: Causal Claims, Reflexivity and What Only People Can Earn}}
+
+% Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
+% Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
+% Built from background-work/plans/W06_lesson_plan.md (snapshot 13 Dec 2026, refreshed 13 Dec);
+% frame order follows its "Draft Deck Skeleton (W06)", plus three Part A frames added 13 Dec
+% (Alex Tan's Map, Again; Your Map and Your Research Proposal; Coming in Years 3-4: IM Build).
+% Part C follows the plan's storyboard table (C1-C27), one frame per row.
+% Structure and look follow W05 (after its polish round 1) and W04. Frame list in outline.md;
+% figures logged in figures/SOURCES.md.
+% Run sheet: A 9:00-9:20 (about 24 min of material; trim if needed: if Part A runs long, Part B's
+% spurious-correlation frame can go); B 9:20-10:00 (rigour ~28, the Economist piece and its
+% discussion ~12); break 10:00-10:10; C 10:10-11:00; D 11:00-11:30 (teams run their own time).
+% Team Log 3 is due before next week's class.
+% Frames set aside are in the Extras block (\iffalse) before \end{document}.
+% Citations print only in the footline (\sref and \srefnote add no markers).
+
+\newcommand{\weeklabel}{Week 6}
+\newcommand{\classdate}{Thursday 18 February 2027}
+
+\title{Rigour and Trust: Causal Claims, Reflexivity and What Only People Can Earn}
+
+% Multi-line text inside figures is single-spaced and never hyphenated (as in W04 and W05).
+\tikzset{every node/.append style={execute at begin node={\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\tikzset{
+  card/.style={draw=BlackGray, rounded corners=2pt, line width=0.6pt, align=center,
+    inner sep=3pt, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=DarkGray},
+  chip/.style={rounded corners=2pt, inner sep=2pt, font=\small\bfseries, text=white,
+    minimum height=0.45cm}
+}
+% Lead line under a frame title: \lead{<text>}
+\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% Image placeholder (as W04 and W05): a light-grey box with a \textTBA inside.
+% \tbabox{<width>}{<height>}{<text width>}{<content>}
+\newcommand{\tbabox}[4]{\begin{tikzpicture}
+  \node[draw=LightGray, line width=0.8pt, fill=gray!8, minimum width=#1, minimum height=#2,
+    text width=#3, align=center, font=\small] {#4};
+\end{tikzpicture}}
+% The heat claim, boxed (Part B)
+\newcommand{\heatclaim}{\begin{tikzpicture}
+  \node[card, text width=12cm, font=\Large\bfseries, fill=gray!12, inner sep=6pt]
+    {``Hot days cause more workplace accidents.''};
+\end{tikzpicture}}
+% Credit on every frame that shows Alex Tan (as W02 and W05)
+\newcommand{\alexsrc}{\srefnote{IM Build student demo: Alex Tan, a synthetic student (no real student's data)}}
+% Large-type text frames in Part C (the instructor's own BQ slides): one item per line.
+% \bigtext[<size, default \Large>]{<items separated by \\[<skip>]>}
+\newcommand{\bigtext}[2][\Large]{{#1\setstretch{1.1}\raggedright #2\par}}
+
+\begin{document}
+
+% =========================================================== Opening
+
+% ---- 1. Cover ----
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ---- 2. Agenda (no frame title; minutes from the W6 run sheet) ----
+\begin{frame}
+What I assume you have already done:
+\begin{itemize}
+\agendaitem{prep}{Read The Economist, ``Fraudulent scientific papers are booming'', and watched ``Everything Is a Remix Part 4: Artificial Creativity'', with one or two comments or questions on each}
+\end{itemize}
+\medskip
+What I would like to cover today (times approximate):
+\begin{itemize}
+\agendaitem{partA}{Positioning Yourself and Preparing for the Debate -- 20 min}
+\agendaitem{partB}{Rigour and Trust, Worked Through Heat Stress -- 40 min}
+\agendaitem{breakgray}{Break -- 10 min}
+\agendaitem{partC}{Being Human: Curiosity, Connection and Trust -- 50 min}
+\agendaitem{partD}{Build Both Cases (Group Studio) -- 30 min}
+\end{itemize}
+\note{Before 9:00. Run sheet: A 9:00--9:20 (about 24 minutes of material; trim if needed); B 9:20--10:00 (rigour about 28, then the Economist piece and its discussion about 12); break 10:00--10:10; C 10:10--11:00 (about 35 minutes of story, the Remix discussion about 8, the closing clip about 3); D 11:00--11:30. The optional Economist piece, ``How to help your child trounce the robots'', is for interest and not discussed.}
+\end{frame}
+
+% =========================================================== Part A
+% Taught, with no in-class activity. About 24 min of material in a 20-min slot (header comment).
+% Larger type and fewer words (as the W4 and W5 polish). W5 used the map to plan; W6 uses it to
+% position, then sets out how the debate is graded and prepared.
+
+% ---- 3. Divider A ----
+\partslide{A}{Positioning Yourself and Preparing for the Debate}{20 min}
+\note{Part A, 9:00--9:20; about 24 minutes of material. Where we are (2), Alex's map again (1), planning to positioning (2), key terms (4), where you'll use it (2), your map and your research proposal (2), Alex from map to pitch (3), IM Build (2), how the debate is graded (3), preparing the back-and-forth (3). If it runs long, Part B's spurious-correlation frame can go.}
+
+% ---- 4. Where we are ----
+\begin{frame}
+\frametitle{Where We Are}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.55cm]
+  \foreach \i/\w/\sub/\what/\c in {0/W1--3/{Proposal Steps 1--3}/{Done}/indiv!60,
+                                   1/W4--6/{Group studios}/{Team Logs 1--3, one a week}/group,
+                                   2/W7/{The debate}/{Next week}/group!60,
+                                   3/W9/{Proposal Step 4}/{After the W8 recess}/indiv}{
+    \node[draw=DarkGray, fill=gray!12, font=\small\bfseries, minimum width=3.25cm, minimum height=0.55cm] at (\i,1.2) {\w};
+    \node[chip, fill=\c, minimum width=3.25cm] at (\i,0.45) {\sub};
+    \node[anchor=north, text width=3.1cm, align=center, font=\small] at (\i,0) {\what};
+  }
+  \node[font=\small\bfseries, text=group] at (1,1.85) {Week 3 of 3};
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}\large
+\item \textbf{Team Log 3 is due before next week's class}
+\item The debate is next week; the proposal resumes in W9
+\end{itemize}
+\note{Part A, 9:00. About two minutes. Team Log 3 is due before next week's class. The debate is next week (W7); W8 is the recess; the proposal resumes in W9 with Proposal Step 4.}
+\end{frame}
+
+% ---- 5. Alex Tan's map, again (added 13 Dec; opens positioning the way W5 opened planning) ----
+\begin{frame}
+\frametitle{Alex Tan's Map, Again}
+\lead{Last week: planning with the map. This week: positioning with it.}
+\begin{columns}[c]
+\begin{column}{0.68\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth]{figures/alex-radar-scores.png}
+\end{column}
+\begin{column}{0.3\textwidth}
+{\large\setstretch{1.15}
+\textbf{Anchor}\par
+sustainable finance\par\medskip
+\textbf{Primary accelerator}\par
+Data \& Analytics\par\medskip
+\textbf{Secondary accelerator}\par
+Sustainability \& ESG\par}
+\end{column}
+\end{columns}
+\alexsrc
+\note{Part A. About a minute; a refresher. Alex Tan is the synthetic student from the IM Build demo. His IM architecture comes from his advisor report: anchor, sustainable finance; primary accelerator, Data \& Analytics; secondary accelerator, Sustainability \& ESG. Last week we used the map to plan; today we use it to position.}
+\end{frame}
+
+% ---- 6. From planning to positioning ----
+\begin{frame}
+\frametitle{From Planning to Positioning}
+\centering
+\vfill
+\begin{tikzpicture}[u/.style={card, fill=gray!8, text width=5.6cm, minimum height=3.0cm, align=center, font=\Large}]
+  \node[u] (p) at (0,0) {\textbf{Planning}\\{\normalsize\color{DarkGray}Years 2--3, last week}\\[3mm]``What should I do next?''};
+  \node[u] (q) at (7,0) {\textbf{Positioning}\\{\normalsize\color{DarkGray}Years 3--4, today}\\[3mm]``What can I show, and to whom?''};
+  \draw[arrow] (p) -- (q);
+\end{tikzpicture}
+\vfill
+{\Large In Years 3 and 4, courses, internships and the capstone or thesis turn into evidence\par}
+\vfill
+\note{Part A. About two minutes. The job changes: from choosing what to do next to showing what you can do, with evidence, to a particular audience. Courses, internships and the capstone or thesis become that evidence.}
+\end{frame}
+
+% ---- 7. Key terms (plain definitions only; positioning added as a fifth term) ----
+\begin{frame}
+\frametitle{Key Terms: STAR, Proof Clause, Elevator Pitch}
+\centering
+\vfill
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.3cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\textbf{Term} & \textbf{In Plain Words} \\
+\midrule
+Positioning & Showing what you can do, with evidence, to a particular audience (an employer, a partner, a panel) \\
+Evidence & Something you did that someone else can check: a project, a result, a reference \\
+STAR story & Situation, Task, Action, Result: the shape of a good answer to ``tell me about a time when\ldots'' \\
+Proof clause & The one line that names a result and how it was validated: a number, a partner, a deliverable \\
+Elevator pitch & Thirty seconds on who you are professionally, in three tiers: \textbf{anchor $\rightarrow$ accelerator $\rightarrow$ value} \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\note{Part A. About four minutes. Plain definitions only. Positioning is the umbrella; the other four are its parts. The pitch's three tiers (anchor, accelerator, and the value you bring) come back on Alex's frame; a pitch often ends with a ``build statement'' of what you're working on now.}
+\end{frame}
+
+% ---- 8. Where you'll use it ----
+\begin{frame}
+\frametitle{Where You'll Use It}
+\centering
+\vfill
+\begin{tikzpicture}[w/.style={card, fill=gray!8, text width=6.2cm, minimum height=1.6cm, font=\large}]
+  \node[w] at (0,1.9)   {Internship applications and interviews};
+  \node[w] at (6.9,1.9) {Networking sessions and career fairs};
+  \node[w] at (0,0)     {The Year 4 job market};
+  \node[w] at (6.9,0)   {The capstone or thesis itself};
+\end{tikzpicture}
+\vfill
+{\large The capstone is designed to produce a proof clause, and its rubric is built around STAR\par}
+\vfill
+\note{Part A. About two minutes. Four places the same pieces get used. The capstone is designed to produce a proof clause, and its rubric is built around STAR, so Research Track students build STAR stories from the thesis too.}
+\end{frame}
+
+% ---- 9. Your map and your research proposal (added 13 Dec; the W6 half of the W5 frame) ----
+\begin{frame}
+\frametitle{Your Map and Your Research Proposal}
+\centering
+\begin{tikzpicture}[m/.style={card, fill=gray!8, text width=4.1cm, minimum height=1.75cm, font=\normalsize}]
+  \node[m] at (0,0)    {\textbf{\large Your Anchor}\\[1mm]suggests a domain to ask questions in};
+  \node[m] at (4.6,0)  {\textbf{\large Your Accelerators}\\[1mm]suggest a method you can already use};
+  \node[m] at (9.2,0)  {\textbf{\large A Gap}\\[1mm]can become a deliberate stretch};
+\end{tikzpicture}
+\par\medskip
+{\Large The proposal you're developing becomes evidence for your position\par}
+\medskip
+\begin{tikzpicture}
+  \node[card, fill=white, text width=13.2cm, align=left, inner sep=5pt, font=\large]
+    {\textbf{Alex:} sustainable finance + data and analytics point to a question about comparable ESG data. A finished proposal on it is one more line of proof.};
+\end{tikzpicture}
+\alexsrc
+\note{Part A. About two minutes; the W6 half of the W5 frame with the same title. Last week the map generated proposal ideas; this week the proposal becomes evidence. A question that sits on your anchor and uses an accelerator as its method is one you can keep building on in the capstone or thesis, and tell as a story later. Alex's question comes from the ``industry problem'' in his IM Build report (synthetic): investors can't easily compare firms because ESG and climate data isn't decision-ready or auditable.}
+\end{frame}
+
+% ---- 10. Alex Tan: from map to pitch (IM Build demo advisor report only; nothing invented) ----
+% Pitch tiers paraphrase the report's competency statement and its "what I can do" line. The
+% STAR lines use only the report's internship description; the report gives no number.
+\begin{frame}
+\frametitle{Alex Tan: From Map to Pitch}
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{11.6cm}@{}}
+Anchor & I want to work where sustainable finance meets analytics \\
+Accelerator & I use data analytics to make sustainability and climate information decision-ready for investors \\
+Value & I turn messy sustainability data into comparable analysis that investors can use \\
+\end{tabular}\par}
+\medskip
+\begin{tikzpicture}[s/.style={card, text width=6.3cm, minimum height=2.3cm, align=left, inner sep=5pt, font=\normalsize}]
+  \node[s, fill=gray!8] at (0,0) {\textbf{Weak STAR line}\\[1mm]``I did an ESG data internship in financial services.''};
+  \node[s, fill=white, draw=partA, line width=1.1pt] at (6.9,0) {\textbf{Stronger STAR line}\\[1mm]``ESG and climate disclosures were too messy to compare, so I built and documented a pipeline that turned them into auditable, comparable metrics.''};
+\end{tikzpicture}
+\par\smallskip
+{\small\color{DarkGray} A draft for Year 4: the internship is still a plan, and the report has no number yet for a proof clause\par}
+\alexsrc
+\note{Part A. About three minutes. Built only from Alex's IM Build advisor report (synthetic). The three tiers paraphrase his competency statement (``I use data analytics to make sustainability and climate information decision-ready for investors''; his aim, ``the intersection of sustainable finance and analytics'') and his ``what I can do'' line for the anchor (``translate sustainability data into investment-relevant, comparable analysis''). The weak line names the internship and stops. The stronger line uses the report's own description of the internship: situation, task and action, and a result described but not measured. Ask: what would make it a proof clause? A number, a partner who validated it, or a deliverable someone used. Don't invent one for him.}
+\end{frame}
+
+% ---- 11. Coming in Years 3-4: IM Build (a heads-up, not a lesson; source: im-build README) ----
+\begin{frame}
+\frametitle{Coming in Years 3--4: IM Build}
+\lead{A prototype I'm developing: agentic prompt instructions that bring these pieces together}
+\centering
+\begin{tikzpicture}[f/.style={card, fill=gray!8, text width=2.6cm, minimum height=1.2cm, font=\small},
+                    x=2.9cm]
+  \node[f] (a) at (0,0) {\textbf{Competency snapshot}\\(as in W2)};
+  \node[f] (b) at (1,0) {\textbf{Guided AI session}\\an instructions file turns an AI notebook into a step-by-step guide};
+  \node[f] (c) at (2,0) {\textbf{Competency Map report}};
+  \node[f] (d) at (3,0) {\textbf{Advisor conversation}};
+  \node[f, fill=white, draw=partA, line width=1.1pt] (e) at (4,0) {\textbf{Your pitch}};
+  \foreach \u/\v in {a/b, b/c, c/d, d/e}{\draw[arrow] (\u) -- (\v);}
+\end{tikzpicture}
+\par\smallskip
+\begin{columns}[T]
+\begin{column}{0.79\textwidth}
+\begin{itemize}\small\setstretch{1}
+\item In the session you name an anchor, choose accelerators and a supporting critical core skill, add internship and capstone evidence, and draft a competency statement: the base of your pitch
+\item The evidence comes from your course data; the choices stay with you; the AI doesn't assign or recommend a role
+\item Expected in Year 3, possibly Year 4
+\end{itemize}
+\end{column}
+\begin{column}{0.17\textwidth}
+\centering
+{\setlength{\fboxsep}{0pt}\fbox{\oldincludegraphics[width=0.95\linewidth, height=0.24\textheight, keepaspectratio]{figures/alex-advisor-report.png}}}\par
+{\scriptsize\color{DarkGray} Alex's report (top)\par}
+\end{column}
+\end{columns}
+\alexsrc
+\note{Part A. About two minutes; a heads-up, not a lesson. Say plainly that it is a prototype and promise no dates or features. A student gets their competency snapshot (as in W2) and an instructions file that turns an AI notebook into a step-by-step guide; in that session they name an anchor, choose accelerators and a supporting critical core skill, add internship and capstone evidence, draft a competency statement and download a Competency Map report to discuss with their advisor. The evidence is fixed by course data; the choices belong to the student; the AI doesn't assign a role or recommend one. The thumbnail is the top of Alex's report (synthetic). Source: the im-build repository README (the student IM Build session).}
+\end{frame}
+
+% ---- 12. The debate: how it's graded (W06 plan; cross-checked with the W07 game plan) ----
+\begin{frame}
+\frametitle{The Debate: How It's Graded}
+\centering
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{4.6cm}>{\centering}p{1.3cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\toprule
+\textbf{Part} & \textbf{Weight} & \textbf{Based On} \\
+\midrule
+Evidence work (team) & 12\% & The evidence pack: task audit, verification log, the published estimate checked, a clean source list \\
+Debate performance (side) & 12\% & The performance rubric below \\
+Individual contribution & 6\% & Peer evaluation, informed by Team Logs 1--3 \\
+\bottomrule
+\end{tabular}\par}
+\bigskip
+\begin{tikzpicture}[r/.style={chip, fill=group, text width=2.9cm, align=center, minimum height=1.0cm, font=\small\bfseries}]
+  \foreach \i/\t/\w in {0/Evidence Quality/40\%, 1/Use of the Six Dimensions/25\%, 2/Rebuttal/25\%, 3/Delivery and Time/10\%}{
+    \node[r] at (\i*3.4,0) {\t\\[0.5mm]{\large\w}};
+  }
+  \node[font=\small\bfseries, text=DarkGray, anchor=east] at (-1.75,0) {Rubric};
+\end{tikzpicture}
+\par\medskip
+{\small 30\% in all. The poll swing earns bragging rights, not marks\par}
+\note{Part A. About three minutes. The debate is 30\% in three parts. Evidence work (team, 12\%): the evidence pack (task audit, verification log, the published estimate checked, a clean source list), due before W7. Debate performance (side, 12\%): evidence quality 40\%, use of the six dimensions 25\%, rebuttal 25\%, delivery and time 10\%. Individual contribution (6\%): peer evaluation, informed by Team Logs 1--3. The poll swing earns bragging rights, not marks. The W07 game plan's rubric is still marked as a draft; TODO: finalise it, the evidence-pack checklist and the peer-evaluation form before class.}
+\end{frame}
+
+% ---- 13. The debate: preparing the back-and-forth ----
+\begin{frame}
+\frametitle{The Debate: Preparing the Back-and-Forth}
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.9cm}>{\raggedright\arraybackslash}p{10.3cm}@{}}
+\large Opening & \large Set your frame: which dimensions favour your side \\
+\large Evidence & \large Carry the verified numbers, with their caveats \\
+\large Rebuttal & \large Answer the other side's actual argument; prepare it from both W4 camps \\
+\large Audience questions & \large Anticipate three \\
+\large Closing & \large Return to the motion and ask for the swing \\
+\end{tabular}\par}
+\vfill
+{\large\al{Today's Part D: assign roles and rehearse openings.}\par}
+\vfill
+\note{Part A, closing. About three minutes. What each speaking role has to do and how to prepare it. In a 3 v 3 debate the opening also carries the evidence. Rebuttals come from the two camps every team sketched in W4. Bridge to Part D: today, teams assign roles and rehearse openings.}
+\end{frame}
+
+% =========================================================== Part B
+% About 40 min: rigour (~28 min), then the Economist piece and its discussion (~12 min).
+% Each rigour idea is shown on the heat-stress thread from W4 (numbers) and W5 (people).
+
+% ---- 14. Divider B ----
+\partslide[][You've measured heat and listened to the people working in it. How do you know your findings deserve to be trusted?]{B}{Rigour and Trust, Worked Through Heat Stress}{40 min}
+\note{Part B, 9:20--10:00. About 28 minutes of rigour (causal claims, researcher choices and p-hacking, preregistration, qualitative rigour, AI and invented evidence), then the Economist piece and its discussion (about 12). Read the bridge line.}
+
+% ---- 15. Hot days and accidents: a causal claim ----
+\begin{frame}
+\frametitle{Hot Days and Accidents: A Causal Claim}
+\centering
+\vfill
+\heatclaim
+\vfill
+\begin{tikzpicture}[v/.style={card, fill=gray!8, text width=3.2cm, minimum height=1.0cm, font=\large\bfseries}]
+  \node[v] (h) at (0,0) {Hot days};
+  \node[v] (a) at (7,0) {Accidents};
+  \draw[arrow, line width=1.2pt] (h) -- node[above, font=\Large\bfseries, text=partB] {?} node[below, font=\normalsize, text=DarkGray] {causes} (a);
+\end{tikzpicture}
+\vfill
+{\Large Seeing the two rise together isn't enough. What else could make them move together?\par}
+\vfill
+\note{Part B. About two minutes. The claim to test, from the W4 heat thread. Correlation is where it starts; the next frames show three things to check before believing it: confounders, reverse causation, and the mechanism. Ask the room for alternatives first.}
+\end{frame}
+
+% ---- 16. Confounders and reverse causation (two heat examples as arrow diagrams) ----
+\begin{frame}
+\frametitle{Confounders and Reverse Causation}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\centering
+{\large\textbf{A Confounder}\par}
+\medskip
+\begin{tikzpicture}[v/.style={card, fill=gray!8, text width=2.5cm, minimum height=0.9cm, font=\normalsize}]
+  \node[v, fill=white, draw=partB, line width=1.1pt] (b) at (0,1.8) {\textbf{Busy season}};
+  \node[v] (h) at (-1.75,0) {Hot months};
+  \node[v] (a) at (1.75,0) {Accidents};
+  \draw[arrow] (b) -- (h);
+  \draw[arrow] (b) -- (a);
+  \draw[DarkGray, dashed, line width=0.8pt] (h) -- (a);
+\end{tikzpicture}
+\par\medskip
+\raggedright
+{\setstretch{1.05} Hot months may also be the busiest on site: longer shifts and more new workers\par}
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+{\large\textbf{Reverse Causation}\par}
+\medskip
+\begin{tikzpicture}[v/.style={card, fill=gray!8, text width=2.5cm, minimum height=0.9cm, font=\normalsize}]
+  \node[v] (a) at (-1.75,0.9) {Accidents};
+  \node[v] (m) at (1.75,0.9) {Heat measures};
+  \draw[arrow, line width=1.1pt, draw=partB] (a) -- (m);
+\end{tikzpicture}
+\par\medskip
+\raggedright
+{\setstretch{1.05} Sites with more accidents are the ones that bring in heat measures, so heat measures can look as if they go with more accidents\par}
+\end{column}
+\end{columns}
+\vfill
+\al{Ask of every correlation: what else moves both, and which way does the arrow run?}
+\vfill
+\note{Part B. About three minutes. Left: a confounder. Hot months and accidents both rise in the busy season, with longer shifts and more new workers; the dashed line is the correlation you would see even if heat did nothing. Right: reverse causation. Accidents lead sites to bring in heat measures, so a naive comparison makes heat measures look as if they go with more accidents.}
+\end{frame}
+
+% ---- 17. Mechanisms: how and for whom (mediation and moderation in one frame; no formulas) ----
+\begin{frame}
+\frametitle{Mechanisms: How and for Whom}
+\centering
+\vfill
+\begin{tikzpicture}[v/.style={card, fill=gray!8, text width=2.55cm, minimum height=1.25cm, font=\normalsize}, x=3.4cm]
+  \node[v] (h) at (0,0) {\textbf{Heat}};
+  \node[v] (f) at (1,0) {Fatigue and dehydration};
+  \node[v] (r) at (2,0) {Slower reactions};
+  \node[v] (a) at (3,0) {\textbf{Accidents}};
+  \foreach \u/\v in {h/f, f/r, r/a}{\draw[arrow] (\u) -- (\v);}
+  \node[v, fill=white, draw=partB, line width=1.1pt, text width=3.4cm] (m) at (1.5,-2.2) {New to the climate, or older};
+  \draw[arrow, draw=partB] (m) -- (1.5,-0.05);
+  \node[font=\large\bfseries, text=DarkGray, anchor=south] at (1.5,0.75) {How: the chain in between};
+  \node[font=\large\bfseries, text=partB, anchor=west] at (2.05,-2.2) {For whom: stronger for some};
+\end{tikzpicture}
+\vfill
+{\large A causal claim is more convincing when you can show how it works and for whom\par}
+\vfill
+\note{Part B. About two minutes; one frame only. Mediation and moderation reduced to ``how'' and ``for whom''. How: heat leads to fatigue and dehydration, which slow reactions, which lead to accidents. For whom: the effect is stronger for workers who are new to the climate or older. Each link is something you could measure, or ask workers about (W5).}
+\end{frame}
+
+% ---- 18. The garden of forking paths (the heat choices as a branching tree) ----
+\begin{frame}
+\frametitle{The Garden of Forking Paths}
+\centering
+\begin{tikzpicture}[q/.style={chip, fill=BlackGray, text width=2.7cm, align=center, minimum height=0.55cm, font=\small\bfseries},
+                    o/.style={card, fill=gray!8, text width=2.7cm, minimum height=0.6cm, inner sep=2pt, font=\small},
+                    x=3.35cm, y=0.82cm]
+  \foreach \i/\t in {0/Which ``hot day''?, 1/Which accidents?, 2/Which months?, 3/Which sites?}{\node[q] at (\i,0.3) {\t};}
+  \node[o] (a1) at (0,-1) {Air temperature};
+  \node[o] (a2) at (0,-2) {A heat-stress index};
+  \node[o] (a3) at (0,-3) {Above a threshold};
+  \node[o] (b1) at (1,-1.5) {All reported};
+  \node[o] (b2) at (1,-2.5) {Heat-related only};
+  \node[o] (c1) at (2,-1.5) {The whole year};
+  \node[o] (c2) at (2,-2.5) {The hot season};
+  \node[o] (d1) at (3,-1.5) {All sites};
+  \node[o] (d2) at (3,-2.5) {Large sites only};
+  \foreach \u in {a1,a2,a3}{\foreach \v in {b1,b2}{\draw[DarkGray!60, line width=0.5pt] (\u.east) -- (\v.west);}}
+  \foreach \u in {b1,b2}{\foreach \v in {c1,c2}{\draw[DarkGray!60, line width=0.5pt] (\u.east) -- (\v.west);}}
+  \foreach \u in {c1,c2}{\foreach \v in {d1,d2}{\draw[DarkGray!60, line width=0.5pt] (\u.east) -- (\v.west);}}
+  \draw[partB, line width=1.6pt] (a2.east) -- (b2.west) (b2.east) -- (c2.west) (c2.east) -- (d1.west);
+\end{tikzpicture}
+\par\medskip
+{\large $3 \times 2 \times 2 \times 2 = 24$ ways to run ``the same'' study. Each choice can move the result.\par}
+\smallskip
+\al{If you choose after seeing the data, you can find the path that ``works''.}
+\note{Part B. About three minutes. The garden of forking paths in heat terms. Which measure defines a ``hot day'': air temperature, a heat-stress index, or days above a threshold? Which accidents count? Which months, which sites? The options here are illustrative: the point is that each defensible choice multiplies the paths, and one path (in red) may give a striking result that the others don't. Leads into the clip.}
+\end{frame}
+
+% ---- 19. The p-hacking clip (legacy Week 6 deck, slide 26; link from its hyperlink) ----
+% The poster is the full-slide picture on legacy slide 26 (a frame from the linked video). The
+% link is the slide's hyperlink; title and channel from YouTube's oEmbed record (13 Dec 2026).
+\begin{frame}
+\frametitle{The P-Hacking Clip}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.62\textheight, keepaspectratio]{figures/legacy-p-hacking-clip.png}\par
+\end{column}
+\begin{column}{0.37\textwidth}
+{\large Veritasium, ``Is Most Published Research Wrong?''\par}
+\medskip
+{\small\href{https://www.youtube.com/watch?v=42QuXLucH3Q}{\color{srclink}youtube.com/watch?v=42QuXLucH3Q}\par}
+\bigskip
+{\large P-hacking: deciding how to analyse data based on what the data show\par}
+\end{column}
+\end{columns}
+\srefnote{Veritasium, ``Is Most Published Research Wrong?'', YouTube, https://www.youtube.com/watch?v=42QuXLucH3Q}
+\note{Part B. Played in class; the clip, not the whole video. TODO: pick the start and end times of the p-hacking segment before class. The legacy Week 6 deck linked this video from its p-hacking slide (slide 26); the image is that slide's picture, a frame from the video. Afterwards: which forks on the last frame did the clip's examples take?}
+\end{frame}
+
+% ---- 20. A spurious correlation, explained by AI (legacy Week 6 deck, slides 22-23; chart from tylervigen.com, CC BY 4.0) ----
+% Optional: if Part A runs long, this frame can go.
+\begin{frame}
+\frametitle{A Spurious Correlation, Explained by AI}
+\begin{columns}[c]
+\begin{column}{0.57\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/legacy-spurious-correlation.png}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}
+  \node[card, fill=gray!8, text width=5.4cm, align=left, inner sep=5pt, font=\normalsize]
+    {\textbf{The AI's explanation}\\{\small\color{DarkGray}paraphrased from the legacy slide}\\[1mm]
+     As less of this corn was planted, the stalks came to look like ships' masts. Pirates mistook cornfields for ships, so attacks fell.};
+\end{tikzpicture}
+\par\bigskip
+{\large\raggedright AI writes a fluent mechanism on demand. Ask it to explain any heat correlation, and it will.\par}
+\end{column}
+\end{columns}
+\srefnote{Chart: Tyler Vigen, Spurious Correlations, \href{https://www.tylervigen.com/spurious/correlation/2052}{\color{srclink}tylervigen.com}, CC BY 4.0}
+\note{Part B. About two minutes; optional if Part A ran long. The chart is one of Tyler Vigen's spurious correlations (GMO corn in Minnesota and global pirate attacks, 2009--2022), reused from the legacy Week 6 deck. The AI-written explanation was on the legacy slide; it is paraphrased here. Compare with the mechanisms frame: a story with a chain in it sounds convincing, which is exactly the problem. What would you need to check before believing it?}
+\end{frame}
+
+% ---- 21. Preregistration and OSF ----
+\begin{frame}
+\frametitle{Preregistration and OSF}
+\lead{Write down the hypothesis, the measure and the analysis before you see the data}
+\centering
+\begin{tikzpicture}
+  \node[card, fill=white, draw=partB, line width=1.1pt, text width=12.6cm, align=left, inner sep=6pt, font=\large]
+    {\textbf{Hypothesis:} on hotter days, rest-break compliance falls\\[1mm]
+     \textbf{Measure:} a heat-stress index for each site and day; the share of scheduled breaks taken\\[1mm]
+     \textbf{Analysis:} compare compliance across heat bands, fixed in advance};
+\end{tikzpicture}
+\par\medskip
+\begin{tikzpicture}[s/.style={card, fill=gray!8, text width=2.6cm, minimum height=0.9cm, font=\normalsize}, x=3.4cm]
+  \node[s, fill=white, draw=partB, line width=1.1pt] (a) at (0,0) {\textbf{Preregister}\\on OSF};
+  \node[s] (b) at (1,0) {Collect the data};
+  \node[s] (c) at (2,0) {Analyse as planned};
+  \node[s] (d) at (3,0) {Report it all};
+  \foreach \u/\v in {a/b, b/c, c/d}{\draw[arrow] (\u) -- (\v);}
+\end{tikzpicture}
+\par\medskip
+\raggedright
+{\large\textbf{Registered reports:} the journal reviews the question and method before the data exist, and agrees to publish whatever the result\par}
+\srefnote{Open Science Framework (OSF), https://osf.io}
+\note{Part B. About three minutes. Preregistration closes the garden of forking paths: the choices are made before the data can tempt you. The Open Science Framework (OSF) is a free place to register a study and share data and code. The heat hypothesis, measure and analysis here are illustrative. Registered reports in one line: peer review happens before data collection, so a null result still gets published.}
+\end{frame}
+
+% ---- 22. Trustworthiness in qualitative work (Lincoln and Guba 1985; the four criteria in a 2 x 2 grid) ----
+\begin{frame}
+\frametitle{Trustworthiness in Qualitative Work}
+\centering
+\vfill
+\begin{tikzpicture}[t/.style={card, fill=gray!8, text width=6.2cm, minimum height=1.75cm, align=left, inner sep=5pt, font=\normalsize}]
+  \node[t] at (0,2.05)   {\textbf{\large Credibility}\\Do the findings ring true to the people studied?};
+  \node[t] at (6.8,2.05) {\textbf{\large Transferability}\\Is there enough detail for readers to judge where else it applies?};
+  \node[t] at (0,0)      {\textbf{\large Dependability}\\Could someone follow how the study was done?};
+  \node[t] at (6.8,0)    {\textbf{\large Confirmability}\\Do the findings come from the data, not the researcher's hopes?};
+\end{tikzpicture}
+\vfill
+{\large The qualitative counterparts of validity, generalisability, reliability and objectivity\par}
+\vfill
+\sref{Lincoln1985}
+\note{Part B. About two minutes. Lincoln and Guba's four criteria for trustworthiness in naturalistic inquiry, each in plain words, with the quantitative idea it stands in for: credibility (internal validity), transferability (external validity), dependability (reliability), confirmability (objectivity). The next frame shows the practices that earn each one, on W5's interviews with outdoor workers.}
+\end{frame}
+
+% ---- 23. Member checking, reflexivity and thick description (on W5's interviews with outdoor workers) ----
+\begin{frame}
+\frametitle{Member Checking, Reflexivity and Thick Description}
+\lead{On W5's interviews with outdoor workers}
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.7cm}>{\raggedright\arraybackslash}p{10.5cm}@{}}
+\toprule
+Member checking & Take your reading of why workers skip breaks back to the workers \\
+Reflexivity and positionality & What changes when the interviewer is an SMU student who works in air-conditioning? \\
+Thick description & The site, the season, the contract, the language, so readers can judge whether it transfers \\
+An audit trail & From quote to code to theme (W5's coding), so others can follow each step \\
+\bottomrule
+\end{tabular}\par}
+\note{Part B. About three minutes. Each practice on the W5 interviews. Member checking earns credibility; reflexivity and positionality support confirmability (say who you are and how it shaped what you heard); thick description supports transferability; an audit trail supports dependability. Ask: which of these would an AI summary of the transcripts skip?}
+\end{frame}
+
+% ---- 24. When AI invents the evidence (illustrative only; nothing on it is a real quote) ----
+\begin{frame}
+\frametitle{When AI Invents the Evidence}
+\centering
+\begin{tikzpicture}
+  \node[card, fill=gray!8, text width=12.8cm, align=left, inner sep=7pt, font=\large]
+    {\textbf{An AI summary of the interviews}\\[2mm]
+     Workers skip rest breaks mainly out of loyalty to the crew. As one put it, ``\emph{If I rest, my friends carry my load.}''};
+  \node[chip, fill=partB, anchor=south east, font=\small\bfseries] at (6.6,1.15) {Illustrative, not a real quote};
+\end{tikzpicture}
+\par\bigskip
+\raggedright
+\begin{itemize}\large\setstretch{1.1}
+\item The quote may be one no participant said
+\item The neat cultural explanation may be one no participant gave
+\end{itemize}
+\vfill
+{\Large\al{Who would notice?}\par}
+\vfill
+\note{Part B. About two minutes. Keep it obviously hypothetical: the summary and the quote are made up for this slide. An AI summary can insert a quote no one said, or a tidy explanation no participant gave, and it reads just like the real thing. Who would notice: only someone who goes back to the transcripts (the audit trail). This leads into the reading.}
+\end{frame}
+
+% ---- 25. Fraudulent scientific papers are booming (the required reading; chart from page 2 of the subscriber PDF) ----
+\begin{frame}
+\frametitle{Fraudulent Scientific Papers Are Booming}
+\begin{columns}[c]
+\begin{column}{0.4\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{figures/econ-w06-chart.png}
+\end{column}
+\begin{column}{0.57\textwidth}
+\lead{The Economist, Science \& technology, 6 August 2025}
+\begin{itemize}\setstretch{1.1}
+\item A new study finds papers thought to be fraudulent growing far faster than science itself
+\item In one large journal, a small network of editors handled a large share of the retracted papers
+\item The incentives to publish still outweigh the penalties for being caught, though pressure on publishers is growing
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Economist2025Fraud}\srefnote{Chart: The Economist}
+\note{Part B. About four minutes; the required reading, in our own words. The study (Amaral et al., PNAS, 2025) finds that the number of articles thought to be fraudulent has doubled every 1.5 years since 2010, while the number of scientific articles doubles every 15 years or so. In PLOS ONE data, 45 editors handled only 1.3\% of submissions but 30.2\% of retracted articles. The article hedges: the pattern does not conclusively prove dishonest behaviour. The chart (log scale) is the one worth arguing about: what does a ``suspected fraud'' line rest on, and what would make you trust it?}
+\end{frame}
+
+% ---- 26. Discussion: the Economist piece (closes Part B) ----
+\begin{frame}
+\frametitle{Discussion: The Economist Piece}
+\vfill
+{\Large\setstretch{1.1} If papers can be faked at scale, and AI makes faking cheaper, what makes you trust a finding?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}
+\item A study says rest breaks cut heat-related accidents. What would you check before you believed it?
+\item Where do a researcher's choices end and fraud begin, and who should catch it?
+\end{itemize}
+\vfill
+{\small Draws on: The Economist, ``Fraudulent scientific papers are booming'' (2025)\sref{Economist2025Fraud}\par}
+\note{Part B, closing; the discussion, about 8 minutes (with the previous frame, about 12). From students' prepared comments. The second follow-up links back to the p-hacking clip and the garden of forking paths. Bridge to the break and Part C: rigour earns trust in a finding; what earns trust in a person?}
+\end{frame}
+
+% =========================================================== Break
+
+% ---- 27. Break ----
+\breakslide{10 min}
+
+% =========================================================== Part C
+% About 50 min: about 35 min of story, the Remix discussion (~8 min), the closing clip (~3 min).
+% Built from the plan's storyboard table, one frame per row (C1-C27). Sources: COR3001 Big
+% Questions W7 slides 41-55 (skipping 44) and W13 slides 45-49, the instructor's own decks
+% (text from the teaching corpus). Large-type text frames fill the slide. No takeaway frame.
+% Plan minutes add to about 52 for C2-C27: if it runs over, drop C18 or shorten C23.
+
+% ---- 28. C1 Divider C ----
+\partslide[][Rigour earns trust in a finding. What earns trust in a person?]{C}{Being Human: Curiosity, Connection and Trust}{50 min}
+\note{Part C, 10:10--11:00. Read the bridge line. About 35 minutes of story, then the Remix video's discussion (about 8) and the closing clip (about 3). This is the last taught AI session: from W9, Part C becomes the Research Plan Workshop.}
+
+% ---- 29. C2 Opening clip: ChatGPT and the trolley problem (screenshot in figures/; no discussion) ----
+\begin{frame}
+\frametitle{Opening Clip: ChatGPT and the Trolley Problem}
+\begin{columns}[c]
+\begin{column}{0.58\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/clip-chatgpt-trolley-problem.png}
+\end{column}
+\begin{column}{0.39\textwidth}
+{\Large ``ChatGPT vs HITLER Trolley Problem''\par}
+\medskip
+{\large @FatherPhi, YouTube Short\par}
+\medskip
+{\small\href{https://www.youtube.com/shorts/qQnP3hu_oEE}{\color{srclink}youtube.com/shorts/qQnP3hu\_oEE}\par}
+\end{column}
+\end{columns}
+\srefnote{@FatherPhi, ``ChatGPT vs HITLER Trolley Problem'', YouTube Short, https://www.youtube.com/shorts/qQnP3hu\_oEE}
+\note{Part C, 10:10. About two minutes. Preview the tone before class: it is a comedy short with a provocative premise. Play it to drive home what people know that a chatbot doesn't. No discussion; one spoken line afterwards, for example: you knew the answer instantly, and you knew why.}
+\end{frame}
+
+% ---- 30. C3 What makes us human (Dim 6 wheel) ----
+\begin{frame}
+\frametitle{What Makes Us Human}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{itemize}\large\setstretch{1.15}
+\item The face and its expressions
+\item Looking someone in the eye, a handshake, a coffee together
+\item A relationship built over time
+\item Shared culture
+\item Knowing things; ethics, a moral foundation and values
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\dimwheel[0.7]{6}
+\end{column}
+\end{columns}
+\vfill
+\centering
+{\Large Dim 6 wraps up the other five.\par}
+\vfill
+\note{Part C. About three minutes. Today's dimension, Dim 6, Human Connection and Trust. A person who cares about the question (Dim 1), knows the context (2), pushes back (3), answers for the work (4) and shares the risk (5) is someone people trust (6).}
+\end{frame}
+
+% ---- 31. C4 Back to Week 1: assessment and curiosity (text reused from W01's two frames) ----
+\begin{frame}
+\frametitle{Back to Week 1: Assessment and Curiosity}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\textbf{Assessment-Based Learning and Its Critics}\par\smallskip
+{\small\setstretch{1}
+{\color{DarkGray}The good side: talent and hard work are rewarded, and people are ``better matched'' with their careers\par}\smallskip
+\textbf{Criticisms of meritocracy}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Accumulated advantage can make for unequal starting points
+\item The ``arms race'' for this advantage can create counterproductive behaviours
+\item It rests on the ``measurement of performance'', which differs from what people actually do in their careers
+\end{itemize}
+\textbf{Assessment-based education}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Externally motivated, anxiety-driven and zero-sum: if I do well, others are bumped down
+\end{itemize}\par}
+\end{column}
+\begin{column}{0.37\textwidth}
+\textbf{Curiosity-Based Learning}\par\smallskip
+\begin{itemize}
+\item ``The joy of learning''
+\item Self-motivation
+\item Exploration
+\item Learning because you find it personally fascinating and rewarding
+\end{itemize}
+\medskip
+\centering
+\oldincludegraphics[width=0.85\linewidth, height=0.2\textheight, keepaspectratio]{figures/curiosity-sticks.png}
+\end{column}
+\end{columns}
+\note{Part C. About two minutes; a recap of W1's two frames (``Assessment-Based Learning and Its Critics'' and ``Curiosity-Based Learning''), in their own words. W1's four points on assessment-based education are folded into one line here; the fourth (the competition incites anxiety in students, parents and teachers) is left for the spoken version. The photo is the stick collection from W1: no one asked for it and no one graded it.}
+\end{frame}
+
+% ---- 32. C5 Two truths can exist at the same time (BQ W7 slide 41 was an AI overview: rewritten here, not shown) ----
+\begin{frame}
+\frametitle{Two Truths Can Exist at the Same Time}
+\lead{Dialectical thinking: holding two ideas that seem to clash as both true. ``And'' instead of ``but''.}
+\medskip
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.0cm}>{\raggedright\arraybackslash}p{11.2cm}@{}}
+\large Emotions & \large I'm sad that a friend is moving, \textbf{and} excited for their new opportunity \\
+\large Relationships & \large I love you, \textbf{and} I'm angry about what you did \\
+\large Self-growth & \large I'm doing the best I can, \textbf{and} I need to do better \\
+\large Perspective & \large This situation is difficult, \textbf{and} I can handle it \\
+\end{tabular}\par}
+\vfill
+{\color{DarkGray}Popularised through dialectical behaviour therapy (DBT)\sref{Linehan1993}\par}
+\note{Part C. About three minutes. A way of thinking, not a chatbot's answer: BQ W7 slide 41 was a Google AI overview, rewritten here in our own words and not shown. The footline cites Linehan's 1993 treatment manual, where dialectical behaviour therapy began; the four example sentences are common illustrations, not quotations from it.}
+\end{frame}
+
+% ---- 33. C6 Why hold two truths? (BQ W7 slide 42's four benefits, in our own words) ----
+\begin{frame}
+\frametitle{Why Hold Two Truths?}
+\centering
+\vfill
+\begin{tikzpicture}[b/.style={card, fill=gray!8, text width=6.2cm, minimum height=2.0cm, align=left, inner sep=6pt, font=\large}]
+  \node[b] at (0,2.3)   {\textbf{Less polarisation}\\{\normalsize from ``either/or'' to ``both/and''}};
+  \node[b] at (6.8,2.3) {\textbf{More empathy}\\{\normalsize two people can hold valid, different views: you sketched both camps in W4}};
+  \node[b] at (0,0)     {\textbf{Less conflict}\\{\normalsize less defensive when several views are acknowledged}};
+  \node[b] at (6.8,0)   {\textbf{More resilience}\\{\normalsize accept how things are while working to change them}};
+\end{tikzpicture}
+\vfill
+\note{Part C. About two minutes. The four benefits from BQ W7 slide 42 (an AI overview), in our own words. The empathy point ties to the debate: every team sketched both camps in W4, and sides were drawn at random in W5.}
+\end{frame}
+
+% ---- 34. C7 Two truths: assessment and curiosity (BQ W7 slide 43, spelled out in full) ----
+\begin{frame}
+\frametitle{Two Truths: Assessment and Curiosity}
+\centering
+\vfill
+\begin{tikzpicture}[t/.style={card, fill=gray!8, text width=13.4cm, align=left, inner sep=7pt, font=\Large}]
+  \node[t] (a) at (0,0) {Education assessments are necessary in some form. Sometimes, even anxiety is helpful. An ``assessment-driven mentality'' can guide national and organisational efficiency.};
+  \node[font=\LARGE\bfseries, text=partC, below=2mm of a] (and) {AND};
+  \node[t, below=2mm of and] {Curiosity and self-motivation can't be measured by exams. And they are a fundamental part of providing real value to an organisation and differentiating yourself in the job market.};
+\end{tikzpicture}
+\vfill
+\note{Part C. About two minutes. BQ W7 slide 43, spelled out in full. Both are true at once; neither cancels the other.}
+\end{frame}
+
+% ---- 35. C8 "Assessment-based" career activities (BQ W7 slide 45, word for word; British spelling) ----
+\begin{frame}
+\frametitle{``Assessment-Based'' Career Activities}
+\vfill
+\bigtext[\LARGE]{Fitting into the mould of the organisation\\[5mm]
+Top-down\\[5mm]
+Pragmatic\\[5mm]
+Getting ``arrowed'' and following through in a high-quality way}
+\vfill
+\note{Part C. About a minute. BQ W7 slide 45, word for word (British spelling; the slide's ``the mold of the organizational'' is read as ``the mould of the organisation''). ``Arrowed'': Singapore English for being assigned a task by someone above you.}
+\end{frame}
+
+% ---- 36. C9 "Curiosity-based" career activities (BQ W7 slide 46, word for word) ----
+\begin{frame}
+\frametitle{``Curiosity-Based'' Career Activities}
+\vfill
+\bigtext{Asking: What are we doing here? Why is it important? How can I create value without being ``arrowed''?\\[4mm]
+Getting excited to accomplish something because you will potentially genuinely feel proud.\\[4mm]
+Meeting people and genuinely being interested in what they have to say.\\[4mm]
+Essentially, being a geek, or even dweeb, nerd or dork!}
+\vfill
+\note{Part C. About a minute. BQ W7 slide 46, word for word. The next two frames take the last line literally.}
+\end{frame}
+
+% ---- 37. C10 Geek, nerd, dork or dweeb? (BQ W7 slide 47; Energy Vanguard) ----
+\imageframe[Geek, Nerd, Dork or Dweeb?]{bq-geek-nerd-dork-dweeb.jpg}{\sref{Bailes2011}}
+\note{Part C. About a minute. From the Energy Vanguard blog (Allison Bailes, 2011), via BQ W7 slide 47. Which one are you about something?}
+
+% ---- 38. C11 Intelligence, obsession, social ineptitude (BQ W7 slide 48; xkcd 747, CC BY-NC 2.5) ----
+\imageframe[Intelligence, Obsession, Social Ineptitude]{bq-xkcd-747-geeks-nerds.png}{\sref{Munroe2010}}
+\note{Part C. About a minute. xkcd 747, ``Geeks and Nerds'' (Randall Munroe, CC BY-NC 2.5), via BQ W7 slide 48. Obsession is the part worth keeping.}
+
+% ---- 39. C12 What are you a geek about right now? (pair share, as the plan asks) ----
+\begin{frame}
+\frametitle{What Are You a Geek About Right Now?}
+\centering
+\vfill
+{\Huge\setstretch{1.1} What do you lose track of time on, whether it's ``useful'' or not?\par}
+\vfill
+{\Large\color{DarkGray} Pair share: one minute each\par}
+\vfill
+\note{Part C. About two minutes. Pair share, one minute each. Listen for one or two to bring back in the Remix discussion's first follow-up.}
+\end{frame}
+
+% ---- 40. C13 Your first job probably won't be your passion (BQ W13 slide 48 plus the plan's narrative; no percentage) ----
+\begin{frame}
+\frametitle{Your First Job Probably Won't Be Your Passion}
+\begin{itemize}\Large\setstretch{1.1}
+\item Most first jobs aren't something you'll be ``passionate'' about. That's fine and normal
+\item In your twenties, your job is to find what in your work you can be curious about
+\item If, after two years, you simply can't be curious about anything, that's a signal to pivot
+\item Ticking boxes and only acting when ``arrowed'' rarely creates value AI can't replace
+\item Become a nerd, do nerd things, build nerd habits in your job
+\end{itemize}
+\note{Part C. About three minutes, in the instructor's voice. From BQ W13 slide 48 (``Develop the Skills and Reputation for Being a Nerd'') and the plan's narrative. TODO: W13 slide 48 said there is ``a 90\% chance'' your first job is something you won't be passionate about, with no source. Keep the number off the slide unless a source is found.}
+\end{frame}
+
+% ---- 41. C14 Would you love this career? (BQ W7 slide 49; low-resolution stock photo, shown small) ----
+\begin{frame}
+\frametitle{Would You Love This Career?}
+\centering
+\vfill
+\oldincludegraphics[width=0.42\textwidth]{figures/bq-toilet-cleaning.jpg}\par
+\vfill
+{\Huge Would you love this career?\par}
+\vfill
+\srefnote{Photo: from the instructor's COR3001 Big Questions deck; original credit not recoverable}
+\note{Part C. About a minute. Ask the room; take a show of hands. The photo is low resolution, so it is shown small.}
+\end{frame}
+
+% ---- 42. C15 Waste is a huge industry (rebuilt from BQ W7 slide 50, an AI overview; not shown) ----
+\begin{frame}
+\frametitle{Waste Is a Huge Industry}
+\centering
+\vfill
+{\LARGE\setstretch{1.1} Mordor Intelligence puts the global waste-management market at about \textbf{USD 1.43 trillion} in 2025, rising to about \textbf{USD 1.97 trillion} by 2030\sref{Mordor2025Waste}\par}
+\vfill
+\raggedright
+{\large\color{DarkGray}\setstretch{1.05} Estimates differ with what they count (Grand View Research: about USD 1.5 trillion in 2025)\sref{GrandView2026Waste}, so a market size is a choice of definition as much as a number\par}
+\vfill
+\note{Part C. About a minute. One market-research estimate, with the firm named (Mordor Intelligence, report of 29 September 2025; checked 13 December). Note: Mordor's own page now carries a later edition with different figures, which makes the second line's point for you. The second line is optional: a callback to Part B's judgment calls. BQ W7 slide 50 was a Google AI overview; it isn't shown.}
+\end{frame}
+
+% ---- 43. C16 Becoming a waste-management nerd (BQ W7 slide 51; World Toilet Day collage) ----
+\begin{frame}
+\frametitle{Becoming a Waste-Management Nerd}
+\centering
+\begin{tikzpicture}
+  \node[inner sep=0pt, anchor=north west] (a) at (0,0) {\oldincludegraphics[height=2.9cm]{figures/bq-world-toilet-day-1.jpg}};
+  \node[inner sep=0pt, anchor=north west] (b) at ([xshift=2mm]a.north east) {\oldincludegraphics[height=2.9cm]{figures/bq-world-toilet-day-3.jpg}};
+  \node[inner sep=0pt, anchor=north west] (c) at ([xshift=2mm]b.north east) {\oldincludegraphics[height=2.9cm]{figures/bq-world-toilet-day-2.jpg}};
+\end{tikzpicture}
+\par\bigskip
+{\Large\setstretch{1.1} Find yourself in waste or facilities management, and there's real value to create. Stay long enough and you might become the nerd.\par}
+\srefnote{Images: UN-Water, World Toilet Day (19 November), and World Toilet Day events; via the instructor's COR3001 Big Questions deck}
+\note{Part C. About a minute. Left: the UN-Water World Toilet Day graphic (19 November). Middle: a World Toilet Day ``urgent run'' event. Right: a giant inflatable toilet outside UN headquarters. A whole world of people care deeply about toilets, and that is where the value is.}
+\end{frame}
+
+% ---- 44. C17 Genuine curiosity (BQ W7 slide 52, word for word) ----
+\begin{frame}
+\frametitle{Genuine Curiosity}
+\vfill
+\bigtext[\LARGE]{Genuine self-motivation\\[6mm]
+Genuine networking and collaboration\\[6mm]
+The concern you have for the ``risk'' of something is overcome by your self-motivation to learn more}
+\vfill
+\note{Part C. About a minute. BQ W7 slide 52, word for word.}
+\end{frame}
+
+% ---- 45. C18 Assessment-based thinking (BQ W7 slide 53, a reprise of W1) ----
+% OPTIONAL: drop if Part C runs short of time.
+\begin{frame}
+\frametitle{Assessment-Based Thinking}
+\vfill
+\bigtext[\LARGE]{When you do ``well enough'' on an assessment, you cross a threshold.\\[8mm]
+But you are a commodity, lumped with all the others that crossed that threshold.}
+\vfill
+\note{Part C. About a minute; optional if time is short (a reprise of W1). BQ W7 slide 53, word for word. The slide also carried a quote attributed to Steve Jobs: ``I've never found in my whole life that you could convince someone who doesn't want to work hard to work hard.'' TODO: check the source before using it.}
+\end{frame}
+
+% ---- 46. C19 The dark side of assessment-based career motivation (BQ W7 slide 54; chart credited to smartwealth.sg) ----
+\begin{frame}
+\frametitle{The Dark Side of Assessment-Based Career Motivation}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+{\Large\setstretch{1.1}\raggedright
+Doing what you're told in your future career is going to be important.\par\bigskip
+The irony is that at some point, the value of you only ``doing what you're told'' can be eclipsed by the amount you are being paid.\par}
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]{figures/bq-median-income-by-age.png}
+\end{column}
+\end{columns}
+\srefnote{Chart: smartwealth.sg, \href{https://smartwealth.sg/average-income-salary-singapore/}{\color{srclink}https://smartwealth.sg/average-income-salary-singapore/}}
+\note{Part C. About two minutes. BQ W7 slide 54, word for word, with its chart (credited on the original slide to smartwealth.sg, a blog). TODO: find and credit the underlying official data; smartwealth's page names the Ministry of Manpower's Labour Force in Singapore 2025 report as its main dataset (checked 13 December), so confirm the chart's figures against MOM and credit MOM. TODO: the slide's third line, ``It is common to be retrenched in your early 50s, and never recover the earning potential'', is off the slide until its source is checked.}
+\end{frame}
+
+% ---- 47. C20 Providing value in your career (BQ W7 slide 55, word for word) ----
+\begin{frame}
+\frametitle{Providing Value in Your Career}
+\vfill
+\bigtext{Your value to the organisation you're in is proportional to the perceived value you have to other organisations in your field.\\[6mm]
+Hireability and employability are crucially driven by perceived value.\\[6mm]
+Curiosity-driven skills, vision, decision-making and networking are most often what get promotions and retention (at least mid- and late-career).}
+\vfill
+\note{Part C. About a minute. BQ W7 slide 55, word for word (British spelling).}
+\end{frame}
+
+% ---- 48. C21 Talking to humans (BQ W13 slide 46, plus the tie to the waste client) ----
+\begin{frame}
+\frametitle{Talking to Humans}
+\begin{itemize}\large\setstretch{1.1}
+\item \textbf{How AI communicates:} text, voice, and images or videos
+\item \textbf{How we communicate:} text, voice, and images or videos\ldots{} and tons of human elements (facial expressions, body language, humour, accents, dialect, sharing experiences) that make other people open to trusting, sharing, debating and negotiating
+\end{itemize}
+\medskip
+{\large Develop the ability to talk with every person you would ever professionally encounter, and make an actual human connection with them: it gives you the information that matters to judgment\par}
+\vfill
+\al{If your client runs a waste business, your nerdiness helps only if you can talk with them.}
+\vfill
+\note{Part C. About two minutes. BQ W13 slide 46, lightly condensed, then the tie to the story: the waste-management nerd is valuable only if the client wants to talk to them.}
+\end{frame}
+
+% ---- 49. C22 Connection first, then curiosity (a new synthesis frame: a layered diagram) ----
+\begin{frame}
+\frametitle{Connection First, Then Curiosity}
+\centering
+\begin{tikzpicture}[l/.style={draw=BlackGray, rounded corners=2pt, line width=0.6pt, minimum height=1.05cm, align=center, font=\large}]
+  \node[l, fill=gray!20, minimum width=8.6cm] (con) at (0,0) {\textbf{Connection}: effective communication};
+  \node[l, fill=gray!8, minimum width=6.6cm] (cur) at (0,1.15) {\textbf{Curiosity}: makes the connection solid};
+  \node[l, fill=white, draw=partC, line width=1.2pt, minimum width=4.6cm] (tr) at (0,2.3) {\textbf{Trust}};
+  \foreach \n/\x/\y in {1/-5.9/2.3, 2/-5.9/1.15, 3/-5.9/0, 4/5.9/2.3, 5/5.9/1.15, 6/5.9/0}{
+    \node[font=\normalsize] at (\x,\y) {\dimicon{\n}};
+  }
+\end{tikzpicture}
+\par\bigskip
+{\large\setstretch{1.1} Effective communication is the foundation, and genuine curiosity makes the connection solid. With the other five dimensions behind you, people feel trust and comfort working with you.\par}
+\note{Part C. About two minutes. A new synthesis frame. Connection is the base, curiosity sits on it, and trust is what they hold up. The six dimensions sit around the stack: caring about the question (1), knowing the context (2), pushing back (3), answering for the work (4) and sharing the risk (5) are what make the trust (6) real.}
+\end{frame}
+
+% ---- 50. C23 Callbacks: judgment, friction and liability (BQ W13 slides 45, 47 and 49, condensed) ----
+\begin{frame}
+\frametitle{Callbacks: Judgment, Friction and Liability}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\dimicon{3}\ {\small\color{DarkGray}W3}\par\smallskip
+{\large\textbf{Getting Better at Judgment}\par}
+\begin{itemize}\small\setstretch{1}
+\item Connect with people
+\item Don't be a sycophant, or AI-like
+\item Be curious and proactive
+\item Take responsibility when something goes wrong
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\dimicon{3}\ {\small\color{DarkGray}W3}\par\smallskip
+{\large\textbf{Creating Momentum and Friction}\par}
+\begin{itemize}\small\setstretch{1}
+\item Your boss or client can't know everything or talk to everyone
+\item If they want generic, sycophantic answers, they'll ask AI
+\item Push forward on what your judgment says is valuable; push back on bad ideas
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\dimicon{5}\ {\small\color{DarkGray}W5}\par\smallskip
+{\large\textbf{Liability and Problem Solving}\par}
+\begin{itemize}\small\setstretch{1}
+\item Every decision can be the wrong one; neither you nor AI can prevent that
+\item Sharing the load of that risk sets you apart
+\item Calmly taking responsibility when things go wrong is a big part of your value
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part C. About three minutes (shorten if Part C runs over). BQ W13 slides 45, 47 and 49, condensed. Judgment and friction come from W3 (Dim 3, friction and judgment); liability from W5 (Dim 5). Each is something a person does that a model can't do for you.}
+\end{frame}
+
+% ---- 51. C24 Dim 6 questions (the week's \dimtag frame: question and scale from course/dimensions.md) ----
+\begin{frame}
+\frametitle{Dim 6 Questions}
+\dimtag{6}{\dimname{6}}\quad{\color{DarkGray}Not needed $\rightarrow$ kind of needed $\rightarrow$ absolutely necessary}\par
+\bigskip
+\begin{enumerate}\Large\setstretch{1.2}
+\item Does the outcome depend on people trusting each other?
+\item Who earns that trust?
+\item Where does trusting AI become an illusion of understanding?
+\end{enumerate}
+\note{Part C. About a minute. The Dim 6 questions; teams use all six dimensions in next week's debate. The scale runs from not needed, through kind of needed, to absolutely necessary.}
+\end{frame}
+
+% ---- 52. C25 Everything Is a Remix Part 4 (the required video; screenshot to be supplied) ----
+\begin{frame}
+\frametitle{Everything Is a Remix Part 4}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Remix Part 4 screenshot}}
+% \oldincludegraphics[width=\linewidth, height=0.62\textheight, keepaspectratio]{figures/remix-part-4.png}
+\par\smallskip
+{\small Kirby Ferguson, ``Artificial Creativity'' (2023)\quad\href{https://www.everythingisaremix.info/everything-is-a-remix-part-4}{\color{srclink}everythingisaremix.info}\par}
+\end{column}
+\begin{column}{0.47\textwidth}
+{\LARGE\setstretch{1.1}\raggedright AI can only remix what people have made and recorded.\par}
+\bigskip
+{\large\raggedright The question for you: what will you add that's your own?\par}
+\end{column}
+\end{columns}
+\sref{Ferguson2023}
+\note{Part C. About two minutes; the required video, watched before class. Its argument in one line: AI can only remix what people have made and recorded, which is where the AI thread has been heading since W1's curiosity video and W2's ``what AI has seen''. The link is the series' own page (checked 13 December). Running time about 22--23 minutes (listings differ); TODO: confirm it, and pick the discussion moments, before class.}
+\end{frame}
+
+% ---- 53. C26 Discussion: the Remix video ----
+\begin{frame}
+\frametitle{Discussion: The Remix Video}
+\vfill
+{\Large\setstretch{1.1} If AI remixes what people have made, what do you add that's your own?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}
+\item What are you a geek about, and could an AI remix that for you?
+\item Think back to W1's curiosity video: what does curiosity add that a remix can't?
+\item Which of the six dimensions will your side lean on hardest next week, and why?
+\end{itemize}
+\vfill
+{\small Draws on: Kirby Ferguson, ``Everything Is a Remix Part 4: Artificial Creativity'' (2023)\sref{Ferguson2023}\par}
+\note{Part C. About eight minutes, from students' prepared comments. The first follow-up picks up the pair share; the last leads into Part D.}
+\end{frame}
+
+% ---- 54. C27 Closing clip (the end of the Remix video; closes the AI thread) ----
+\begin{frame}
+\frametitle{Closing Clip}
+\centering
+\vfill
+{\LARGE The end of the Remix video, played in class\par}
+\medskip
+{\large Start at \textTBA{start time}\par}
+\vfill
+{\Large\color{DarkGray} From W9, Part C becomes the Research Plan Workshop.\par}
+\vfill
+\sref{Ferguson2023}
+\note{Part C, closing, about three minutes. No discussion. This closes the semester's AI thread. Pick the start time before class.}
+\end{frame}
+
+% =========================================================== Part D
+% Group studio with the debate teams; teams run their own time (no minute-by-minute timing).
+% Suggestive, not prescriptive (the lesson from the W5 polish): every step is a suggestion.
+
+% ---- 55. Divider D ----
+\partslide[Group studio with your debate team][Suggested ways to use today's studio. Pick what helps your team most.]{D}{Build Both Cases}{30 min}
+\note{Part D, 11:00--11:30. Teams run their own time; the instructor circulates. Every frame that follows is a suggestion, not a required step: each team picks what helps it most. The debate is next week.}
+
+% ---- 56. Evidence review (a suggestion) ----
+\begin{frame}
+\frametitle{Evidence Review}
+\begin{itemize}\Large\setstretch{1.2}
+\item You might pool what you have: the verified claims, the published estimate and the task audit
+\item Try flagging anything that contradicts what AI told you in W4
+\item Note which claims you still can't trace to an original source
+\end{itemize}
+\note{Part D. A suggestion; teams choose. Whatever is pooled here feeds the team's evidence pack, due before W7.}
+\end{frame}
+
+% ---- 57. The six dimensions as your argument map (moved here from the old Part C) ----
+% Scale ends from course/dimensions.md (Dims 2 and 5 in the W06 plan's words: global scale and
+% abundant data; low stakes and easy checking); which end each side argues from follows the plan.
+\begin{frame}
+\frametitle{The Six Dimensions as Your Argument Map}
+\centering
+\begin{tikzpicture}[lab/.style={font=\small\bfseries, anchor=east, text width=3.9cm, align=right},
+                    pe/.style={font=\small, anchor=east, text width=3.9cm, align=flush right},
+                    oe/.style={font=\small, anchor=west, text width=3.9cm, align=flush left}, y=0.7cm]
+  \node[chip, fill=group, text width=3.3cm, align=center] at (0.6,0.95) {Proposition\\significant impact};
+  \node[chip, fill=group!60, text width=3.3cm, align=center] at (9.2,0.95) {Opposition\\limited impact};
+  \foreach \i/\n/\l/\r in {1/{Emotional Investment}/{Practice not needed}/{Must build it yourself},
+                           2/{Scales of Context}/{Global, well recorded}/{Local, tacit},
+                           3/{Friction and Judgment}/{Agreement is fine}/{Disagreement essential},
+                           4/{Accountability}/{No accountability}/{A lot of accountability},
+                           5/{Liability}/{Low stakes, easy to check}/{High stakes, hard to check},
+                           6/{Human Connection and Trust}/{Not needed}/{Absolutely necessary}}{
+    \draw[DarkGray, line width=1pt] (2.7,-\i) -- (7.1,-\i);
+    \fill[group] (2.7,-\i) circle (3.5pt);
+    \fill[group!60] (7.1,-\i) circle (3.5pt);
+    \node[font=\small\bfseries, text=partC] at (4.9,-\i+0.3) {\i.\ \n};
+    \node[pe] at (2.5,-\i) {\l};
+    \node[oe] at (7.3,-\i) {\r};
+  }
+\end{tikzpicture}
+\par\medskip
+{\normalsize Proposition argues from global scale, abundant data, low stakes and easy checking; Opposition from local context, friction, accountability, liability and trust\par}
+\note{Part D. The argument map, moved here from Part C. Each scale runs between the two sides' ends. Proposition (significant impact) argues from global scale, abundant data, low stakes and easy checking; Opposition (limited impact) argues from local context, the need for friction, accountability, liability and trust. The scale ends follow course/dimensions.md. A side that only argues from its own ends hasn't answered the other side.}
+\end{frame}
+
+% ---- 58. Map your evidence (a suggestion) ----
+\begin{frame}
+\frametitle{Map Your Evidence}
+\begin{itemize}\Large\setstretch{1.2}
+\item Each side might place its strongest evidence on the six dimensions
+\item Try predicting the other side's three best points, and where they sit on the map
+\item Look for a dimension where your evidence is thin
+\end{itemize}
+\note{Part D. A suggestion; teams choose. The six-dimension map on the previous frame is the template. Predicting the other side's three best points prepares the rebuttal and the audience questions.}
+\end{frame}
+
+% ---- 59. Speaking roles ----
+\begin{frame}
+\frametitle{Speaking Roles}
+\centering
+\vfill
+\begin{tikzpicture}[h/.style={chip, fill=group, text width=5.4cm, align=center, minimum height=0.7cm, font=\normalsize\bfseries},
+                    r/.style={card, fill=gray!8, text width=5.4cm, minimum height=0.7cm, font=\large}]
+  \node[h] at (0,0) {Teams of 8: 4 v 4};
+  \foreach \j/\t in {1/Opening, 2/Evidence, 3/Rebuttal, 4/Closing}{\node[r] at (0,-\j*0.85) {\t};}
+  \node[h] at (6.6,0) {Team of 6: 3 v 3};
+  \foreach \j/\t in {1/{Opening, carrying the evidence}, 2/Rebuttal, 3/Closing}{\node[r] at (6.6,-\j*0.85) {\t};}
+\end{tikzpicture}
+\vfill
+{\large Only an odd-sized team (a team of 7 after add/drop) names a verifier\par}
+\vfill
+\note{Part D. Teams might use part of today to assign roles. Teams of 8 debate 4 v 4 with four speakers per side; the team of 6 debates 3 v 3, with the evidence carried in the opening. Only an odd-sized team names a verifier: a neutral one-minute check on whether both sides' claims hold up (W07 game plan).}
+\end{frame}
+
+% ---- 60. Rehearse your opening (a suggestion) ----
+\begin{frame}
+\frametitle{Rehearse Your Opening}
+\begin{itemize}\Large\setstretch{1.2}
+\item Each side might run its opening once against the clock: three minutes
+\item The other side could respond with one question
+\item Try opening with your frame: which dimensions favour your side
+\end{itemize}
+\note{Part D. A suggestion; teams choose. Openings are three minutes in both formats.}
+\end{frame}
+
+% ---- 61. Team Log 3 (suggested prompts) ----
+\begin{frame}
+\frametitle{Team Log 3}
+\lead{Individual, due before next week's class}
+\textbf{Suggested prompts:}
+\begin{itemize}\Large\setstretch{1.15}
+\item What I did
+\item What AI did
+\item What I checked
+\end{itemize}
+\vfill
+{\small It feeds the peer-evaluation part of the debate grade\par}
+\note{Part D, end of class. Team Log 3 is due before next week's class. The prompts are suggestions.}
+\end{frame}
+
+% =========================================================== Close
+
+% ---- 62. Before the debate ----
+\begin{frame}
+\frametitle{Before the Debate}
+\begin{itemize}\Large\setstretch{1.2}
+\item The evidence pack is due before W7: task audit, verification log and source list, one per team
+\item Team Log 3 is due before next week's class
+\item The debate is next week
+\end{itemize}
+\note{By 11:30. The evidence pack (one per team: task audit, verification log, source list) is due before W7; the W07 game plan suggests the Tuesday before, 11:59pm, but the deadline is still to be set. Team Log 3 is due before next week's class. The debate is next week.}
+\end{frame}
+
+% ---- 63. Sources ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\vfill
+{\tiny\setstretch{1}\raggedright
+\textbf{Also shown:} Veritasium, ``Is Most Published Research Wrong?'', YouTube, \href{https://www.youtube.com/watch?v=42QuXLucH3Q}{\color{srclink}https://www.youtube.com/watch?v=42QuXLucH3Q} \textperiodcentered\ Tyler Vigen, Spurious Correlations, \href{https://www.tylervigen.com/spurious/correlation/2052}{\color{srclink}https://www.tylervigen.com/spurious/correlation/2052} (CC BY 4.0) \textperiodcentered\ Open Science Framework, \href{https://osf.io}{\color{srclink}https://osf.io} \textperiodcentered\ @FatherPhi, ``ChatGPT vs HITLER Trolley Problem'', YouTube Short, \href{https://www.youtube.com/shorts/qQnP3hu_oEE}{\color{srclink}https://www.youtube.com/shorts/qQnP3hu\_oEE} \textperiodcentered\ Median monthly income by age: smartwealth.sg, \href{https://smartwealth.sg/average-income-salary-singapore/}{\color{srclink}https://smartwealth.sg/average-income-salary-singapore/} \textperiodcentered\ World Toilet Day images: UN-Water and World Toilet Day events, via the instructor's COR3001 Big Questions deck \textperiodcentered\ Alex Tan's competency radar and advisor report: IM Build student demo (a synthetic student; no real student's data)\par}
+\note{Not a teaching frame. Generated from course/references.bib (everything cited on a slide), plus the videos and figures that have no bib entry.}
+\end{frame}
+
+% ---- 64. Questions ----
+\lastslide
+
+% =========================================================== Extras (not printed)
+% Frames set aside, kept for reuse. Not compiled.
+\iffalse
+
+%% DROPPED from Part C (W06 plan, 13 Dec 2026): Messeri & Crockett is out of W6.
+% ---- X1. Messeri & Crockett: visions and illusions (stub) ----
+\begin{frame}
+\frametitle{Artificial Intelligence and Illusions of Understanding}
+\textTBA{Frame content}
+\sref{Messeri2024}
+\note{Dropped from W6 Part C (W06 plan). Stub: Messeri and Crockett's visions of AI in science and the illusions of understanding they risk.}
+\end{frame}
+
+%% SKIPPED from the BQ W7 sequence (slide 44), as the W06 plan asks.
+% ---- X2. The sports analogy (stub) ----
+\begin{frame}
+\frametitle{The Sports Analogy}
+\textTBA{Frame content}
+\note{Set aside from Part C (W06 plan skips BQ W7 slide 44). Stub: having a job is like playing a team sport; you improve because you are curious and competitive, and the team wins because you work together and meet the business's needs.}
+\end{frame}
+
+%% DROPPED from Part C (W06 plan): "trust that's earned" is out of W6.
+% ---- X3. Trust that's earned (stub) ----
+\begin{frame}
+\frametitle{Trust That's Earned}
+\textTBA{Frame content}
+\note{Dropped from W6 Part C (W06 plan). Stub.}
+\end{frame}
+
+\fi
+\end{document}
+

@@ -1,0 +1,1199 @@
+\documentclass[11pt, aspectratio=169, xcolor={dvipsnames}, usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{ints101}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}% Sources frame
+\hypersetup{pdfpagemode=UseNone, hidelinks, pdfdisplaydoctitle=true,%
+%
+% Enter presentation title to populate PDF metadata:
+pdftitle={INTS101 Methods Across Majors -- Week 5: Words and Meaning: Qualitative Evidence and When AI Gets It Wrong}}
+
+% Based on wide.tex from pmichaillat/latex-presentation (MIT); see ../theme/LICENSE-presentation.md.
+% Course name, \instructorline and \classlocation come from ../theme/course-info.tex.
+% Built from background-work/plans/W05_lesson_plan.md (snapshot 13 Dec 2026); frame order follows
+% its "Draft Deck Skeleton (W05)". Structure and look follow W04 (after its polish round 1):
+% W5 Part B is W4 Part B's qualitative complement, frame for frame. Frame list in outline.md;
+% figures logged in figures/SOURCES.md.
+% Run sheet: A 9:00-9:20; B 9:20-10:00 (the MOM video discussion ~8, then ~30 of input);
+% break 10:00-10:10; C 10:10-11:00 (input ~20, the Economist briefing ~12, the Bloomberg video
+% ~18, which closes Part C); D 11:00-11:30 (teams run their own time).
+% Polish round 1 (13 Dec 2026): Part A grew to 12 content frames (Alex Tan refresher, the map's
+% three jobs, Alex's plan in two frames, the map and the research proposal, the debate in three
+% frames). In practice Part A takes about 25 minutes and Part B about 35 (agenda left at 20/40).
+% Weekly submissions (Team Log 2) are due before the following week's class.
+% Frames taken out are in the Extras block (\iffalse) before \end{document}.
+% Citations print only in the footline (\sref and \srefnote add no markers).
+
+\newcommand{\weeklabel}{Week 5}
+\newcommand{\classdate}{Thursday 11 February 2027}
+
+\title{Words and Meaning: Qualitative Evidence and When AI Gets It Wrong}
+
+% Multi-line text inside figures is single-spaced and never hyphenated (as in W01, W03 and W04).
+\tikzset{every node/.append style={execute at begin node={\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\tikzset{
+  card/.style={draw=BlackGray, rounded corners=2pt, line width=0.6pt, align=center,
+    inner sep=3pt, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=DarkGray},
+  chip/.style={rounded corners=2pt, inner sep=2pt, font=\small\bfseries, text=white,
+    minimum height=0.45cm}
+}
+% Lead line under a frame title: \lead{<text>}
+\newcommand{\lead}[1]{{\color{DarkGray}#1\par}\smallskip}
+% The W1 question, boxed: \heatquestion (as W03 and W04)
+\newcommand{\heatquestion}{\begin{tikzpicture}
+  \node[card, text width=12cm, font=\normalsize\bfseries, fill=gray!12]
+    {How does Singapore's hot, humid climate affect the people who live here?};
+\end{tikzpicture}}
+% Image placeholder (as W04): a light-grey box with a \textTBA inside.
+% \tbabox{<width>}{<height>}{<text width>}{<content>}
+\newcommand{\tbabox}[4]{\begin{tikzpicture}
+  \node[draw=LightGray, line width=0.8pt, fill=gray!8, minimum width=#1, minimum height=#2,
+    text width=#3, align=center, font=\small] {#4};
+\end{tikzpicture}}
+% Part B visual placeholder (the six styles), right-hand column: \datavisual{\textTBA{...}} (as W04)
+\newcommand{\datavisual}[1]{\tbabox{0.95\linewidth}{0.66\textheight}{0.8\linewidth}{#1}}
+% The lead line on all four judgment-call frames (as W04's B15-B18)
+\newcommand{\scopelead}{\lead{AI will hand you a framework. The parameters are your call: these are the scoping judgments.}\medskip}
+% The debate question card (the W07 game plan's poll question, 13 Dec 2026)
+\newcommand{\motioncard}{\begin{tikzpicture}
+  \node[card, text width=12.4cm, font=\large\bfseries, fill=group!15, inner sep=7pt]
+    {By 2035, how much will AI change the work of a [role]?};
+\end{tikzpicture}}
+% Credit on every frame that shows Alex Tan (as W02's \alexsrc)
+\newcommand{\alexsrc}{\srefnote{IM Build student demo: Alex Tan, a synthetic student (no real student's data)}}
+% One heat example per style frame (B6-B11): \heatex{<text>}
+\newcommand{\heatex}[1]{\par\smallskip{\small\textbf{Heat example:} #1\par}}
+% An empty code slot on the coding frame (B12)
+\newcommand{\codeblank}{\textbf{code:}\ \rule[-0.5ex]{3.2cm}{0.5pt}}
+
+\begin{document}
+
+% =========================================================== Opening
+
+% ---- 1. Cover ----
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ---- 2. Agenda (no frame title; minutes from the W5 run sheet) ----
+\begin{frame}
+What I assume you have already done:
+\begin{itemize}
+\agendaitem{prep}{Watched MOM's ``How to stay safe from heat stress (2)'' and Bloomberg's ``Why AI Might Not Replace Your Job After All'', and read The Economist, ``AI models' values are very different from most people's'', with one or two comments or questions on each}
+\end{itemize}
+\medskip
+What I would like to cover today (times approximate):
+\begin{itemize}
+\agendaitem{partA}{Planning Your Degree With Your Competency Map -- 20 min}
+\agendaitem{partB}{Qualitative Evidence: Living and Working in Singapore's Heat -- 40 min}
+\agendaitem{breakgray}{Break -- 10 min}
+\agendaitem{partC}{When AI Is Wrong -- 50 min}
+\agendaitem{partD}{Verify and Prepare (Group Studio) -- 30 min}
+\end{itemize}
+\note{Before 9:00. Run sheet: A 9:00--9:20; B 9:20--10:00 (the MOM video discussion first, about 8 minutes, then about 30 minutes of input); break 10:00--10:10; C 10:10--11:00 (input about 20, then the Economist briefing about 12 and the Bloomberg video about 18, which closes Part C); D 11:00--11:30. AI Snake Oil ch.~2 is optional; its cases are presented in Part C.}
+\end{frame}
+
+% =========================================================== Part A
+% Taught, with no in-class activity. 20 min. Larger type and fewer words (as the W4 polish).
+% The basic vocabulary and the shape of the idea, not the full CIS competency-mapping guide.
+
+% ---- 3. Divider A ----
+\partslide{A}{Planning Your Degree With Your Competency Map}{20 min}
+\note{Part A, 9:00--9:25 in practice (about 25 minutes; Part B then takes about 35). Where we are (2 min), remember Alex Tan (1), the map's three jobs (1), two uses (1), key terms (3), planning backwards (3), Alex's plan in two frames (5), the map and your research proposal (3), the debate in three frames (6, just before Part D draws sides).}
+
+% ---- 4. Where we are ----
+\begin{frame}
+\frametitle{Where We Are}
+\centering
+\vfill
+\begin{tikzpicture}[x=3.55cm]
+  \foreach \i/\w/\sub/\what/\c in {0/W1--3/{Proposal Steps 1--3}/{Done, with feedback returned}/indiv!60,
+                                   1/W4--6/{Group studios}/{Team Logs 1--3, one a week}/group,
+                                   2/W7/{The debate}/{In two weeks}/group!60,
+                                   3/W9/{Proposal Step 4}/{The proposal picks up again}/indiv}{
+    \node[draw=DarkGray, fill=gray!12, font=\small\bfseries, minimum width=3.25cm, minimum height=0.55cm] at (\i,1.2) {\w};
+    \node[chip, fill=\c, minimum width=3.25cm] at (\i,0.45) {\sub};
+    \node[anchor=north, text width=3.1cm, align=center, font=\small] at (\i,0) {\what};
+  }
+  \node[font=\small\bfseries, text=group] at (1,1.85) {Week 2 of 3};
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}\large
+\item Sides are drawn in today's studio (Part D)
+\item \textbf{Team Log 2 is due before next week's class}
+\end{itemize}
+\note{Part A, 9:00--9:20. About two minutes. Team Log 2 is due before next week's class. Sides are drawn at random in today's studio. The debate is in two weeks (W7).}
+\end{frame}
+
+% ---- 5. Remember Alex Tan? (refresher of the W2 competency-mapping report; IM Build demo, synthetic) ----
+\begin{frame}
+\frametitle{Remember Alex Tan?}
+\centering
+\oldincludegraphics[width=0.92\textwidth]{figures/alex-snapshot-header.png}\par
+\medskip
+\oldincludegraphics[width=0.92\textwidth]{figures/alex-radar-scores.png}\par
+\vfill
+{\Large In W2 you read your own snapshot the same way.\par}
+\vfill
+\alexsrc
+\note{Part A. About a minute. A refresher of the W2 competency-mapping report. Alex Tan is fully synthetic, from the IM Build demo; he is finishing Year 2. Strongest: Data \& Analytics (9) and Sustainability \& ESG (8). Thinnest: Marketing \& Communications (4) and People, Policy \& Organisation (5). Ask students to have their own snapshot open.}
+\end{frame}
+
+% ---- 6. What your competency map can do for you (bridge into the two uses) ----
+\begin{frame}
+\frametitle{What Your Competency Map Can Do for You}
+\centering
+\vfill
+{\Large The same map, three jobs\par}
+\bigskip
+\begin{tikzpicture}[j/.style={card, fill=gray!8, text width=3.9cm, minimum height=2.6cm, font=\Large}]
+  \node[j] at (0,0)    {\textbf{Plan}\\[2mm]{\large\color{DarkGray}Today}};
+  \node[j] at (4.6,0)  {\textbf{Position}\\[2mm]{\large\color{DarkGray}Next week}};
+  \node[j] at (9.2,0)  {\textbf{Generate Research Ideas}\\[2mm]{\large\color{DarkGray}Below, and in your proposal}};
+\end{tikzpicture}
+\vfill
+\note{Part A. About a minute. The bridge into the next frame. Plan: today. Position: next week (W6 Part A). Generate research ideas: later in this part, and in the proposal from W9.}
+\end{frame}
+
+% ---- 7. Two uses of your competency map (trimmed: the closing line now repeats the three-jobs frame) ----
+\begin{frame}
+\frametitle{Two Uses of Your Competency Map}
+\centering
+\vfill
+\begin{tikzpicture}[u/.style={card, fill=gray!8, text width=5.9cm, minimum height=3.4cm, align=left, font=\large}]
+  \node[u] (p) at (0,0) {\textbf{Plan}\\{\normalsize\color{DarkGray}Years 2--3, today}\\[2mm]Decide which courses, projects and internships come next, towards the work you want};
+  \node[u] (q) at (6.9,0) {\textbf{Position}\\{\normalsize\color{DarkGray}Years 3--4, next week}\\[2mm]Pull the evidence together into a story for applications, networking and the job market};
+  \draw[arrow] (p) -- (q);
+\end{tikzpicture}
+\vfill
+\note{Part A. About a minute. The first two of the map's three jobs, at two stages of the degree: plan (Years 2--3, today) and position (Years 3--4, next week). Students get the full detail in advising and the Career Readiness workshops.}
+\end{frame}
+
+% ---- 8. Key terms (plain definitions only) ----
+\begin{frame}
+\frametitle{Key Terms}
+\centering
+\vfill
+{\setstretch{1.05}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+\textbf{Term} & \textbf{In Plain Words} \\
+\midrule
+Competency & Something you can do that someone else can see evidence of \\
+Area and pillar & The seven areas and four pillars from your W2 snapshot \\
+Competency map & Your snapshot read as a picture: which areas your evidence covers, and how strongly compared with your peers \\
+Anchor & The domain you want to be known for \\
+Accelerator & The skill set that makes you valuable in that domain \\
+Gap & An area your direction needs where your evidence is still thin \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\note{Part A. About three minutes. Plain definitions only. Alex Tan's anchor is sustainable finance; his accelerator is data and analytics (next frame but one).}
+\end{frame}
+
+% ---- 9. Planning backwards from a direction (a three-step loop) ----
+\begin{frame}
+\frametitle{Planning Backwards From a Direction}
+\centering
+\vfill
+\begin{tikzpicture}[s/.style={card, fill=gray!8, text width=4.0cm, minimum height=1.9cm, font=\small}]
+  \node[s] (a) at (0,1.7)  {\textbf{\normalsize 1. Name a Direction}\\[1mm]A sector and a kind of role: provisional, and allowed to change};
+  \node[s] (b) at (3.6,-1.3) {\textbf{\normalsize 2. Read Your Map}\\[1mm]What is strong, what is thin, and what the direction needs};
+  \node[s] (c) at (-3.6,-1.3) {\textbf{\normalsize 3. Choose Your Next Moves}\\[1mm]Courses, an SMU-X or work-study project, an internship};
+  \draw[arrow] (a.east) to[bend left=25] (b.north);
+  \draw[arrow] (b.west) -- (c.east);
+  \draw[arrow] (c.north) to[bend left=25] (a.west);
+  \node[font=\small\bfseries, text=DarkGray, above] at (0,-1.3) {Every term};
+\end{tikzpicture}
+\vfill
+{\small Each move should deepen the anchor, sharpen an accelerator or close one gap\par}
+\note{Part A. About three minutes. A loop to repeat every term. Name a direction (a sector and a kind of role; provisional). Read your map against it. Choose your next moves: next term's courses and electives, an SMU-X or work-study project, an internship. Each move should deepen the anchor, sharpen an accelerator or close one gap.}
+\end{frame}
+
+% ---- 10. Alex Tan's plan: from map to moves (IM Build demo advisor report, 04_im-build_advisor-report.html; synthetic) ----
+% Cells paraphrase the report's Competency Map table. Course codes kept off the slide; the report's
+% past tense (internship and capstone done) describes a later stage, so both are shown as planned.
+\begin{frame}
+\frametitle{Alex Tan's Plan: From Map to Moves}
+\lead{Alex is finishing Year 2, so the internship and the capstone are planned, not done}
+\centering
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright}p{3.3cm}>{\raggedright}p{3.5cm}>{\raggedright}p{3.2cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+ & \textbf{Courses That Build It} & \textbf{Internship That Would Exercise It} & \textbf{Capstone Deliverable That Would Evidence It} \\
+\midrule
+\textbf{Anchor}\newline Sustainable finance & Finance, accounting and ESG courses & ESG data internship in financial services & Auditable ESG and climate dashboard for comparable firms \\
+\textbf{Primary Accelerator}\newline Data \& Analytics & Data analytics courses & Build and document an ESG data pipeline & The data model and pipeline behind the dashboard \\
+\textbf{Secondary Accelerator}\newline Sustainability \& ESG & ESG courses, plus a planned climate-risk elective & Apply ESG reporting frameworks to real disclosures & Framework-aligned ESG and climate-risk metrics \\
+\bottomrule
+\end{tabular}\par}
+\alexsrc
+\note{Part A. About three minutes. From the IM Build demo's advisor report for Alex (synthetic). Read across one row: the anchor is built by courses, exercised in an internship and evidenced by a capstone deliverable. The report itself is written from a later stage, as if the internship and the capstone were done; Alex is finishing Year 2, so both are plans here. Keep course codes off the slide. His supporting skill in the report is judgement and critical and creative thinking; it is left off to keep the table to three rows.}
+\end{frame}
+
+% ---- 11. Alex's gaps and next moves (IM Build demo advisor report; synthetic) ----
+\begin{frame}
+\frametitle{Alex's Gaps and Next Moves}
+\centering
+\begin{tikzpicture}[g/.style={card, fill=gray!8, text width=5.6cm, minimum height=1.3cm, font=\large}]
+  \node[font=\large\bfseries] at (3.1,1.05) {His thinnest areas};
+  \node[g] at (0,0)   {Marketing \&\\Communications \textbf{(4)}};
+  \node[g] at (6.2,0) {People, Policy \&\\Organisation \textbf{(5)}};
+\end{tikzpicture}
+\par\medskip
+\raggedright
+{\large\textbf{Two of his questions for his advisor:}\par}
+\begin{itemize}\large\setstretch{1.05}
+\item Is Sustainability \& ESG strong enough as an accelerator, or does it need a climate-risk elective?
+\item Which climate-risk courses would close his thinnest gap?
+\end{itemize}
+\vfill
+{\large\al{Which gap matters for where he wants to go, and what one move would close it?}\par}
+\vfill
+\alexsrc
+\note{Part A. About two minutes. The two thinnest areas come from his scores; the two questions are paraphrased from the ``questions for my advisor'' in his IM Build report (synthetic). Note the tension: his question is about climate risk, but his lowest scores are in Marketing \& Communications and People, Policy \& Organisation. That is the point of the question to the room: which gap matters for where he wants to go (ESG data, sustainability reporting or climate-risk analyst roles)? Keep the answers generic (``a course in \ldots'', ``a project with \ldots''): no course codes.}
+\end{frame}
+
+% ---- 12. Your map and your research proposal (added 13 Dec 2026; W6 Part A picks the thread up again) ----
+\begin{frame}
+\frametitle{Your Map and Your Research Proposal}
+\centering
+\begin{tikzpicture}[m/.style={card, fill=gray!8, text width=4.1cm, minimum height=1.75cm, font=\normalsize}]
+  \node[m] at (0,0)    {\textbf{\large Your Anchor}\\[1mm]suggests a domain to ask questions in};
+  \node[m] at (4.6,0)  {\textbf{\large Your Accelerators}\\[1mm]suggest a method you can already use};
+  \node[m] at (9.2,0)  {\textbf{\large A Gap}\\[1mm]can become a deliberate stretch};
+\end{tikzpicture}
+\par\smallskip
+{\large A question at the overlap is one you can keep building on in the capstone or thesis\par}
+\medskip
+\begin{tikzpicture}
+  \node[card, fill=white, text width=13.2cm, align=left, inner sep=5pt, font=\normalsize]
+    {\textbf{Alex:} sustainable finance + data and analytics $\rightarrow$ how could ESG and climate data be made comparable for investors?};
+\end{tikzpicture}
+\par\medskip
+{\large\al{Proposal Steps 4--6: does your proposal question sit on your map? Where?}\par}
+\alexsrc
+\note{Part A. About three minutes. Added 13 December: how the map supports generating ideas for the proposal; W6 Part A picks the thread up again. Anchor: the domain to ask questions in. Accelerators: a method you can already use. A gap: a deliberate stretch. Alex's question paraphrases the ``industry problem'' line in his IM Build report (synthetic): investors can't easily compare firms because ESG and climate data isn't decision-ready or auditable. The prompt looks ahead to Proposal Steps 4--6 (W9--11).}
+\end{frame}
+
+% ---- 13. The debate: motion and sides (W07 group debate game plan, refreshed 13 Dec 2026) ----
+\begin{frame}
+\frametitle{The Debate: Motion and Sides}
+\centering
+\motioncard
+\par\medskip
+\begin{tikzpicture}[sd/.style={card, fill=gray!8, text width=5.6cm, minimum height=1.2cm, font=\large}]
+  \node[sd] at (0,0)   {\textbf{Proposition}\\significant impact};
+  \node[sd] at (6.6,0) {\textbf{Opposition}\\limited impact};
+  \node[font=\large\bfseries, text=DarkGray] at (3.3,0) {vs};
+\end{tikzpicture}
+\par\medskip
+\raggedright
+\begin{itemize}\large\setstretch{1.05}
+\item Sides are drawn at random in today's studio
+\item Poll before and after: \emph{Beyond recognition / Somewhat / Not much}
+\item The side that moves the most votes wins: bragging rights, not marks
+\end{itemize}
+\note{Part A. About two minutes. The poll question is the card: by 2035, how much will AI change the work of your team's role? Proposition argues significant impact (most key tasks done mainly by AI, far fewer people, or the entry-level version of the job gone); Opposition argues limited impact (the job stays recognisably the same). Sides are drawn at random in Part D today, so everyone has prepared both cases. The audience votes before and after; the winner is the side that moves the most votes.}
+\end{frame}
+
+% ---- 14. The debate: format and timing (4 v 4 timeline kept; 3 v 3 added underneath) ----
+\begin{frame}
+\frametitle{The Debate: Format and Timing}
+\centering
+\vfill
+\begin{tikzpicture}[seg/.style={chip, fill=group, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries},
+                    pol/.style={chip, fill=group!55, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries},
+                    lab/.style={font=\normalsize\bfseries, anchor=east, align=right}]
+  % 4 v 4, teams of 8 (22 min with the changeover)
+  \node[lab] at (-0.95,0) {4 v 4\\[-1mm]{\small\mdseries 22 min}};
+  \foreach \i/\t/\m/\s in {0/Poll/{}/pol, 1/Openings/3 + 3/seg, 2/Evidence/2 + 2/seg, 3/Rebuttals/2 + 2/seg,
+                           4/Audience Questions/3/seg, 5/Closings/1 + 1/seg, 6/Poll and Swing/{}/pol}{
+    \node[\s] (n\i) at (\i*1.95,0) {\t};
+    \node[font=\small, text=DarkGray] at (\i*1.95,-0.85) {\m};
+  }
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{\draw[arrow] (n\i) -- (n\j);}
+  \node[font=\footnotesize, text=DarkGray, anchor=east] at (-0.95,-0.85) {min};
+  % 3 v 3, teams of 6 (17 min): no evidence speech
+  \node[lab] at (-0.95,-2.4) {3 v 3\\[-1mm]{\small\mdseries 17 min}};
+  \foreach \i/\t/\m/\s in {0/Poll/{}/pol, 1/Openings/3 + 3/seg, 3/Rebuttals/2 + 2/seg,
+                           4/Audience Questions/3/seg, 5/Closings/1 + 1/seg, 6/Poll and Swing/{}/pol}{
+    \node[\s] (m\i) at (\i*1.95,-2.4) {\t};
+    \node[font=\small, text=DarkGray] at (\i*1.95,-3.25) {\m};
+  }
+  \node[draw=DarkGray, dashed, rounded corners=2pt, text=DarkGray, text width=1.55cm, align=center,
+        minimum height=1.05cm, inner sep=2pt, font=\footnotesize] (m2) at (2*1.95,-2.4) {Evidence in the opening};
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{\draw[arrow] (m\i) -- (m\j);}
+  \node[font=\footnotesize, text=DarkGray, anchor=east] at (-0.95,-3.25) {min};
+\end{tikzpicture}
+\vfill
+\raggedright
+{\large Teams of 6 debate 3 v 3, with the evidence carried in the opening\par}
+\vfill
+\note{Part A. About two minutes. Teams of 8 debate 4 v 4: pre-debate poll 1 minute; openings 3 + 3; evidence 2 + 2; rebuttals 2 + 2; audience questions 3; closings 1 + 1; post-debate poll and swing 1; with the changeover, 22 minutes. The team of 6 debates 3 v 3 in 17 minutes: openings 3 + 3, rebuttals 2 + 2, audience questions 3, closings 1 + 1, and the polls; the evidence is carried in the opening.}
+\end{frame}
+
+% ---- 15. The debate: speaking roles and the road to W7 (just before Part D draws sides) ----
+\begin{frame}
+\frametitle{The Debate: Speaking Roles and the Road to W7}
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{11.4cm}@{}}
+\large Opening & \large Sets out your side's case and what ``significant'' means for the role \\
+\large Evidence & \large Presents the verified evidence the case rests on \\
+\large Rebuttal & \large Answers the other side's actual argument \\
+\large Closing & \large Sums up why the audience should move to your side \\
+\end{tabular}\par}
+\vfill
+\centering
+\begin{tikzpicture}[x=4.6cm]
+  \draw[DarkGray, line width=1pt] (0,0) -- (2,0);
+  \foreach \i/\w/\what in {0/Today (W5)/{Sides and a first strategy sketch},
+                           1/W6/{Grading, roles and rehearsal}}{
+    \fill[group] (\i,0) circle (4pt);
+    \node[font=\bfseries] at (\i,0.45) {\w};
+    \node[anchor=north, text width=4.0cm, align=center] at (\i,-0.25) {\what};
+  }
+  \fill[partA] (2,0) circle (5pt);
+  \node[font=\bfseries] at (2,0.45) {W7};
+  \node[anchor=north, text width=4.0cm, align=center, font=\bfseries] at (2,-0.25) {The debate};
+\end{tikzpicture}
+\vfill
+{\large How it's graded comes next week\par}
+\note{Part A, closing. About two minutes, just before Part D draws sides. Four speaking roles per side in a 4 v 4 debate; in a 3 v 3 debate the opening also carries the evidence. The road: today, sides and a first strategy sketch; W6, how the debate is graded, assigning roles and rehearsing openings; W7, the debate. Grading comes next week.}
+\end{frame}
+
+% =========================================================== Part B
+% About 40 min: the required MOM video and its discussion first (~8 min), then ~30 min of input.
+% The qualitative complement of W4 Part B, frame for frame. Awareness of each style of
+% research, what coding is and the scoping judgments; no coding demo and no software tour.
+% The video's key points and the coding lines wait for the transcript.
+
+% ---- 16. Divider B ----
+\partslide[][Last week we measured Singapore's heat. This week: what does it mean to the people working in it?]{B}{Qualitative Evidence: Living and Working in Singapore's Heat}{40 min}
+\note{Part B, 9:20--10:00. Read the bridge line. The video and its discussion first (about 8 minutes), then about 30 minutes of input: what qualitative evidence is for, six styles of research, what coding is, and four frames of scoping judgments. No coding demo and no software tour.}
+
+% ---- 17. How to stay safe from heat stress (the required video; screenshot supplied by the instructor) ----
+% Key points wait for the transcript. The three headings follow the plan's reading of the video
+% (only the first is visible in the screenshot).
+\begin{frame}
+\frametitle{How to Stay Safe From Heat Stress}
+\begin{columns}[c]
+\begin{column}{0.53\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.64\textheight, keepaspectratio]{figures/mom-heat-stress-video.png}\par
+\smallskip
+{\small MOMsingapore (Ministry of Manpower), YouTube\quad\href{https://www.youtube.com/watch?v=SlXYe00RRW8}{\color{srclink}youtube.com/watch?v=SlXYe00RRW8}\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item Why heat stress matters: lower productivity, more accidents
+\item How to recognise it
+\item What workers and supervisors should do
+\end{itemize}
+\medskip
+{\small\textTBA{Key points: to write from the transcript}\par}
+\end{column}
+\end{columns}
+\srefnote{MOMsingapore (Ministry of Manpower), ``How to stay safe from heat stress (2)'', YouTube; screenshot supplied by the instructor}
+\note{Part B. About three minutes. The required video, watched before class; it anchors Part B: outdoor workers, how heat stress shows up, how to recognise it, adapt to it and respond. The three headings are the video's topics as the plan reads them (the screenshot shows the first: productivity and accidents). No figures on the slide. TODO: write three or four key points in our own words from the transcript; check the video's length.}
+\end{frame}
+
+% ---- 18. Discussion: the video ----
+\begin{frame}
+\frametitle{Discussion: The Video}
+\vfill
+{\large\setstretch{1.1} The video tells workers and supervisors what to do. What would you need to find out to know whether they actually do it, and why or why not?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}\small
+\item Who would you talk to first: a worker, a supervisor, a safety officer, the client? What would each tell you that the others can't?
+\item What does a sensor (W4) miss about heat stress that a conversation would catch?
+\end{itemize}
+\vfill
+{\small Draws on: MOMsingapore, ``How to stay safe from heat stress (2)''\srefnote{MOMsingapore (Ministry of Manpower), ``How to stay safe from heat stress (2)'', YouTube}\par}
+\note{Part B, the first discussion, about 8 minutes, from students' prepared comments. Refine the prompts once the transcript is in. The second follow-up is the bridge from W4's numbers.}
+\end{frame}
+
+% ---- 19. What qualitative evidence is for (the complement of W4's "What Quantitative Evidence Is For") ----
+\begin{frame}
+\frametitle{What Qualitative Evidence Is For}
+\centering
+\heatquestion
+
+\vfill
+\begin{tikzpicture}[q/.style={card, fill=gray!8, text width=2.9cm, minimum height=1.1cm, font=\normalsize\bfseries}]
+  \foreach \i/\t in {0/How?, 1/Why?, 2/What Is It Like?, 3/What Does It Mean?}{
+    \node[q] at (\i*3.45,0) {\t};
+  }
+\end{tikzpicture}
+\vfill
+\raggedright
+Numbers say how much hotter, where and when. They can't say why a worker keeps going instead of resting, who decides when to stop, or what ``feeling fine'' means on a site
+\vfill
+\note{Part B. About a minute. The complement of W4's frame. W4's numbers say how much hotter, where and when; qualitative questions ask how, why, what it is like and what it means.}
+\end{frame}
+
+% ---- 20. The qualitative toolkit at a glance (one map in three columns, mirroring W4's) ----
+\begin{frame}
+\frametitle{The Qualitative Toolkit at a Glance}
+\centering
+\vfill
+\begin{tikzpicture}[hd/.style={chip, fill=BlackGray, minimum width=4.2cm, minimum height=0.6cm, font=\normalsize\bfseries},
+                    it/.style={card, fill=gray!8, minimum width=4.2cm, minimum height=0.5cm, inner sep=2pt}]
+  \node[hd] (h1) at (0,0) {Gather the Evidence};
+  \node[hd] (h2) at (5,0) {Analyse It};
+  \node[hd] (h3) at (10,0) {With Tools};
+  \draw[arrow] (h1) -- (h2);
+  \draw[arrow] (h2) -- (h3);
+  \foreach \j/\t in {1/Talk to people, 2/Watch and take part, 3/Read what's written}{
+    \node[it] at (0,-\j*0.62) {\t};
+  }
+  \foreach \j/\t in {1/Code, 2/Find themes, 3/Compare cases, 4/Trace change over time}{
+    \node[it] at (5,-\j*0.62) {\t};
+  }
+  \foreach \j/\t in {1/Recorders, 2/Transcription, 3/Field notebooks, 4/Qualitative software, 5/AI assistants}{
+    \node[it] at (10,-\j*0.62) {\t};
+  }
+\end{tikzpicture}
+\vfill
+\note{Part B. About two minutes. Mirrors W4's toolkit map. Left: ways to gather evidence. Middle: ways to analyse it. Right: the tools. Each style that follows is a way to find out what heat means to the people working in it.}
+\end{frame}
+
+% ---- 21. Who listens to heat? Research cultures, revisited (same layout and cards as W4's "Who Counts Heat?") ----
+\begin{frame}
+\frametitle{Who Listens to Heat? Research Cultures, Revisited}
+\centering
+\vfill
+\begin{tikzpicture}[fam/.style={card, text width=3.6cm, align=left, fill=gray!8, minimum height=0.62cm},
+                    txt/.style={anchor=west, text width=9.6cm, align=flush left, font=\small}]
+  \foreach \i/\f/\t in {
+      0/Physical Systems/{\color{DarkGray}Mostly count, which is why they sat in W4},
+      1/Natural World/{\color{DarkGray}Mostly count too},
+      2/Human Health/{Workers' and patients' own accounts}}{
+    \node[fam] at (0,-\i*0.95) {\textbf{\f}};
+    \node[txt] at (2.1,-\i*0.95) {\t};
+  }
+  \node[fam] at (0,-3*0.95-0.25) {\textbf{Human Behaviour}\\{\footnotesize the social sciences}};
+  \node[txt] at (2.1,-3*0.95-0.25) {Sociology and anthropology listen and watch (economics counted in W4); business: how firms organise work; history: archives and oral histories; law and policy: reading rules};
+\end{tikzpicture}
+\vfill
+\raggedright
+Last week these families counted heat; this week, who listens to it
+\note{Part B. About two minutes. W4's ``Who Counts Heat?'' again, on the same cards and in the same order, now by the qualitative evidence each family uses. Human health: workers' and patients' own accounts. The social sciences sit on both sides: economics counted in W4, while sociology and anthropology listen and watch; business, history, and law and policy all read people and rules. Physical systems and the natural world mostly count, which is why they sat in W4. W3, W4 and W5 read as one arc.}
+\end{frame}
+
+% ---- 22. Interviews (text left, visual placeholder right, as W4's data-source frames) ----
+\begin{frame}
+\frametitle{Interviews}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Structured, semi-structured or unstructured
+\item Open questions, probes and follow-ups
+\item Consent and language
+\end{itemize}
+\heatex{what you'd ask a site supervisor, what you'd ask a worker, and why the answers might differ}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/qual-interviews.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Three kinds of interview, from a fixed script to an open conversation. Probes and follow-ups are where the meaning comes out. Consent and language: who can say yes, and in which language they can say what they mean. TODO: the visual, figures/qual-interviews.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 23. Focus groups ----
+\begin{frame}
+\frametitle{Focus Groups}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item A group conversation shows what one-to-one interviews can't: how people talk it through together
+\item And what it hides: who speaks, who stays quiet, whether the supervisor is in the room
+\end{itemize}
+\heatex{workers from one site talking about rest breaks}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/qual-focus-groups.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. When a group conversation shows what one-to-one interviews can't, and what it hides. TODO: the visual, figures/qual-focus-groups.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 24. Ethnography and participant observation ----
+\begin{frame}
+\frametitle{Ethnography and Participant Observation}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Studying people by spending time with them
+\item From observer to participant
+\item Field notes: what you saw, and what you made of it
+\item Positionality: who you are shapes what you see
+\end{itemize}
+\heatex{shifts alongside a site crew or delivery riders}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/qual-ethnography.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. Ethnography: time with people, from watching to taking part. Field notes keep what you saw apart from what you made of it. Positionality comes back in Judgment Calls (4). TODO: the visual, figures/qual-ethnography.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 25. Documents, policy and law (kinds of document only: no specific MOM rules or numbers) ----
+\begin{frame}
+\frametitle{Documents, Policy and Law}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Rules as evidence: government heat-stress guidance, workplace safety law, a firm's safety plan
+\item Reading documents systematically
+\end{itemize}
+\heatex{what a firm's safety plan says, compared with what happens on site}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/qual-documents.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. The kinds of document only; no specific rule or number on the slide. TODO: check MOM's current heat-stress guidance and the relevant workplace safety and health rules before naming any of them. TODO: the visual, figures/qual-documents.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 26. History and archives (Williamson in plain text: no bib entry) ----
+\begin{frame}
+\frametitle{History and Archives}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item Archives, old newspapers, photographs and oral histories
+\item A callback to W3: Fiona Williamson's \emph{Imperial Weather}
+\end{itemize}
+\heatex{how people in Singapore lived and worked with heat before air-conditioning}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/qual-history.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. History as qualitative evidence: archives, newspapers, photographs and oral histories. Fiona Williamson's Imperial Weather (W3, environmental history) is built from archives. TODO: the visual, figures/qual-history.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 27. Case studies and business models ----
+\begin{frame}
+\frametitle{Case Studies and Business Models}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item One firm, site or programme, studied in depth
+\item Where business and economics questions meet qualitative evidence
+\end{itemize}
+\heatex{how a contractor organises hours, shade and water, and who bears the cost of rest breaks}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\datavisual{\textTBA{Visual supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{figures/qual-case-studies.png}
+\end{column}
+\end{columns}
+\note{Part B. About two minutes. A case study goes deep on one firm, site or programme. Who bears the cost of rest breaks is a business and economics question that only qualitative evidence can open up. TODO: the visual, figures/qual-case-studies.png (supplied by the instructor).}
+\end{frame}
+
+% ---- 28. What coding is (the hands-on frame, the counterpart of W4's Guess the Correlation;
+% the transcript lines wait for the transcript: no invented quotes) ----
+\begin{frame}
+\frametitle{What Coding Is}
+{\small\setstretch{1.05}
+\textbf{Coding:} tag passages with short labels, then group the labels into themes. Counting them is content analysis; interpreting them is thematic analysis\par}
+\medskip
+\centering
+\begin{tikzpicture}
+  \node[card, fill=gray!8, text width=13cm, align=left, inner sep=6pt, font=\normalsize] {%
+    \renewcommand{\arraystretch}{1.6}%
+    \begin{tabular}{@{}p{8.2cm}l@{}}
+    1.\ \textTBA{Line from the MOM video transcript} & \codeblank \\
+    2.\ \textTBA{Line from the MOM video transcript} & \codeblank \\
+    3.\ \textTBA{Line from the MOM video transcript} & \codeblank \\
+    4.\ \textTBA{Line from the MOM video transcript} & \codeblank \\
+    \end{tabular}};
+\end{tikzpicture}
+\par\medskip
+\raggedright
+{\small AI can suggest codes in seconds; deciding what they mean stays with you\par}
+\sref{Gilardi2023}
+\note{Part B. About three minutes. A class round: suggest a code for each line, then group the codes into themes. The lines come from the MOM video transcript, once it is in: no invented quotes from workers. Gilardi et al. (optional) found ChatGPT annotating text well; the point here is that AI can suggest codes, but deciding what they mean stays with you.}
+\end{frame}
+
+% ---- 29. Judgment calls (1): whose voices? ----
+\begin{frame}
+\frametitle{Judgment Calls (1): Whose Voices?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item Who do you talk to, watch or read?
+\item Who is missing: workers who can't stop to talk, non-English speakers, people without phones?
+\item Who controls access (employers, supervisors, gatekeepers), and what does that do to who you reach?
+\end{itemize}
+\note{Part B. About two minutes. The first of four frames of scoping judgments, the qualitative complement of W4's four.}
+\end{frame}
+
+% ---- 30. Judgment calls (2): how many and how deep? ----
+\begin{frame}
+\frametitle{Judgment Calls (2): How Many and How Deep?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item How many interviews, sites or documents?
+\item Saturation: when do new data stop adding new themes?
+\item How long in the field: depth or breadth?
+\item What can one person record, transcribe and analyse in a term?
+\end{itemize}
+\note{Part B. About two minutes. Saturation: the point at which new data stop adding new themes. Depth against breadth, and what one person can realistically do in a term.}
+\end{frame}
+
+% ---- 31. Judgment calls (3): which approach and tools? ----
+\begin{frame}
+\frametitle{Judgment Calls (3): Which Approach and Tools?}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item Interviews, focus groups, observation, documents, or a mix?
+\item How will you record, transcribe and translate, and is AI transcription allowed with your participants' data?
+\item Code by hand, with software or with AI suggestions, and can you explain every theme?
+\end{itemize}
+\note{Part B. About two minutes. Mixing methods comes in W10. AI transcription and participants' data: privacy, consent and the PDPA (Part C comes back to data you shouldn't share).}
+\end{frame}
+
+% ---- 32. Judgment calls (4): your role and your participants ----
+\begin{frame}
+\frametitle{Judgment Calls (4): Your Role and Your Participants}
+\scopelead
+\begin{itemize}\large\setstretch{1.15}
+\item How does your presence change what people tell you?
+\item Power: is the supervisor in the room?
+\item Consent, anonymity and language
+\item Do AI summaries flatten minority voices?
+\end{itemize}
+\note{Part B, closing. About two minutes. Positionality, power, consent and anonymity. Ethics approval and scoping come in W10. Bridge to the break and to Part C: interpreting what people say and do is a judgment; when AI gets it wrong, someone pays.}
+\end{frame}
+
+% ---- 33. Break ----
+\breakslide{10 min}
+
+% =========================================================== Part C
+% 50 min: input ~20 (divider to Dim 5 questions), then two discussions ~30: the Economist
+% briefing (~12), then the required Bloomberg video (~18), which closes Part C. No takeaway frame.
+
+% ---- 34. Divider C ----
+\partslide[][Interpreting what people say and do is a judgment. When AI codes, predicts or cites wrongly, someone pays.]{C}{When AI Is Wrong}{50 min}
+\note{Part C, 10:10--11:00. Read the bridge line. Input about 20 minutes (to the Dim 5 questions), then two discussions, about 30: the Economist briefing (about 12), then the Bloomberg video (about 18), which closes Part C.}
+
+% ---- 35. Six dimensions (Dim 5 highlighted; all six weigh the same) ----
+\begin{frame}
+\frametitle{Six Dimensions}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\centering
+\dimwheel[0.8]{5}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{itemize}
+\item One a week, W1--6
+\item All six weigh the same
+\item All six in the W7 debate
+\item Today: \dimtag{5}{\dimname{5}}
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part C. About a minute. Last week, Dim 4, accountability: who must answer. Today, Dim 5, liability: who pays when AI is wrong.}
+\end{frame}
+
+% ---- 36. How predictive AI goes wrong (AI Snake Oil ch. 2, optional reading; its cases presented in class) ----
+\begin{frame}
+\frametitle{How Predictive AI Goes Wrong}
+\lead{\emph{AI Snake Oil}, chapter 2 (optional reading): its cases, presented today}
+\begin{itemize}\setstretch{1.1}
+\item \textTBA{The chapter's argument in brief: check against the book}
+\item Three cases: Epic's sepsis model, Allstate's pricing model, and overautomation
+\end{itemize}
+\vfill
+\al{For each case: who paid, and who could have caught it?}
+\vfill
+\sref{Narayanan2024}
+\note{Part C. About two minutes. Narayanan \& Kapoor, AI Snake Oil, ch.~2, ``How Predictive AI Goes Wrong'' (pp.~36--59). TODO: the chapter's argument in a line or two, in our own words, checked against the book. The question on the slide is Dim 5's, and the Economist discussion's follow-up.}
+\end{frame}
+
+% ---- 37. Case: Epic's sepsis model (image placeholder; brief to be written and checked against the book) ----
+\begin{frame}
+\frametitle{Epic's Sepsis Model}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Image, supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.6\textheight, keepaspectratio]{figures/case-epic-sepsis.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item \textTBA{Case brief: check against the book}
+\end{itemize}
+\vfill
+\textbf{Who paid? Who could have caught it?}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes per case. TODO: the brief, in our own words, checked against AI Snake Oil ch.~2; the image, figures/case-epic-sepsis.png (supplied by the instructor). End on the two questions.}
+\end{frame}
+
+% ---- 38. Case: Allstate's pricing model ----
+\begin{frame}
+\frametitle{Allstate's Pricing Model}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Image, supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.6\textheight, keepaspectratio]{figures/case-allstate.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item \textTBA{Case brief: check against the book}
+\end{itemize}
+\vfill
+\textbf{Who paid? Who could have caught it?}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes. TODO: the brief, in our own words, checked against AI Snake Oil ch.~2; the image, figures/case-allstate.png (supplied by the instructor). End on the two questions.}
+\end{frame}
+
+% ---- 39. Case: overautomation ----
+\begin{frame}
+\frametitle{Overautomation}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\centering
+\tbabox{0.95\linewidth}{0.55\textheight}{0.8\linewidth}{\textTBA{Image, supplied by instructor}}
+% \oldincludegraphics[width=\linewidth, height=0.6\textheight, keepaspectratio]{figures/case-overautomation.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{itemize}\setstretch{1.1}
+\item \textTBA{Case brief: check against the book}
+\end{itemize}
+\vfill
+\textbf{Who paid? Who could have caught it?}
+\end{column}
+\end{columns}
+\sref{Narayanan2024}
+\note{Part C. About two minutes. TODO: the brief, in our own words, checked against AI Snake Oil ch.~2, including the example the chapter uses; the image, figures/case-overautomation.png (supplied by the instructor). End on the two questions.}
+\end{frame}
+
+% ---- 40. Invented sources: Mata v. Avianca ----
+\begin{frame}
+\frametitle{Invented Sources: Mata v.\ Avianca}
+\lead{U.S. District Court, S.D.N.Y., sanctions order, 22 June 2023}
+\begin{itemize}\setstretch{1.15}
+\item Lawyers filed a brief citing cases that ChatGPT had made up
+\item The court sanctioned the lawyers
+\item The tool invented the cases; the people who filed them paid
+\end{itemize}
+\vfill
+\al{Every citation an AI gives you is a claim to check.}
+\vfill
+\sref{MataAvianca2023}
+\note{Part C. About two minutes. Mata v. Avianca, Inc., S.D.N.Y., opinion and order on sanctions, 22 June 2023 (optional reading). Invented sources are the clearest case of liability landing on the person, not the tool.}
+\end{frame}
+
+% ---- 41. When a company answers for its chatbot (details verified in the W05 plan, 13 Dec 2026) ----
+\begin{frame}
+\frametitle{When a Company Answers for Its Chatbot}
+\lead{Moffatt v.\ Air Canada, 2024 BCCRT 149: British Columbia Civil Resolution Tribunal, a small-claims tribunal, 14 February 2024}
+\begin{itemize}\setstretch{1.1}
+\item Air Canada's website chatbot told a grieving customer he could claim a bereavement fare after travelling
+\item The airline's policy said otherwise, and it argued the chatbot was responsible for its own words
+\item The tribunal held the airline liable and ordered it to pay the fare difference, about C\$650
+\end{itemize}
+\vfill
+\al{The company answers for its chatbot.}
+\vfill
+\sref{Moffatt2024}
+\note{Part C. About two minutes; one frame only, since the required video retells the case. Keep the court straight: a small-claims tribunal in British Columbia, not Canada's Supreme Court. The video gets this wrong, which the final discussion uses (``The video checks itself'').}
+\end{frame}
+
+% ---- 42. Data you shouldn't share ----
+\begin{frame}
+\frametitle{Data You Shouldn't Share}
+\centering
+\vfill
+{\setstretch{1.1}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}>{\bfseries\raggedright}p{3.8cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
+Samsung, 2023 & Engineers pasted confidential code and notes into ChatGPT \\
+Research participants & Interviews, recordings, names: what you promised them (Part B) \\
+Singapore & The PDPA, and the PDPC's guidance on personal data in AI systems \\
+\end{tabular}\par}
+\vfill
+\raggedright
+\al{What you paste into an AI tool, you may be giving away.}
+\vfill
+\note{Part C. About two minutes. Samsung (2023): engineers pasted confidential code and meeting notes into ChatGPT. Research participants' data links back to Judgment Calls (3) and (4) in Part B. TODO: check the current version of the PDPC's guidance on personal data in AI systems before naming it more precisely. TODO: a source for the Samsung case (none in references.bib yet).}
+\end{frame}
+
+% ---- 43. The Economist briefing (the required reading; the briefing's chart 4) ----
+% Chart 4 ("Singing the blues") is cropped from the subscriber PDF
+% (background-work/readings/economist/W05_economist_ai-models-values.pdf, page 10). Chart 1
+% ("Godless hippies") stays out: it is clipped at the right edge and split across pages 3-4.
+\begin{frame}
+\frametitle{AI Models' Values Are Very Different From Most People's}
+\begin{columns}[c]
+\begin{column}{0.42\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{figures/econ-w05-chart4-singing-the-blues.png}
+\end{column}
+\begin{column}{0.54\textwidth}
+\lead{The Economist, Briefing, 25 June 2026}
+\begin{itemize}\small\setstretch{1.05}
+\item The Economist put a large values survey, usually asked of people around the world, to 25 frontier AI models
+\item Most models came out more secular and more liberal than most people anywhere, unless made in China
+\item Values get in through the training data, and its language, and through choices made in post-training
+\item Where there is no single right answer, a model's values shape its advice, and that is harder to spot than a made-up fact
+\end{itemize}
+\end{column}
+\end{columns}
+\sref{Economist2026Values}\srefnote{Chart: The Economist}
+\note{Part C. About three minutes, before the checking protocol; the discussion follows the Dim 5 questions. The required reading, in our own words. The chart is the briefing's chart 4: AI models' views on social and economic issues, placed among American voters in 2020. Ask: where do the models sit, relative to the two groups of voters? The survey behind the briefing's first chart is the World Values Survey; its ``cultural map'' runs from traditional to secular and from survival to self-expression. The point for Dim 5: when a model's values differ from those of the people it serves, its answers can be wrong for them in ways that are hard to spot. Who carries the cost?}
+\end{frame}
+
+% ---- 44. A checking protocol (a four-step flow; the protocol teams use in Part D) ----
+\begin{frame}
+\frametitle{A Checking Protocol}
+\centering
+\vfill
+\begin{tikzpicture}[st/.style={card, fill=gray!8, text width=2.75cm, minimum height=1.5cm, font=\normalsize\bfseries}]
+  \node[st] (a) at (0,0) {Claim};
+  \node[st] (b) at (3.55,0) {Where Does It Come From?};
+  \node[st] (c) at (7.1,0) {Find the Original};
+  \node[st, fill=white, draw=partC, line width=1.2pt] (d) at (10.65,0) {Does It Say That?};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+  \draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\vfill
+\raggedright
+\begin{itemize}
+\item When checking takes longer than doing the work, say so
+\item Your team uses this in Part D today
+\end{itemize}
+\vfill
+\note{Part C. About two minutes. The protocol for any claim, citation or number an AI gives you: where does it come from, find the original, does it say that? When checking takes longer than doing the work, say so: that is evidence for the task audit too.}
+\end{frame}
+
+% ---- 45. Dim 5 questions (from course/dimensions.md and the W05 plan) ----
+\begin{frame}
+\frametitle{Dim 5 Questions}
+\dimtag{5}{\dimname{5}}: No liability $\rightarrow$ Some $\rightarrow$ A lot
+
+\medskip
+\begin{enumerate}\setstretch{1.1}
+\item What happens if it's wrong, and to whom?
+\item Can I check it?
+\item Is it a fact, a citation, a number or a judgment?
+\item What data am I giving away?
+\item Who pays?
+\item What would a reasonable professional have checked?
+\end{enumerate}
+\note{Part C. About two minutes. The wrap-up of the input, before the two discussions. The debate teams will use these in W7.}
+\end{frame}
+
+% ---- 46. Discussion: the Economist briefing (with the briefing's chart 3, cropped from page 7 of the subscriber PDF) ----
+\begin{frame}
+\frametitle{Discussion: The Economist Briefing}
+\begin{columns}[c]
+\begin{column}{0.58\textwidth}
+\vfill
+{\large\setstretch{1.1} Whose values does the AI you use reflect, and who pays when they don't match yours?\par}
+\bigskip
+Follow-ups:
+\begin{itemize}\small
+\item When a predictive tool is wrong, who pays, and who could have caught it?
+\item What did your team's AI scan get wrong last week?
+\item In your job role, what's the worst thing an AI error could cost, and who would carry it?
+\end{itemize}
+\vfill
+{\small Draws on: The Economist, ``AI models' values are very different from most people's'' (2026)\sref{Economist2026Values}\par}
+\end{column}
+\begin{column}{0.4\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.84\textheight, keepaspectratio]{figures/econ-w05-chart3-model-conduct.png}
+\end{column}
+\end{columns}
+\srefnote{Chart: The Economist}
+\note{Part C, the first of two discussions, about 12 minutes (10:30--10:42). From students' prepared comments. The chart is the briefing's chart 3: five models' responses to six statements, on a scale from disagree to agree (each the average of ten responses). Where the models disagree with each other, whose values is each one reflecting? The first follow-up brings back the AI Snake Oil cases; the second leads into Part D.}
+\end{frame}
+
+% ---- 47. Why AI might not replace your job after all (the required video; screenshot supplied by the instructor) ----
+\begin{frame}
+\frametitle{Why AI Might Not Replace Your Job After All}
+\begin{columns}[c]
+\begin{column}{0.53\textwidth}
+\centering
+\oldincludegraphics[width=\linewidth, height=0.64\textheight, keepaspectratio]{figures/bloomberg-ai-normal-technology-video.png}\par
+\smallskip
+{\small Bloomberg Television, Wall Street Week\quad\href{https://www.youtube.com/watch?v=EGskcTRnLJ0}{\color{srclink}youtube.com/watch?v=EGskcTRnLJ0}\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small\setstretch{1.05}
+\item Capability is not reliability: a tool that matches people on a test may still answer customers differently, or not know what is beyond it
+\item Liability sets the speed: Air Canada had to honour a policy its chatbot made up
+\item Vendors say their tools beat professionals, but rarely take the blame when the tool is wrong
+\item Narayanan's ``normal technology'' view: AI spreads gradually, people move to supervising it, and job losses hit particular roles, not the whole economy
+\end{itemize}
+\end{column}
+\end{columns}
+\srefnote{Bloomberg Television, ``Why AI Might Not Replace Your Job After All'', Wall Street Week, YouTube; screenshot supplied by the instructor}
+\note{Part C. With its discussion, about 18 minutes (this frame about three); it closes Part C. Watched before class (about 12 minutes). With Arvind Narayanan (co-author of AI Snake Oil, whose ch.~2 cases opened Part C), an oncologist working on a medical chatbot, and Geoffrey Hinton. How it ties Part C together: Air Canada is Dim 5 in one case; ``who carries the cost?'' picks up the Economist briefing; capability against reliability feeds the task audit and the W7 debate question. Risk, legal exposure and regulation slow how fast firms hand work to AI. TODO: confirm the length and upload date on YouTube.}
+\end{frame}
+
+% ---- 48. Discussion: who answers when AI is wrong? (closes Part C; no takeaway frame) ----
+\begin{frame}
+\frametitle{Discussion: Who Answers When AI Is Wrong?}
+{\large\setstretch{1.05} When an AI tool is wrong, who answers for it: the vendor, the company that deployed it, or the professional who followed it?\par}
+\smallskip
+\begin{itemize}\small\setstretch{1.0}
+\item A chatbot invented a refund policy and the airline had to honour it. What is the equivalent mistake in your team's job role, and who would pay?
+\item Line them up: the vendor, the hospital, the doctor, the patient. Who should carry a wrong AI recommendation, and who actually does?
+\item Capability or reliability: which tasks in your audit fail because the AI can't do them, and which because it can't do them the same way every time?
+\end{itemize}
+\begin{tikzpicture}
+  \node[card, fill=partC!8, draw=partC, text width=13.6cm, align=left, inner sep=4pt, font=\small]
+    {\textbf{The video checks itself:} it says the Air Canada case went to Canada's Supreme Court. A small-claims tribunal in British Columbia decided it. Does the error change the argument?};
+\end{tikzpicture}
+\par\smallskip
+\al{Now check your own team's claims the same way.}
+\sref{Moffatt2024}
+\note{Part C, the second discussion, about 18 minutes with the video frame; it closes Part C. Pick two or three questions. Not on the slide (use if time): Narayanan bets against mass job losses but expects some roles to be hit hard, while Hinton warns of something far bigger: which view helps your debate side, and what evidence would settle it? The boxed item is a live run of the checking protocol: Moffatt v. Air Canada, 2024 BCCRT 149. Also ask: if a trusted news video gets a fact wrong, who answers for that? The last line is the bridge to Part D.}
+\end{frame}
+
+% =========================================================== Part D
+% Group studio with the debate teams; teams run their own time (no minute-by-minute timing).
+% Polish round 1: everything is a suggestion teams pick from, except the random draw of sides.
+
+% ---- 49. Divider D ----
+\partslide[Group studio with your debate team][Suggested ways to use today's studio. Pick what helps your team most.]{D}{Verify and Prepare}{30 min}
+\note{Part D, 11:00--11:30. Teams run their own time; the instructor circulates. The frames that follow are suggestions, not required steps: each team picks what helps it most. The one fixed thing is the random draw of sides.}
+
+% ---- 50. Verify what AI found (a suggestion; the log is an optional template) ----
+\begin{frame}
+\frametitle{Verify What AI Found}
+\begin{itemize}\setstretch{1.1}
+\item You might each take two or three claims from the W4 AI scan
+\item Try tracing each to an original source: found and matches, found but different, or not found
+\end{itemize}
+\medskip
+\centering
+\textbf{Verification Log} {\color{DarkGray}(optional template)}\par\smallskip
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4.4cm}p{3.5cm}p{2.0cm}p{3.5cm}@{}}
+\toprule
+\textbf{Claim} & \textbf{Source Found} & \textbf{Matches?} & \textbf{Notes} \\
+\midrule
+ & & & \\
+ & & & \\
+\bottomrule
+\end{tabular}\par}
+\note{Part D. A suggestion; teams choose whether to use it. The checking protocol from Part C, applied to the W4 AI scan. The verification log is an optional template (claim, source found, matches?, notes). TODO: the optional template on eLearn.}
+\end{frame}
+
+% ---- 51. Check a published estimate (a suggestion) ----
+\begin{frame}
+\frametitle{Check a Published Estimate}
+\begin{itemize}\setstretch{1.15}
+\item Try finding one published estimate of AI exposure or adoption for your role or sector
+\item You might check it against the original report, not an AI summary
+\item If your team keeps a verification log, add it there
+\end{itemize}
+\vfill
+\al{Does the original say what the summary says it does?}
+\vfill
+\note{Part D. A suggestion; teams choose. Published estimates count as evidence in the debate (W7 game plan), so checking one against its original source is worth doing if a team plans to cite one.}
+\end{frame}
+
+% ---- 52. Suggested: a task audit (retitled from "Complete the Task Audit"; the columns are an optional template) ----
+\begin{frame}
+\frametitle{Suggested: A Task Audit}
+\begin{itemize}\setstretch{1.05}
+\item One way to find the tasks the debate will turn on: the SkillsFuture role description and a few job postings
+\item You might rate each key task and attach a piece of verified evidence
+\item Try marking the three tasks your case could turn on
+\end{itemize}
+\medskip
+\centering
+\textbf{Task Audit} {\color{DarkGray}(optional template)}\par\smallskip
+{\setstretch{1}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{3.9cm}p{3.5cm}p{2.9cm}p{3.1cm}@{}}
+\toprule
+\textbf{Task} & \textbf{AI Does It / Partly / Not} & \textbf{Evidence} & \textbf{Source} \\
+\midrule
+ & & & \\
+ & & & \\
+\bottomrule
+\end{tabular}\par}
+\note{Part D. A suggestion; teams choose. The SkillsFuture role description and job postings are one way to find the tasks the debate will turn on, not a requirement. For each task: AI already does it, partly does it, or doesn't. The columns are an optional template. TODO: the optional template on eLearn.}
+\end{frame}
+
+% ---- 53. Sides (the random draw is the one fixed thing today; the sketch is a suggestion) ----
+\begin{frame}
+\frametitle{Sides}
+\lead{Proposition and Opposition, drawn at random: the one fixed thing today}
+\textbf{Then, if it helps, a first strategy sketch on your side:}
+\begin{enumerate}\setstretch{1.15}
+\item The tasks your case could turn on
+\item The dimensions that favour you
+\item The other side's strongest point (from the W4 camps)
+\end{enumerate}
+\vfill
+{\small Both sides keep building the shared evidence base\par}
+\note{Part D. Draw Proposition and Opposition at random for each team: this is the one fixed step today. The strategy sketch is a suggestion; teams choose how far to take it before W6.}
+\end{frame}
+
+% ---- 54. Team Log 2 (suggested prompts; the verification log is not required) ----
+\begin{frame}
+\frametitle{Team Log 2}
+\lead{Individual, due before next week's class}
+\textbf{Suggested prompts:}
+\begin{itemize}\setstretch{1.15}
+\item What I did
+\item What AI did
+\item What I checked
+\item If your team kept one, attach the verification log
+\end{itemize}
+\vfill
+{\small It feeds the peer-evaluation part of the debate grade\par}
+\note{Part D, end of class. Team Log 2 is due before next week's class. The prompts are suggestions; teams and students choose how to use them. The verification log is optional: attach it only if the team kept one.}
+\end{frame}
+
+% =========================================================== Close
+
+% ---- 55. Before next week ----
+\begin{frame}
+\frametitle{Before Next Week}
+\begin{itemize}\setstretch{1.15}
+\item Team Log 2 is due before next week's class
+\item The verification log is optional
+\item W6 required preparation: \textTBA{W6 preparation}
+\item Bring one or two comments on each
+\end{itemize}
+\note{By 11:30. Team Log 2 is due before next week's class; attaching the team's verification log is optional. W6's reading and video to add from the W6 lesson plan once settled.}
+\end{frame}
+
+% ---- 56. Sources ----
+\begin{frame}
+\frametitle{Sources}
+\begin{multicols}{2}
+\renewcommand*{\bibfont}{\tiny\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{0.9mm}
+\printbibliography[heading=none]
+\end{multicols}
+\vfill
+{\tiny\setstretch{1}\raggedright
+\textbf{Also shown:} MOMsingapore (Ministry of Manpower), ``How to stay safe from heat stress (2)'', YouTube, \href{https://www.youtube.com/watch?v=SlXYe00RRW8}{\color{srclink}https://www.youtube.com/watch?v=SlXYe00RRW8} \textperiodcentered\ Bloomberg Television, ``Why AI Might Not Replace Your Job After All'', Wall Street Week, YouTube, \href{https://www.youtube.com/watch?v=EGskcTRnLJ0}{\color{srclink}https://www.youtube.com/watch?v=EGskcTRnLJ0} \textperiodcentered\ Alex Tan's competency radar: IM Build student demo (a synthetic student; no real student's data) \textperiodcentered\ Fiona Williamson, \emph{Imperial Weather} (University of Pittsburgh Press), named in W3\par}
+\note{Not a teaching frame. Generated from course/references.bib (everything cited on a slide), plus the videos and figures that have no bib entry.}
+\end{frame}
+
+% ---- 57. Questions ----
+\lastslide
+
+% =========================================================== Extras (not printed)
+% Frames set aside, kept for reuse. Not compiled.
+\iffalse
+
+%% SET ASIDE from Part B (W05 plan): no coding demo in class.
+% ---- X1. The coding demo (stub) ----
+\begin{frame}
+\frametitle{A Coding Demo}
+\textTBA{Frame content}
+\note{Set aside from Part B (W05 plan). Stub: a short coding demo on a transcript excerpt.}
+\end{frame}
+
+%% SET ASIDE from Part B: no software tour.
+% ---- X2. The qualitative-software tour (stub) ----
+\begin{frame}
+\frametitle{Qualitative Software}
+\textTBA{Frame content}
+\note{Set aside from Part B (W05 plan). Stub: the qualitative-software tour (NVivo, ATLAS.ti, Taguette, as named in the plan).}
+\end{frame}
+
+%% SET ASIDE from Part B: W5 has no Back to the Video (as W4 after its polish).
+% ---- X3. Back to the video (stub) ----
+\begin{frame}
+\frametitle{Back to the Video}
+\textTBA{Frame content}
+\note{Set aside from Part B (W05 plan). Stub: one claim from the MOM video, with the qualitative vocabulary.}
+\end{frame}
+
+%% DROPPED from Part A (W05 plan): Part C covers what AI can't stand in for.
+% ---- X4. Competencies AI amplifies (stub) ----
+\begin{frame}
+\frametitle{Competencies AI Amplifies}
+\textTBA{Frame content}
+\note{Dropped from the old W5 Part A (W05 plan). Stub.}
+\end{frame}
+
+%% REPLACED in polish round 1 (13 Dec 2026): expanded into "Alex Tan's Plan: From Map to Moves"
+%% and "Alex's Gaps and Next Moves"; and the debate frame into three (motion and sides; format
+%% and timing; speaking roles and the road to W7).
+% ---- X5. Alex Tan's plan, single-frame version (worked example; the W2 radar from the IM Build demo, synthetic student) ----
+\begin{frame}
+\frametitle{Alex Tan's Plan}
+\centering
+\oldincludegraphics[width=0.6\textwidth]{figures/alex-radar-scores.png}\par
+\medskip
+\raggedright
+{\setstretch{1.1}
+\textbf{Anchor:} sustainable finance\par
+\textbf{Strongest:} Data \& Analytics (9), Sustainability \& ESG (8)\par
+\textbf{Thinnest:} Marketing \& Communications (4), People, Policy \& Organisation (5)\par}
+\medskip
+\al{Which gap matters for where he wants to go, and what one move would close it?}\par
+{\small\color{DarkGray} Next week: from planning to positioning, the same map becomes the evidence behind your pitch\par}
+\srefnote{IM Build student demo: Alex Tan, a synthetic student (no real student's data)}
+\note{Part A. About four minutes. Alex Tan, the synthetic student from W2 (IM Build demo; no real student's data). Ask the room; keep the moves generic (``a course in \ldots'', ``a project with \ldots''): no course codes. The last line is the one-line pointer to next week (positioning).}
+\end{frame}
+
+% ---- X6. The debate: how it runs, single-frame version (just before Part D draws sides) ----
+\begin{frame}
+\frametitle{The Debate: How It Runs}
+\centering
+\begin{tikzpicture}[seg/.style={chip, fill=group, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries},
+                    pol/.style={chip, fill=group!55, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries}]
+  \foreach \i/\t/\m/\s in {0/Poll/{}/pol, 1/Openings/3 + 3/seg, 2/Evidence/2 + 2/seg, 3/Rebuttals/2 + 2/seg,
+                           4/Audience Questions/3/seg, 5/Closings/1 + 1/seg, 6/Poll and Swing/{}/pol}{
+    \node[\s] (n\i) at (\i*1.95,0) {\t};
+    \node[font=\small, text=DarkGray] at (\i*1.95,-0.85) {\m};
+  }
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{\draw[arrow] (n\i) -- (n\j);}
+  \node[font=\footnotesize, text=DarkGray, anchor=east] at (-0.95,-0.85) {min};
+\end{tikzpicture}
+
+\vfill
+\raggedright
+\begin{itemize}
+\item \textbf{Four speaking roles per side:} opening, evidence, rebuttal, closing
+\item The team of 6 debates 3 v 3, with the evidence carried in the opening
+\item \textbf{Today's studio sets up} your side and a verified evidence base
+\end{itemize}
+\vfill
+\note{Part A, closing. About four minutes, just before Part D draws sides. The 4 v 4 format: pre-debate poll; openings 3 + 3 minutes; evidence 2 + 2; rebuttals 2 + 2; audience questions 3; closings 1 + 1; post-debate poll and the swing. Grading and preparation come next week.}
+\end{frame}
+
+\fi
+\end{document}
