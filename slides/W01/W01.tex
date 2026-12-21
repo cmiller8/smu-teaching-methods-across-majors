@@ -12,7 +12,8 @@ pdftitle={INTS101 Methods Across Majors -- Week 1: Why We're Here: Motivation, M
 % and listed on the Sources frame; see slides/README.md.
 % Speaker notes give the block times: A 9:00-9:20; B 9:20-10:05 instruction only
 % (no Part B discussion in W1); break 10:05-10:15; C 10:15-11:00: story and video
-% (about 18 min), discussion on frame 47 (15-20 min), then frames 48-51 (about 8 min);
+% (about 18 min), discussion on frame 47 (about 15 min), then frames 48-53 with the course
+% method, You -> AI -> You, on frames 51a-51d (about 13 min); Part D opens with the studio frame;
 % D 11:00-11:30.
 \newcommand{\weeklabel}{Week 1}
 \newcommand{\classdate}{Thursday 14 January 2027}
@@ -182,6 +183,25 @@ What I would like to cover today (times approximate):
 \note{Part A, 9:00--9:20. About 45 seconds. The three circles are my reading of my own path. Bridge: you are doing deliberately what I did by trial and error, and this course gives you the methods that hold the pieces together.}
 \end{frame}
 
+% ---- 8b. Where you are in the BIS journey (added 18 Dec; plan: Year Groups and the BIS and IM Process) ----
+\begin{frame}
+\frametitle{Where You Are in the BIS Journey}
+\centering
+\vfill
+\begin{tikzpicture}[stage/.style={card, fill=gray!12, text width=4.1cm, minimum height=2.6cm,
+    font=\normalsize, align=center}]
+  \node[stage] (y1) at (0,0) {\textbf{Year 1} {\small\color{DarkGray}(20 of you)}\\[1.5mm]{\small INTS101 is your last term before the BIS application at the end of Year 1}};
+  \node[stage, fill=indiv!18] (y2) at (4.75,0) {\textbf{Year 2} {\small\color{DarkGray}(23)}\\[1.5mm]{\small You're in the BIS; this term you write your IM proposal and BIS Symposium poster}};
+  \node[stage] (y3) at (9.5,0) {\textbf{Year 3} {\small\color{DarkGray}(3)}\\[1.5mm]{\small IM approved; the capstone or thesis is next}};
+  \draw[arrow] (y1) -- (y2);
+  \draw[arrow] (y2) -- (y3);
+\end{tikzpicture}
+\vfill
+\raggedright
+\al{Your INTS101 proposal feeds all three. Reuse it: that's 100\% encouraged.}
+\note{Part A, 9:00--9:20. About a minute. The class is at three stages of the same process. Year 1s: INTS101 is your last term before you apply to the BIS at the end of Year 1; acceptance and an advisor come at the start of Year 2. Year 2s: you were accepted last August or September and are writing your IM proposal and your BIS Symposium poster this term, alongside this course. Year 3s: your IM is approved and the capstone or thesis is ahead. The INTS101 proposal feeds all three: the BIS application, the IM proposal and poster, and the final project. Carry your own INTS101 work (research question, the disciplines it combines, your competency map, a capstone or thesis topic) straight into them: it is your own work, so it is not double submission. The IM links are optional and ungraded; proposal expectations are the same for everyone.}
+\end{frame}
+
 % ---- 9. Getting to know you: your turn (poll; QR only) ----
 \begin{frame}
 \frametitle{Getting to Know You: Your Turn}
@@ -189,7 +209,7 @@ What I would like to cover today (times approximate):
 \vfill
 \qrTBA[4.4cm]
 \vfill
-\note{Part A, 9:00--9:20. About a minute; keep the poll open while you move on. The questions live in the poll, not on the slide: year of study, your major or focus in five words, where you spent most of your life, an idea you care about, how often you use AI (fixed options: never, monthly, weekly, daily, many times a day) and one thing you want from the course.}
+\note{Part A, 9:00--9:20. About a minute; keep the poll open while you move on. The questions live in the poll, not on the slide: year of study, the track you're leaning towards (Professional or Research), Year 2s only: your working IM title, your major or focus in five words, where you spent most of your life, an idea you care about, how often you use AI (fixed options: never, monthly, weekly, daily, many times a day) and one thing you want from the course.}
 \end{frame}
 
 % ---- 10. Two tracks (new; brochure facts only) ----
@@ -383,7 +403,7 @@ Which of these still works after the grade is in and the job is found?
   \node[dimdot] at (10.1,0) {1};
   \node[anchor=west, font=\small] at (10.45,0) {AI dimension};
 \end{tikzpicture}
-\note{Part A, 9:00--9:20. Frames 16--21 are a quick tour, about seven minutes in total; this one about a minute. Weeks 1--7, Exploring and Utilising Knowledge, build the toolkit while you use AI on a real problem: what AI knows was built from evidence people produced with these methods, so it is a powerful way to find and extract it. W1--3 are individual studios with your trio (Proposal Steps 1--3); debate teams are announced in W3; W4--6 are group studios (team kickoff and Team Log 1, then Team Logs 2 and 3); W7 is the AI debate. One AI dimension a week in W1--6, all six in the debate.}
+\note{Part A, 9:00--9:20. Frames 16--21 are a quick tour, about seven minutes in total; this one about a minute. Weeks 1--7, Exploring and Utilising Knowledge, build the toolkit while you use AI on a real problem: what AI knows was built from evidence people produced with these methods, so it is a powerful way to find and extract it. W1--3 are individual studios with your trio (Proposal Steps 1--3); debate teams are posted on eLearn before W4; W4--6 are group studios (team kickoff and Team Log 1, then Team Logs 2 and 3); W7 is the AI debate. One AI dimension a week in W1--6, all six in the debate.}
 \end{frame}
 
 % ---- 17. The semester, W8-13 (new) ----
@@ -403,22 +423,23 @@ Which of these still works after the grade is in and the job is found?
   % W8 recess
   \node[chip, fill=gray!40, minimum width=2.3cm] at (0.5,0.8) {No Class};
   % W9 and W10: individual studios and consultations
-  \foreach \cx/\sub/\extra in {1.5/{Proposal Step 4}/{}, 2.5/{Proposal Step 5}/{full draft, trio review; last in-person class}}{
+  \foreach \cx/\sub/\extra in {1.5/{Proposal Step 4}/{}, 2.5/{Proposal Step 5}/{peer review; last class; {\color{RubineRed}\bfseries proposal due at the end of W10}}}{
     \node[chip, fill=indiv, minimum width=2.3cm] at (\cx,0.8) {Individual};
     \node[font=\small\bfseries] at (\cx,0.3) {\sub};
     \weeknote{\cx}{2.2cm}{\extra}
-    \node[draw=DarkGray, rounded corners=2pt, font=\small, inner sep=2pt, minimum width=2.3cm] at (\cx,-1.05) {Consultations};
+    \node[draw=DarkGray, rounded corners=2pt, font=\small, inner sep=2pt, minimum width=2.3cm] at (\cx,-1.5) {Consultations};
   }
-  % W11 deadline
-  \node[chip, fill=RubineRed, minimum width=2.3cm] at (3.5,0.8) {Deadline};
-  \node[font=\small\bfseries] at (3.5,0.3) {End of W11};
-  \weeknote{3.5}{2.2cm}{proposal + Proposal Step 6 (video pitch) due}
+  % The proposal deadline is the end of W10 (moved from W11 on 18 Dec; no video pitch)
+  % W11: light recorded lecture, nothing due
+  \node[chip, fill=gray!40, minimum width=2.3cm] at (3.5,0.8) {No Class};
+  \node[font=\small\bfseries] at (3.5,0.3) {Nothing due};
+  \weeknote{3.5}{2.2cm}{a light recorded lecture; prepare for the oral exam}
   % W12-13 exams
   \node[chip, fill=indiv, minimum width=4.8cm] at (5,0.8) {Individual};
   \node[font=\small\bfseries] at (5,0.3) {Oral exams};
   \weeknote{5}{4.6cm}{small groups, no devices or AI}
 \end{tikzpicture}
-\note{Part A, 9:00--9:20. About a minute. Weeks 9--13 are Creating Knowledge: AI can only remix what was recorded, so this half asks you to add something new. Week 8 is recess. W9, building the proposal from question to method: question, literature, gap and method, plus Workshop 1 (Proposal Step 4) and consultations. W10, design, ethics and the oral exam: the oral-exam game plan, design, scope and ethics, plus Workshop 2 (Proposal Step 5: a full draft with trio peer review), consultations, and the last in-person class. W11: a recorded lecture and no class; the proposal and Proposal Step 6 (video pitch) are due at the end of that week. W12--13: oral exams in small groups, no devices or AI.}
+\note{Part A, 9:00--9:20. About a minute. Weeks 9--13 are Creating Knowledge: AI can only remix what was recorded, so this half asks you to add something new. Week 8 is recess. W9, building the proposal from question to method: question, literature, gap and method, plus Workshop 1 (Proposal Step 4) and consultations. W10, design, ethics and the oral exam: the oral-exam game plan, design, scope and ethics, plus Workshop 2 (Proposal Step 5: your peer-review notes on full drafts with your trio), consultations, and the last in-person class. The proposal is due at the end of W10. W11: a light recorded lecture, no class and nothing due; use it to prepare for the oral exam. W12--13: oral exams in small groups, no devices or AI; groups, slots and dates are announced later. There is no video pitch.}
 \end{frame}
 
 % ---- 18. Every class (new) ----
@@ -491,20 +512,22 @@ Optional readings are for interest: never assumed in class.
   \fill[gray!10] (7,-1.25) rectangle (8,2.45);
   \node[font=\small, text=DarkGray, rotate=90] at (7.5,0.6) {Recess};
   % Group lane
-  \node[anchor=east, align=right, font=\small, text width=4.3cm] at (-0.3,1.6)
-    {\textbf{Group: the debate}\\Teams formed from your course histories};
+  \node[anchor=east, align=flush right, font=\small, text width=4.3cm] at (-0.3,1.6)
+    {\textbf{Group: the debate}\\Teams posted on eLearn before W4};
   % T sits on the W3/W4 boundary: teams are posted on eLearn before W4
   \fill[group!25, rounded corners=2pt] (2.5,1.2) rectangle (7,2.0);
   \node[chip, fill=group, minimum width=0.55cm] at (3,1.6) {T};
   \node[chip, fill=group, minimum width=1.85cm] at (4.75,1.6) {Logs 1--3};
   \node[chip, fill=group, minimum width=0.7cm] at (6.5,1.6) {D};
   % Individual lane
-  \node[anchor=east, align=right, font=\small, text width=4.3cm] at (-0.3,-0.4)
-    {\textbf{Individual: your proposal}\\Proposal Steps 1--6 with your trio, then an oral exam};
+  \node[anchor=east, align=flush right, font=\small, text width=4.3cm] at (-0.3,-0.4)
+    {\textbf{Individual: your proposal}\\Proposal Steps 1--5 with your trio, then an oral exam};
   \fill[indiv!25, rounded corners=2pt] (0,-0.8) rectangle (13,0);
   \node[chip, fill=indiv, minimum width=2.2cm] at (1.5,-0.4) {Steps 1--3};
   \node[chip, fill=indiv, minimum width=1.45cm] at (9,-0.4) {4--5};
-  \node[chip, fill=indiv, minimum width=0.7cm] at (10.5,-0.4) {6};
+  % The proposal is due at the end of W10 (18 Dec: no Step 6, no video pitch)
+  \draw[RubineRed, line width=1.6pt] (10,-0.95) -- (10,0.15);
+  \node[font=\scriptsize\bfseries, text=RubineRed, anchor=north] at (10,-0.95) {proposal due};
   \node[chip, fill=indiv, minimum width=1.45cm] at (12,-0.4) {Oral};
 \end{tikzpicture}
 
@@ -512,7 +535,7 @@ Optional readings are for interest: never assumed in class.
 \raggedright
 W7 debate: how much will AI change a job in your area? \hfill {\small T = teams posted on eLearn before W4 \quad D = debate}
 \vfill
-\note{Part A, 9:00--9:20. About a minute. If Part A runs long, this is the first frame to cut. Group project: teams formed from your course histories (team size not yet decided), posted on eLearn before W4; Team Logs 1--3 in W4--6; the debate in W7 on how much AI will change a job in your area. Individual project: your proposal, built step by step through Proposal Steps 1--6 with your trio (Step 6 is the video pitch), submitted at the end of W11 and defended in an oral exam in W12--13.}
+\note{Part A, 9:00--9:20. About a minute. If Part A runs long, this is the first frame to cut. Group project: teams posted on eLearn before W4 (details then); Team Logs 1--3 in W4--6; the debate in W7 on how much AI will change a job in your area. Individual project: your proposal, built step by step through Proposal Steps 1--5 with your trio, submitted at the end of W10 (the red line) and defended in an oral exam in W12--13. There is no video pitch. W11 is a light recorded lecture with nothing due.}
 \end{frame}
 
 % ---- 21. How you're graded (from the course outline) ----
@@ -526,9 +549,9 @@ W7 debate: how much will AI change a job in your area? \hfill {\small T = teams 
 \textbf{Component} & \textbf{Weight} & \textbf{What It Covers} \\
 \midrule
 Participation & 20\% & Discussions and studios \\
-Weekly studio submissions & 10\% & Proposal Steps 1--6 and Team Logs 1--3 (best 8 of 9) \\
+Weekly studio submissions & 10\% & Proposal Steps 1--5 and Team Logs 1--3 (eight in all) \\
 Group debate & 30\% & Your team's evidence work (W4--6) and debate (W7), plus peer evaluation \\
-Research proposal & 15\% & Your proposal in the CIS format for your track, due W11 \\
+Research proposal & 15\% & Your proposal in the CIS format for your track, due end of W10 \\
 Oral exam & 25\% & Defend your proposal, W12--13 \\
 \bottomrule
 \end{tabular}
@@ -544,7 +567,7 @@ Oral exam & 25\% & Defend your proposal, W12--13 \\
 
 \medskip
 \normalsize Full details on eLearn
-\note{Part A, 9:00--9:20. About a minute. From the course outline, Assessment Methods: participation 20, weekly submissions 10 (best 8 of 9), group debate 30 (evidence work in W4--6 12, debate performance 12, peer evaluation 6), proposal 15, oral exam 25. Individual work is 70\% and group work 30\%. The proposal uses the CIS format for your track (thesis at most 1,150 words plus a research-plan table; capstone at most 900 words), with an AI-use statement that is required but not counted or scored. The bar uses the project colours: group work (the debate) and individual work (proposal and oral exam). Participation counts your comments in the Part B and C discussions, which is why the preparation matters.}
+\note{Part A, 9:00--9:20. About a minute. From the course outline, Assessment Methods: participation 20, weekly submissions 10 (eight: Proposal Steps 1--5 and Team Logs 1--3; whether the best 7 of 8 count is still to be confirmed, so don't promise it), group debate 30 (evidence work in W4--6 12, debate performance 12, peer evaluation 6), proposal 15, oral exam 25. Individual work is 70\% and group work 30\%. The proposal uses the CIS format for your track (thesis at most 1,150 words plus a research-plan table; capstone at most 900 words), due at the end of W10, with a curation statement (how you worked with AI, organised by the loop in Part C) that is required but not counted or scored. There is no video pitch. The bar uses the project colours: group work (the debate) and individual work (proposal and oral exam). Participation counts your comments in the Part B and C discussions, which is why the preparation matters.}
 \end{frame}
 
 % =========================================================== Part B (9:20-10:05)
@@ -824,7 +847,7 @@ Output & A thesis that adds to knowledge & A recommendation \\
 % the discussion on 46 (15-20 min, straight after the video), then 47-52 (about 8 min:
 % the craving pathway, the dimensions, the AI rules and how I used AI). Ends on 53.
 \partslide[][What AI knows is built from the evidence people created with these methods, over decades and centuries.]{C}{Curiosity, Assessment and AI}{45 min}
-\note{Part C, 10:15--11:00. Read the subtitle, then link it to Part B: what a foundation model knows is an aggregation of the evidence people produced, over decades and centuries, with the methods Part B teaches. That is why the Exploring and Utilising Knowledge half (W1--7) leans on AI: it is a powerful way to find and extract that evidence. It can only remix what was recorded, which is why Creating Knowledge (W9--13) asks you to add something new. Today: the curiosity story and the video (frames 34--46, about 18 minutes, including the National Day Rally clip), the discussion straight after the video (frame 47, 15--20 minutes), then the craving pathway, the dimensions, the course's AI rules and how I used AI to build the course (frames 48--53, about 8 minutes).}
+\note{Part C, 10:15--11:00. Read the subtitle, then link it to Part B: what a foundation model knows is an aggregation of the evidence people produced, over decades and centuries, with the methods Part B teaches. That is why the Exploring and Utilising Knowledge half (W1--7) leans on AI: it is a powerful way to find and extract that evidence. It can only remix what was recorded, which is why Creating Knowledge (W9--13) asks you to add something new. Today: the curiosity story and the video (frames 34--46, about 18 minutes, including the National Day Rally clip), the discussion straight after the video (frame 47, about 15 minutes), then the craving pathway, the dimensions, the course's way of working (You \textrightarrow\ AI \textrightarrow\ You, frames 51a--51d), the course's AI rules and how I used AI to build the course (frames 48--53, about 13 minutes).}
 
 % ---- 34. Why Singapore sorts by merit (own text: COR3001 W7 S030) ----
 \begin{frame}
@@ -945,8 +968,8 @@ Output & A thesis that adds to knowledge & A recommendation \\
 \centering
 \begin{tikzpicture}
   \foreach \i in {0,...,6}{\personicon{\i*0.85}{1.35}{gray!60}}
-  \draw[RubineRed, line width=1.2pt, dashed] (-0.5,1.1) -- (5.6,1.1);
-  \node[anchor=north east, font=\small\bfseries, text=RubineRed] at (5.6,1.0) {``Well enough''};
+  \draw[RubineRed, line width=1.2pt, dashed] (-0.5,1.1) -- (6.1,1.1);
+  \node[anchor=north east, font=\small\bfseries, text=RubineRed] at (6.1,1.0) {``Well enough''};
   \personicon{1.7}{-0.3}{gray!35}
   \personicon{3.4}{0}{gray!35}
   \draw[arrow] (1.7,0.45) -- (1.7,0.95);
@@ -1034,7 +1057,7 @@ How would you measure curiosity?\par}
 \end{itemize}
 \end{column}
 \end{columns}
-\note{Part C, after the discussion. Frames 48--53 take about eight minutes in all; this frame about a minute. Name all six quickly in order: emotional investment, scales of context, friction and judgment, accountability, liability, and human connection and trust. The next frame gives the question for each. The wheel returns each week with that week's dimension highlighted. Your trios, and the oral exam's cluster round, are Dim 3 (friction) in practice.}
+\note{Part C, after the discussion. Frames 48--53 take about thirteen minutes in all, including the course method (51a--51d); this frame about a minute. Name all six quickly in order: emotional investment, scales of context, friction and judgment, accountability, liability, and human connection and trust. The next frame gives the question for each. The wheel returns each week with that week's dimension highlighted. Your trios, and the conversation with your group in the oral exam, are Dim 3 (friction) in practice.}
 \end{frame}
 
 % ---- 50. Six questions to ask (new; names and questions from course/dimensions.md) ----
@@ -1092,6 +1115,64 @@ How would you measure curiosity?\par}
 \note{Part C, after the discussion. About two minutes. The question for the dimension: what drives you to pursue something at all, and which skills must you build yourself? Drive, bravery and skill formation are the three parts of it. The evidence this week is the video (frame 46) and the discussion that followed it (frame 47): curiosity lives in the gap, and AI can close any gap in seconds, so the choice to keep a question open is yours.}
 \end{frame}
 
+% ---- 51a. What a traditional methods course does (core moved from W04 Part A, 18 Dec) ----
+\begin{frame}
+\frametitle{What a Traditional Methods Course Does}
+\vfill
+{\large\setstretch{1.3}
+It goes technique by technique: surveys, experiments, regression, interviews, coding and so on.
+
+\bigskip
+It walks you down every path, with each one's steps, details and statistics.
+
+\bigskip
+It takes a whole course on quantitative methods, and another on qualitative methods.\par}
+\vfill
+\note{Part C, after Dim 1. About a minute; frames 51a--51d introduce the course's way of working (about five minutes in all). The contrast for the next frame: a traditional methods course walks you down every path, technique by technique, with its steps, details and statistics, and it takes one whole course for quantitative methods and another for qualitative. W4 comes back to this in one frame.}
+\end{frame}
+
+% ---- 51b. How this course works (core moved from W04 Part A, 18 Dec; the overview's premise) ----
+\begin{frame}
+\frametitle{How This Course Works}
+\vfill
+{\large\setstretch{1.25}
+This course doesn't. Generative AI can lay out the paths (questions, designs, sources, arguments) faster and wider than you could alone. You will use it; I know you will.
+
+\medskip
+What you need is the toolkit to navigate those paths: judgment, verification, scoping and ownership. That is what the six dimensions give you.
+
+\medskip
+\al{AI lays out the paths; you navigate them. Being human is your advantage here, not a handicap.}\par}
+\vfill
+\note{Part C, after Dim 1. About a minute, in my own voice. You won't build a study from a blank page technique by technique: the tools will lay out questions, designs, sources and arguments for you to consider. Deciding whether one fits is usually not the hard part; choosing, checking, scoping and standing behind it is. That is what the six dimensions are for, and why being human is the advantage in the process. Parts B in W4--6 are maps of each toolkit and its judgment calls, not manuals.}
+\end{frame}
+
+% ---- 51c. Start from you (new, 18 Dec) ----
+\begin{frame}
+\frametitle{Start From You}
+\vfill
+{\large\setstretch{1.25}
+Five years ago, students did all of this from scratch, by themselves. You could too, but you shouldn't: these tools open up possibilities you would never have thought of.
+
+\bigskip
+The starting point is still yours, and so is the result: what you care about, what you already know, a first attempt of your own.
+
+\bigskip
+\al{If the first idea came from the AI, you don't own it.}\par}
+\vfill
+\note{Part C, after Dim 1. About a minute. Curiosity is where the loop starts. Use the tools, because they widen what you would consider; but do the homework first. What do you care about, and why? What do you already know? What is your own first attempt? Then the AI has something of yours to work on. If the first idea came from the AI, it is the AI's idea, and you will struggle to defend it in the oral exam.}
+\end{frame}
+
+% ---- 51d. You -> AI -> You: the loop (new, 18 Dec; reused every week) ----
+\begin{frame}
+\frametitle{You \textrightarrow\ AI \textrightarrow\ You}
+\centering
+\vfill
+\loopdiagram
+\vfill
+\note{Part C, after Dim 1. About two minutes. The course's way of working, and you'll see this picture every week. You first: Ground (Dim 1, emotional investment): what you care about and why, what you already know, a first draft by hand. Work with AI: Generate (give it your baseline, ask specific questions), Interrogate (ask why, ask for alternatives, push back: Dim 3), Verify (check claims against sources: Dim 5). You decide: Scope (what's realistic, and what evidence is good enough for this decision), Curate (taste, logistics, people, context: Dims 2 and 6), Own (your name is on it: Dim 4). Each pass starts again from what you now think. It is a way of working I'll coach in the studios, not a sequence you must follow: you choose how you reach each studio's objectives. What you submit records it in a short footer, and the proposal's curation statement is organised by it.}
+\end{frame}
+
 %% TODO: one line on the W1 Economist article's argument (frame 52) once the PDF text is available.
 % ---- 52. Using AI in this course (from the course outline's AI policy) ----
 \begin{frame}
@@ -1102,17 +1183,17 @@ How would you measure curiosity?\par}
 AI may support learning and preparation unless an activity says otherwise & \\
 You answer for everything you submit & \dimicon{4} \\
 Verify AI output; never submit sources or data you haven't checked & \dimicon{5} \\
-Disclose how you used AI; the proposal includes an AI-use statement & \dimicon{4} \\
+Disclose how you used AI; the proposal includes a curation statement & \dimicon{4} \\
 No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \end{tabular}
 
 \vfill
 \raggedright
 {\small Background reading this week asks the same question of researchers: could AI help scientists with their paperwork?\sref{Economist2026Paperwork}\par}
-\note{Part C, after the discussion. About a minute and a half. Paraphrased from the course outline's AI policy; the outline wording governs. Each rule comes from one dimension: accountability (Dim 4: you answer for everything you submit, and you disclose how you used AI), liability (Dim 5: verify before you submit) and emotional investment (Dim 1: the oral exam tests what you built yourself). Mention this week's background reading, The Economist's ``Could AI help scientists with their paperwork?'' (14 October 2026): it is not discussed in class. TODO: one line on its argument once the PDF text is available.}
+\note{Part C, after the discussion. About a minute and a half. Paraphrased from the course outline's AI policy; the outline wording governs. Each rule comes from one dimension: accountability (Dim 4: you answer for everything you submit, and you disclose how you used AI; the proposal's curation statement says where you started, what AI generated, what you checked, what you scoped out and what you added), liability (Dim 5: verify before you submit) and emotional investment (Dim 1: the oral exam tests what you built yourself). Mention this week's background reading, The Economist's ``Could AI help scientists with their paperwork?'' (14 October 2026): it is not discussed in class. TODO: one line on its argument once the PDF text is available.}
 \end{frame}
 
-% ---- 53. How I used AI to build this course (a disclosure that models the AI-use statement) ----
+% ---- 53. How I used AI to build this course (a disclosure that models the curation statement) ----
 \begin{frame}
 \frametitle{How I Used AI to Build This Course}
 \begin{columns}[c]
@@ -1138,10 +1219,10 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \end{itemize}
 
 \medskip
-\al{Your proposal's AI-use statement asks the same of you}
+\al{Your proposal's curation statement asks the same of you}
 \end{column}
 \end{columns}
-\note{Part C, after the discussion. About a minute. A disclosure that models the AI-use statement students will write. This frame closes Part C at about 10:45. Link forward to Part D: Proposal Step 1 asks what you are curious about, the first answer to what you want to learn yourself.}
+\note{Part C, after the discussion. About a minute. A disclosure that models the curation statement students will write with the proposal: where I started, what AI generated, what I checked, what I threw out, and what I added. It is the loop from frame 51d in practice. This frame closes Part C at about 10:45. Link forward to Part D: Proposal Step 1 asks what you are curious about, the first answer to what you want to learn yourself.}
 \end{frame}
 
 % =========================================================== Part D (11:00-11:30)
@@ -1163,28 +1244,69 @@ No AI in the oral exam: it tests the skills you built yourself & \dimicon{1} \\
 \begin{column}{0.6\textwidth}
 \begin{itemize}
 \item Choose two classmates; you stay together all term
-\item Give each other feedback on every proposal step, Proposal Steps 1--6
+\item Give each other feedback on every proposal step, Proposal Steps 1--5
 \item Peer feedback, not group work: each of you submits your own
 \item Pick people who'll push back, not just agree
 \end{itemize}
 \end{column}
 \end{columns}
-\note{Part D, 11:00--11:30. About five minutes to form trios. Help anyone without a group; a few groups of two or four are fine if numbers don't divide. Trios meet in the individual studios (W1--3 and W9--10). Debate teams are separate, formed from course histories and announced in W3.}
+\note{Part D, 11:00--11:30. Start with this: form trios first. Help anyone without a group; a few groups of two or four are fine if numbers don't divide. Trios meet in the individual studios (W1--3 and W9--10). Debate teams are separate and are announced in W3.}
+\end{frame}
+
+% ---- 55a. Today's studio: objectives, not a timetable (18 Dec) ----
+\begin{frame}
+\frametitle{Today's Studio}
+\studioplan[ground]{%
+  \item Leave with one focus for Proposal Step 1 that you can say is yours
+  \item Your trio formed, and one round of feedback from them}{%
+  This week, you might start from what you're curious about and why, and the courses you've taken so far. If you use AI, give it that baseline, then curate its directions down to one.}
+\note{Part D, 11:00--11:30: thirty minutes in all, with no set split. Students choose whether to use AI, talk it through or work alone; the loop is coaching, not a sequence. Circulate with the studio question card, and check in with each trio about halfway through: what did you bring before you opened the AI? Which of these ideas is yours? Make sure every trio has had some feedback before 11:25, when you show Before Next Week.}
+\end{frame}
+
+% ---- 55b. Give it your baseline, not an open question (18 Dec; the overview's prompting example) ----
+\begin{frame}
+\frametitle{Give It Your Baseline, Not an Open Question}
+\begin{columns}[t]
+\begin{column}{0.4\textwidth}
+{\color{DarkGray}\bfseries Not this\par}
+\medskip
+\begin{tikzpicture}
+  \node[card, fill=gray!8, text width=5.2cm, align=left, font=\normalsize, inner sep=6pt]
+    {``Give me research ideas about heat.''};
+\end{tikzpicture}
+
+\medskip
+{\small\color{DarkGray}An open question gets you the most common answer, and the first idea is the AI's, not yours.\par}
+\end{column}
+\begin{column}{0.56\textwidth}
+{\color{partC}\bfseries But this\par}
+\medskip
+\begin{tikzpicture}
+  \node[card, draw=partC, fill=partC!6, text width=7.6cm, align=left, font=\normalsize, inner sep=6pt]
+    {``I care about outdoor workers because \ldots; I've taken \ldots; here are three questions I drafted. What am I missing, and which is weakest?''};
+\end{tikzpicture}
+
+\medskip
+{\small Your starting point first (Ground), then a specific question it can push on (Generate, Interrogate).\par}
+\end{column}
+\end{columns}
+\note{Part D. About a minute, before students start. The prompting idea in one line: give the tool your baseline and ask specific questions, not open-ended ones. The open prompt returns a generic list, and whatever you pick from it started as the AI's idea. The baseline prompt carries what you care about and why, what you've taken, and your own drafts, and asks the AI to find gaps and weak spots: it widens what you consider without taking over the starting point. The ellipses are for students to fill with their own reasons and courses.}
 \end{frame}
 
 % ---- 56. Proposal Step 1 brief ----
 \begin{frame}
 \frametitle{Proposal Step 1: What Are You Curious About?}
-\begin{enumerate}
+\begin{enumerate}\setstretch{1.1}
 \item The courses you've taken so far, and the ones you enjoyed most
 \item What you're curious about: a problem or question you'd explore even without a grade
 \item What you want your individualised major to focus on (a working title is fine)
 \item One thing you're already good at, and one you want to get better at
 \end{enumerate}
-\bigskip
-About one page. Due before W2.\par
-Submit it on eLearn.
-\note{Part D, 11:00--11:30. About five minutes to explain, then ten minutes alone and about 20 minutes of rotating trio feedback (6--7 minutes per person): one thing that is clear, one question you would ask. The same rhythm repeats in every individual studio week. Item 2 links back to the curiosity thread in Part C and to intrinsic motivation in Part A. Plain language on purpose: no frameworks needed yet; W3 covers the BIS competencies. Proposal Step 1 is one of nine studio submissions; the best 8 of 9 count.}
+\medskip
+About one page. Due before W2; submit it on eLearn.
+\vfill
+\submissionfooter
+\note{Part D, 11:00--11:30. Explain it briefly, then let students work. Item 2 links back to the curiosity thread in Part C and to intrinsic motivation in Part A. Plain language on purpose: no frameworks needed yet; W3 covers the BIS competencies. The footer is new and required on every Proposal Step and Team Log: my starting point (before AI), what AI generated (if anything), what I kept, changed or rejected and why, and what I verified. If they didn't use AI, they say so. Proposal Step 1 is one of eight studio submissions (Proposal Steps 1--5 and Team Logs 1--3).}
 \end{frame}
 
 % =========================================================== Close
@@ -1192,7 +1314,7 @@ Submit it on eLearn.
 \begin{frame}
 \frametitle{Before Next Week}
 \begin{itemize}\setstretch{1.1}
-\item Submit Proposal Step 1: What Are You Curious About? on eLearn
+\item Submit Proposal Step 1: What Are You Curious About? on eLearn. It ends with the four-line footer (required): your starting point, what AI generated, what you kept and why, what you verified
 \item Read The Economist, ``AI firms will soon exhaust most of the internet's data'' (Schools brief, 23 July 2024; PDF on eLearn)\sref{Economist2024Data}
 \item Watch Edan Meyer, ``The AI Scaling Problem'' (YouTube): \href{https://www.youtube.com/watch?v=COOAssGkF6I}{\color{srclink}youtube.com/watch?v=COOAssGkF6I}\sref{Meyer2025}
 \item Bring one or two comments on each

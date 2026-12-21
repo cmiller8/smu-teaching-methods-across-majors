@@ -286,9 +286,42 @@ Gap & An area your direction needs where your evidence is still thin \\
     {\textbf{Alex:} sustainable finance + data and analytics $\rightarrow$ how could ESG and climate data be made comparable for investors?};
 \end{tikzpicture}
 \par\medskip
-{\large\al{Proposal Steps 4--6: does your proposal question sit on your map? Where?}\par}
+{\large\al{Proposal Steps 4--5: does your proposal question sit on your map? Where?}\par}
 \alexsrc
-\note{Part A. About three minutes. Added 13 December: how the map supports generating ideas for the proposal; W6 Part A picks the thread up again. Anchor: the domain to ask questions in. Accelerators: a method you can already use. A gap: a deliberate stretch. Alex's question paraphrases the ``industry problem'' line in his IM Build report (synthetic): investors can't easily compare firms because ESG and climate data isn't decision-ready or auditable. The prompt looks ahead to Proposal Steps 4--6 (W9--11).}
+\note{Part A. About three minutes. Added 13 December: how the map supports generating ideas for the proposal; W6 Part A picks the thread up again. Anchor: the domain to ask questions in. Accelerators: a method you can already use. A gap: a deliberate stretch. Alex's question paraphrases the ``industry problem'' line in his IM Build report (synthetic): investors can't easily compare firms because ESG and climate data isn't decision-ready or auditable. The prompt looks ahead to Proposal Steps 4--5 (W9--10) and the proposal, due at the end of W10.}
+\end{frame}
+
+% ---- 12a. Your IM proposal and the BIS Symposium (added 18 Dec; Year 2s, a preview for Year 1s) ----
+\begin{frame}
+\frametitle{Your IM Proposal and the BIS Symposium}
+\lead{Year 2s: you write these this term. Year 1s: a preview of next year}
+\begin{columns}[t]
+\begin{column}{0.5\textwidth}
+{\bfseries The IM proposal asks for\par}
+\begin{itemize}\small\setstretch{1.05}
+\item An IM title (up to 70 characters)
+\item An abstract of 200--300 words
+\item Your track: Research or Professional
+\item A capstone or thesis topic (up to 300 characters)
+\item An electives construct (at least 10 CUs Research Track, 11 Professional)
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+{\bfseries The committee tends to ask\par}
+\begin{itemize}\small\setstretch{1.05}
+\item Which disciplines, exactly?
+\item What skills will a graduate have? {\color{DarkGray}(your competency statement)}
+\item How do the parts connect?
+\end{itemize}
+\medskip
+{\small\setstretch{1.05}IM draft to your advisor: \textTBA{Date}\\
+Symposium poster due: \textTBA{Date}\\
+IM proposal form due: \textTBA{Date}\par}
+\end{column}
+\end{columns}
+\vfill
+\al{Your INTS101 proposal answers all three. Reuse it.}\srefnote{CIS IM proposal form, 2025--26 (paraphrased)}
+\note{Part A. About two minutes; optional and ungraded, nothing extra is assessed. For Year 2s, who are writing the IM proposal and the BIS Symposium poster alongside this course; for Year 1s, a preview of what follows the BIS application. The fields are paraphrased from the 2025--26 IM proposal form; an intended career path is optional. The committee's feedback typically asks three things, and INTS101 teaches all three: which disciplines exactly are combined (W3's disciplines table), what skills graduates will have (the competency statement from your map: today), and how the parts connect (your proposal). The 2027 dates are projected from the 2025--26 cycle and must be confirmed with CIS Academic Programmes before they go on a slide. Reuse is fully encouraged: carry your INTS101 research question, disciplines and competency map straight into the IM proposal and poster; it is your own work, not double submission. Worked example to add: Alex Tan's IM title and abstract (synthetic), drafted from his IM Build report: \textTBA{Alex Tan IM title and abstract}.}
 \end{frame}
 
 % ---- 13. The debate: motion and sides (W07 group debate game plan, refreshed 13 Dec 2026) ----
@@ -312,40 +345,24 @@ Gap & An area your direction needs where your evidence is still thin \\
 \note{Part A. About two minutes. The poll question is the card: by 2035, how much will AI change the work of your team's role? Proposition argues significant impact (most key tasks done mainly by AI, far fewer people, or the entry-level version of the job gone); Opposition argues limited impact (the job stays recognisably the same). Sides are drawn at random in Part D today, so everyone has prepared both cases. The audience votes before and after; the winner is the side that moves the most votes.}
 \end{frame}
 
-% ---- 14. The debate: format and timing (4 v 4 timeline kept; 3 v 3 added underneath) ----
+% ---- 14. The debate: format (18 Dec: the run of a debate kept; minutes and team sizes moved to the debate brief) ----
 \begin{frame}
-\frametitle{The Debate: Format and Timing}
+\frametitle{The Debate: Format}
 \centering
 \vfill
 \begin{tikzpicture}[seg/.style={chip, fill=group, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries},
-                    pol/.style={chip, fill=group!55, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries},
-                    lab/.style={font=\normalsize\bfseries, anchor=east, align=right}]
-  % 4 v 4, teams of 8 (22 min with the changeover)
-  \node[lab] at (-0.95,0) {4 v 4\\[-1mm]{\small\mdseries 22 min}};
-  \foreach \i/\t/\m/\s in {0/Poll/{}/pol, 1/Openings/3 + 3/seg, 2/Evidence/2 + 2/seg, 3/Rebuttals/2 + 2/seg,
-                           4/Audience Questions/3/seg, 5/Closings/1 + 1/seg, 6/Poll and Swing/{}/pol}{
+                    pol/.style={chip, fill=group!55, text width=1.55cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries}]
+  \foreach \i/\t/\s in {0/Poll/pol, 1/Openings/seg, 2/Evidence/seg, 3/Rebuttals/seg,
+                        4/Audience Questions/seg, 5/Closings/seg, 6/Poll and Swing/pol}{
     \node[\s] (n\i) at (\i*1.95,0) {\t};
-    \node[font=\small, text=DarkGray] at (\i*1.95,-0.85) {\m};
   }
   \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{\draw[arrow] (n\i) -- (n\j);}
-  \node[font=\footnotesize, text=DarkGray, anchor=east] at (-0.95,-0.85) {min};
-  % 3 v 3, teams of 6 (17 min): no evidence speech
-  \node[lab] at (-0.95,-2.4) {3 v 3\\[-1mm]{\small\mdseries 17 min}};
-  \foreach \i/\t/\m/\s in {0/Poll/{}/pol, 1/Openings/3 + 3/seg, 3/Rebuttals/2 + 2/seg,
-                           4/Audience Questions/3/seg, 5/Closings/1 + 1/seg, 6/Poll and Swing/{}/pol}{
-    \node[\s] (m\i) at (\i*1.95,-2.4) {\t};
-    \node[font=\small, text=DarkGray] at (\i*1.95,-3.25) {\m};
-  }
-  \node[draw=DarkGray, dashed, rounded corners=2pt, text=DarkGray, text width=1.55cm, align=center,
-        minimum height=1.05cm, inner sep=2pt, font=\footnotesize] (m2) at (2*1.95,-2.4) {Evidence in the opening};
-  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{\draw[arrow] (m\i) -- (m\j);}
-  \node[font=\footnotesize, text=DarkGray, anchor=east] at (-0.95,-3.25) {min};
 \end{tikzpicture}
 \vfill
 \raggedright
-{\large Teams of 6 debate 3 v 3, with the evidence carried in the opening\par}
+{\large Each side speaks in turn at every stage. Timings and team details are in the debate brief on eLearn.\par}
 \vfill
-\note{Part A. About two minutes. Teams of 8 debate 4 v 4: pre-debate poll 1 minute; openings 3 + 3; evidence 2 + 2; rebuttals 2 + 2; audience questions 3; closings 1 + 1; post-debate poll and swing 1; with the changeover, 22 minutes. The team of 6 debates 3 v 3 in 17 minutes: openings 3 + 3, rebuttals 2 + 2, audience questions 3, closings 1 + 1, and the polls; the evidence is carried in the opening.}
+\note{Part A. About two minutes. The run of a debate: a poll before, openings, evidence, rebuttals, audience questions and closings from each side in turn, then the poll again and the swing. Exact timings and how each team's numbers work out are in the debate brief on eLearn; don't give them from the slide.}
 \end{frame}
 
 % ---- 15. The debate: speaking roles and the road to W7 (just before Part D draws sides) ----
@@ -375,7 +392,7 @@ Gap & An area your direction needs where your evidence is still thin \\
 \end{tikzpicture}
 \vfill
 {\large How it's graded comes next week\par}
-\note{Part A, closing. About two minutes, just before Part D draws sides. Four speaking roles per side in a 4 v 4 debate; in a 3 v 3 debate the opening also carries the evidence. The road: today, sides and a first strategy sketch; W6, how the debate is graded, assigning roles and rehearsing openings; W7, the debate. Grading comes next week.}
+\note{Part A, closing. About two minutes, just before Part D draws sides. Four speaking roles per side; in a smaller team one speaker may carry two (the debate brief has the details). The road: today, sides and a first strategy sketch; W6, how the debate is graded, assigning roles and rehearsing openings; W7, the debate. Grading comes next week.}
 \end{frame}
 
 % =========================================================== Part B
@@ -999,6 +1016,16 @@ Follow-ups:
 \partslide[Group studio with your debate team][Suggested ways to use today's studio. Pick what helps your team most.]{D}{Verify and Prepare}{30 min}
 \note{Part D, 11:00--11:30. Teams run their own time; the instructor circulates. The frames that follow are suggestions, not required steps: each team picks what helps it most. The one fixed thing is the random draw of sides.}
 
+% ---- 49a. Today's studio (18 Dec: objectives, not a timetable; Verify is this week's coaching focus) ----
+\begin{frame}
+\frametitle{Today's Studio}
+\studioplan[verify]{%
+  \item A task audit for your role that you have checked
+  \item Your side, drawn at random, and a first idea of what your case turns on}{%
+  You might list the tasks you think the role involves before generating an audit with AI. Then verify whatever you use against the SkillsFuture description and real postings.}
+\note{Part D, 11:00--11:30: thirty minutes, and teams run their own time. The frames that follow are suggestions; the random draw of sides is the one fixed thing. Verify is the step to coach this week (highlighted in the loop): which of these claims did you trace to an original? What would you have to check before you believed that? Check in with each team about halfway, and draw sides whenever a team is ready, before 11:20 at the latest.}
+\end{frame}
+
 % ---- 50. Verify what AI found (a suggestion; the log is an optional template) ----
 \begin{frame}
 \frametitle{Verify What AI Found}
@@ -1077,22 +1104,20 @@ Follow-ups:
 \note{Part D. Draw Proposition and Opposition at random for each team: this is the one fixed step today. The strategy sketch is a suggestion; teams choose how far to take it before W6.}
 \end{frame}
 
-% ---- 54. Team Log 2 (suggested prompts; the verification log is not required) ----
+% ---- 54. Team Log 2 (suggested prompts; the verification log is not required; 18 Dec: footer added) ----
 \begin{frame}
 \frametitle{Team Log 2}
 \lead{Individual, due before next week's class}
-\vfill
 {\large\textbf{Suggested prompts:}\par}
-\begin{itemize}\large\setstretch{1.3}
-\item What I did
-\item What AI did
-\item What I checked
+\begin{itemize}\large\setstretch{1.2}
+\item What I did, and what I checked
 \item If your team kept one, attach the verification log
 \end{itemize}
 \vfill
-{\large It feeds the peer-evaluation part of the debate grade\par}
+\submissionfooter
 \vfill
-\note{Part D, end of class. Team Log 2 is due before next week's class. The prompts are suggestions; teams and students choose how to use them. The verification log is optional: attach it only if the team kept one.}
+{\large It feeds the peer-evaluation part of the debate grade\par}
+\note{Part D, end of class. Team Log 2 is due before next week's class. The prompts are suggestions; the four-line footer is required on every submission (my starting point before AI; what AI generated; what I kept, changed or rejected, and why; what I verified), and it replaces the old ``what AI did'' prompt. The verification log is optional: attach it only if the team kept one.}
 \end{frame}
 
 % =========================================================== Close
@@ -1102,7 +1127,7 @@ Follow-ups:
 \frametitle{Before Next Week}
 \vfill
 \begin{itemize}\large\setstretch{1.3}
-\item Team Log 2 is due before next week's class; the verification log is optional
+\item Team Log 2 is due before next week's class, with the four-line footer (required); the verification log is optional
 \item \textbf{Read:} The Economist, ``Fraudulent scientific papers are booming'' (Science \& technology, 6 August 2025; PDF on eLearn)\sref{Economist2025Fraud}
 \item \textbf{Watch:} ``Everything Is a Remix Part 4: Artificial Creativity'' (Kirby Ferguson)\sref{Ferguson2023}
 \item Bring one or two comments or questions on each

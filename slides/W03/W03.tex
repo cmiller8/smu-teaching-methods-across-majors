@@ -178,9 +178,9 @@ Research plan & A timeline table: literature review, design, data collection, pr
 
 \smallskip
 \raggedright
-{\small The INTS101 proposal uses the same fields and limits, plus an AI-use statement (about 150 words; required, not counted, not scored)\par}
+{\small The INTS101 proposal uses the same fields and limits, plus a curation statement (about 150 words; required, not counted, not scored)\par}
 \srefnote{CIS Senior Thesis Guide (INTS401), 2026 (paraphrased)}
-\note{Part A, 9:00--9:20. About three minutes. The CIS senior thesis proposal, field by field. Say it plainly: this format, or the capstone's, is the target of everything you write this term. The INTS101 proposal copies it, so what you write in W11 is a real first draft. The word limits are maximums and exclude the title page, references, tables and the AI-use statement.}
+\note{Part A, 9:00--9:20. About three minutes. The CIS senior thesis proposal, field by field. Say it plainly: this format, or the capstone's, is the target of everything you write this term. The INTS101 proposal copies it, so what you submit at the end of W10 is a real first draft. The word limits are maximums and exclude the title page, references, tables and the curation statement. The curation statement replaces the old plain statement on AI use: the same length and CIS footnote convention, organised by the loop (your starting point; what AI generated; what you interrogated and verified; what you scoped out; what you added).}
 \end{frame}
 
 % ---- 7. Inside a senior thesis proposal (CIS Senior Thesis Guide, 2026, paraphrased; no new requirements) ----
@@ -222,7 +222,7 @@ Project description & How you would address the problem (the solution or prototy
 
 \medskip
 \raggedright
-{\small Same AI-use statement as the thesis. Professional Track students may add a competency map as an optional one-page appendix.\par}
+{\small Same curation statement as the thesis. Professional Track students may add a competency map as an optional one-page appendix.\par}
 \srefnote{CIS Capstone Project Guide (INTS402/403), 2026 (paraphrased)}
 \note{Part A, 9:00--9:20. About three minutes. The CIS capstone proposal, field by field: the other target the Proposal Steps can build towards. In INTS101 the partner can be real or plausible. The competency map is optional and goes in an appendix: in CIS, the Competency Mapping section belongs to the IM proposal, not the capstone proposal.}
 \end{frame}
@@ -251,23 +251,29 @@ Competencies and evidence & Which competencies the project puts to work, and wha
 \begin{itemize}\setstretch{1.1}
 \item The INTS101 proposal copies the real formats so you can practise them
 \item It is your best guess today, not a commitment
-\item Nobody will hold you to it in Years 3--4: your topic, track and partner can all change, and you never have to reuse it
+\item Nobody will hold you to it in Years 3--4: your topic, track and partner can all change. Reusing it (IM proposal, poster, BIS application) is encouraged, never required
 \end{itemize}
 \vfill
 \centering
 \begin{tikzpicture}[x=1.95cm]
-  \foreach \i/\w in {1/W1, 2/W2, 3/W3, 4/W9, 5/W10, 6/W11}{
+  \foreach \i/\w in {1/W1, 2/W2, 3/W3, 4/W9, 5/W10}{
     \node[chip, fill=indiv, minimum width=1.65cm] (s\i) at (\i,0) {Step \i};
     \node[font=\small, text=DarkGray] at (\i,-0.5) {\w};
   }
-  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,5}{\draw[arrow] (s\i) -- (s\j);}
-  \node[card, fill=gray!12, font=\small\bfseries, minimum width=1.9cm, minimum height=0.6cm] (p) at (7.25,0) {Proposal};
-  \draw[arrow] (s6) -- (p);
-  \node[font=\small, text=DarkGray] at (7.25,-0.5) {W11};
-  \node[font=\small\bfseries, text=indiv, anchor=west] at (0.55,0.62) {Proposal Steps 1--6};
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,4}{\draw[arrow] (s\i) -- (s\j);}
+  \node[card, fill=gray!12, font=\small\bfseries, minimum width=1.9cm, minimum height=0.6cm] (p) at (6.25,0) {Proposal};
+  \draw[arrow] (s5) -- (p);
+  \node[font=\small, text=DarkGray] at (6.25,-0.5) {End of W10};
+  \node[card, fill=gray!12, font=\small\bfseries, minimum width=1.9cm, minimum height=0.6cm] (o) at (7.6,0) {Oral exam};
+  \draw[arrow] (p) -- (o);
+  \node[font=\small, text=DarkGray] at (7.6,-0.5) {W12--13};
+  \node[font=\small\bfseries, text=indiv, anchor=west] at (0.55,0.62) {Proposal Steps 1--5};
 \end{tikzpicture}
+
+\smallskip
+{\small\color{DarkGray} Oral exams: in small groups, with no devices or AI; details later\par}
 \vfill
-\note{Part A, 9:00--9:20. About two minutes. Both proposal formats are the target the weekly Proposal Steps build towards, from Step 1 in W1 to Step 6 in W11, ending in the proposal. But the INTS101 proposal is a rehearsal: it copies the real formats so you practise them. It is your best guess today. Nobody will hold you to it in Years 3 and 4; the topic, track and partner can all change, and you never have to reuse it.}
+\note{Part A, 9:00--9:20. About two minutes. Both proposal formats are the target the weekly Proposal Steps build towards, from Step 1 in W1 to Step 5 in W10, ending in the proposal, due at the end of W10; W11 is a light recorded lecture with nothing due. The oral exams follow in W12--13, in small groups, with no devices or AI; groups, slots and dates are announced later. But the INTS101 proposal is a rehearsal: it copies the real formats so you practise them. It is your best guess today. Nobody will hold you to it in Years 3 and 4; the topic, track and partner can all change. Reuse is the student's choice and is fully encouraged (Year 2s: the IM proposal and Symposium poster; Year 1s: the BIS application): it is their own work, not double submission.}
 \end{frame}
 
 % ---- 11. The group debate (W07 group debate game plan; takes over the old "Debate Template and Seed Roles" frame) ----
@@ -285,12 +291,12 @@ Competencies and evidence & Which competencies the project puts to work, and wha
 \medskip
 \raggedright
 \begin{itemize}
-\item Teams of 8 debate 4 v 4; one team of 6 debates 3 v 3
+\item Your team is posted on eLearn before W4, with the details
 \item Sides are drawn at random in W5, so prepare both
 \item The debate is in W7, and it is 30\% of your grade
 \item Each team gets seed roles that fit its shared area: \textTBA{Seed roles}
 \end{itemize}
-\note{Part A, 9:00--9:20. About two minutes. The question on the card is the one the class is polled on before and after each debate; the formal motion is underneath. The 2035 horizon and the Singapore setting are fixed for every team. Teams of 8 debate 4 v 4; where the roster doesn't divide into 8s, the remaining team has 6 and debates 3 v 3 (re-run after add/drop). Sides are drawn at random at the end of W5, so everyone prepares both cases. Each team picks its job role from its seed roles in W4, informed by what members said they were curious about in W1. TODO: seed roles.}
+\note{Part A, 9:00--9:20. About two minutes. The question on the card is the one the class is polled on before and after each debate; the formal motion is underneath. The 2035 horizon and the Singapore setting are fixed for every team. Teams and the details are posted on eLearn before W4. Sides are drawn at random at the end of W5, so everyone prepares both cases. Each team picks its job role from its seed roles in W4, informed by what members said they were curious about in W1. TODO: seed roles.}
 \end{frame}
 
 % ---- 12. The road to the debate (W07 group debate game plan, timeline) ----
@@ -440,7 +446,7 @@ Anthropologist Clifford Geertz called culture \textbf{``webs of significance''} 
 \chatbul{How important is it to be ``practical'', ``applied'' or ``industry-focused''?}\vspace{1.6pt}
 \chatbul{How ``gate-kept'' are the main dissemination venues by incumbents?}\par
 \medskip
-\textbf{What am I missing?}}
+\noindent\quad\textbf{What am I missing?}}
 \note{Part B. Optional: skip if time is short. Keep it to a minute for undergraduates.}
 \end{frame}
 
@@ -673,7 +679,35 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \note{Part B. About three minutes. The payoff frame: the W1 question designed four ways. Same subject, different questions, designs and data. Your Proposal Step 3 today draws on one or more of these cultures.}
 \end{frame}
 
-% ---- 40. Break ----
+% ---- 40. What AI will generate here, and your calls (recurring Part B close, added 18 December) ----
+\begin{frame}
+\frametitle{What AI Will Generate Here, and Your Calls}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+{\color{partC}\bfseries What a model can readily generate\par}
+\begin{itemize}\small\setstretch{1}
+\item How each research culture would design a study of your question: questions, designs, samples, measures, in seconds
+\item Confident summaries of a field's values, norms and methods
+\item Agreement with whatever design you propose
+\end{itemize}
+\vfill
+\centering\loopdiagram*[ai]
+\end{column}
+\begin{column}{0.5\textwidth}
+{\color{partD}\bfseries The calls that stay with you\par}
+\begin{itemize}\small\setstretch{1}
+\item Which question is worth asking, and why it matters to you \dimicon{1}
+\item Pushing back on a confident design: is it answerable, here, by you? \dimicon{3}
+\item Which culture's design fits your question, time and access
+\item Checking what it says about a field against real studies \dimicon{5}
+\item Which disciplines your question really combines \dimicons{2,6}{2 and 6}
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Part B, closing frame, about two minutes. The bridge into Part C. A model can lay out how each of the four cultures would design a study of the heat question, or of yours, faster and wider than you could: designs, samples, measures, and fluent summaries of what a field values. What it cannot do is judge. Which question matters to you (Dim 1), when to push back on a confident design (Dim 3, today's dimension, introduced in Part C), which design is realistic for you (scope), whether what it says about a field holds up (Dim 5), and which disciplines your question really draws on (curate). Part D asks for exactly those calls.}
+\end{frame}
+
+% ---- 41. Break ----
 \breakslide{10 min}
 
 % =========================================================== Part C
@@ -681,11 +715,11 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 % the Economist piece and its discussion; the IBM video and its discussion; AI Ideas Converge
 % last, optional. No pair work.
 
-% ---- 41. Divider C ----
+% ---- 42. Divider C ----
 \partslide[][Every research culture makes its design decisions differently. AI can predict, but you decide.]{C}{Prediction vs Judgment}{45 min}
 \note{Part C, 10:15--11:00. Order: the two clips (about 5 min with the clips), instruction (about 15), the Economist piece and its discussion (about 10), the IBM video and its discussion (about 10); AI Ideas Converge last, optional, if time allows. Read the bridge line: each culture in Part B designs its research differently, and those are decisions. AI can predict; you decide.}
 
-% ---- 42. Six dimensions (Dim 3 highlighted; all six weigh the same) ----
+% ---- 43. Six dimensions (Dim 3 highlighted; all six weigh the same) ----
 \begin{frame}
 \frametitle{Six Dimensions}
 \begin{columns}[c]
@@ -705,7 +739,7 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \note{Part C. About a minute. W1: emotional investment. W2: scales of context. Today, Dim 3, friction and judgment: which part of a decision is prediction and which is judgment, and who should push back?}
 \end{frame}
 
-% ---- 43. Two clips: when AI just agrees (played in class; screenshots supplied by the instructor) ----
+% ---- 44. Two clips: when AI just agrees (played in class; screenshots supplied by the instructor) ----
 \begin{frame}
 \frametitle{Two Clips: When AI Just Agrees}
 \vfill
@@ -721,7 +755,7 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \note{Part C, 10:15. About five minutes with the clips; no set discussion (the old discussion frame is in Extras), but take a reaction or two. Play both from the links as comic relief: an AI that agrees with whatever its user says. Language models tend to agree with their user: sycophancy (Sharma et al., in the footline). TODO: preview both (length, language; the South Park clip may be crude) and note where to stop each. Optional reading: Sharma et al. (2024), on sycophancy in language models.}
 \end{frame}
 
-% ---- 44. Prediction Machines, the book (cover of the updated and expanded edition, supplied by the instructor) ----
+% ---- 45. Prediction Machines, the book (cover of the updated and expanded edition, supplied by the instructor) ----
 \begin{frame}
 \frametitle{Prediction Machines}
 \begin{columns}[c]
@@ -742,7 +776,7 @@ Human Behaviour & How have people lived with, talked about and adapted to the he
 \note{Part C. About two minutes. The book behind this part. Its claim in one line: AI is a prediction technology, so as prediction gets cheap, judgment becomes more valuable. Chapters 7--8 are this week's required reading. The cover is the updated and expanded edition (2022).}
 \end{frame}
 
-% ---- 45. The anatomy of a decision (Prediction Machines ch. 7; recreated, not copied) ----
+% ---- 46. The anatomy of a decision (Prediction Machines ch. 7; recreated, not copied) ----
 %% TODO: check the element names and arrows against the ch. 7 diagram before class.
 \begin{frame}
 \frametitle{The Anatomy of a Decision}
@@ -774,7 +808,7 @@ Judgment: deciding what each outcome is worth, and to whom
 \note{Part C. About three minutes. Prediction Machines ch. 7--8 (required): a decision has a prediction, a judgment, an action and an outcome, fed by input, training and feedback data. Walk one example through it. Diagram recreated in our own design (TODO: check the terms against the book).}
 \end{frame}
 
-% ---- 46. Cheap prediction, valuable judgment (from the instructor's COR3001 W13 slides) ----
+% ---- 47. Cheap prediction, valuable judgment (from the instructor's COR3001 W13 slides) ----
 \begin{frame}
 \frametitle{Cheap Prediction, Valuable Judgment}
 \begin{itemize}
@@ -789,7 +823,7 @@ Judgment: deciding what each outcome is worth, and to whom
 \note{Part C. About two minutes. When something gets cheap we use more of it, and what goes with it (here, judgment) becomes more valuable. The three lines are from my COR3001 Big Questions slides on Prediction Machines; ``judgement'' is spelt as on those slides.}
 \end{frame}
 
-% ---- 47. Pushing forward, pushing back (from the instructor's COR3001 W13 S047) ----
+% ---- 48. Pushing forward, pushing back (from the instructor's COR3001 W13 S047) ----
 %% TODO: paste the full S047 bullets from the COR3001 W13 slides (not in the repo); only
 %% the first line is quoted here, cut where the source text was cut.
 \begin{frame}
@@ -810,7 +844,7 @@ Judgment: deciding what each outcome is worth, and to whom
 \note{Part C. About two minutes. From my Big Questions W13 slides: creating momentum or friction in a decision. Push forward on what your judgment supports; push back on what it doesn't. TODO: full S047 text.}
 \end{frame}
 
-% ---- 48. Dim 3 questions ----
+% ---- 49. Dim 3 questions ----
 \begin{frame}
 \frametitle{Dim 3 Questions}
 \dimtag{3}{\dimname{3}}: Agreement is fine $\rightarrow$ Some challenge $\rightarrow$ Disagreement essential
@@ -828,7 +862,7 @@ Judgment: deciding what each outcome is worth, and to whom
 \note{Part C. About two minutes. The wrap-up of the instruction, before the reading and the video. The questions students should be able to ask of any task by the end of the week.}
 \end{frame}
 
-% ---- 49. AI is swallowing maths (the required Economist reading; every number checked against the PDF) ----
+% ---- 50. AI is swallowing maths (the required Economist reading; every number checked against the PDF) ----
 % Numbers from background-work/readings/economist/W03_economist_ai-swallowing-maths.pdf:
 % APE: 1,000 papers checked by an AI verifier, none error-free, 842 with at least one severe error.
 % Refine: 100 papers accepted at top-five journals (first nine months of 2026), several frontier
@@ -876,7 +910,7 @@ Judgment: deciding what each outcome is worth, and to whom
 \note{Part C. With its discussion, about 10 minutes (this frame about three). The required reading, in our own words (no sentences from the article on the slide). AI already solved open problems in mathematics; economics, a research culture from Part B, may be next. The two checks are not directly comparable (different papers, different reviewers), which the article itself says: AI-written papers were full of severe errors; about one in ten published papers had a grave one. People keep the edge on ideas and on finding the flaw. The tie to Prediction Machines: AI makes checking and producing research cheap; judgment about which ideas matter stays human.}
 \end{frame}
 
-% ---- 50. Discussion: the Economist piece (Prediction Machines comes in through the follow-ups) ----
+% ---- 51. Discussion: the Economist piece (Prediction Machines comes in through the follow-ups) ----
 \begin{frame}
 \frametitle{Discussion: AI Is Swallowing Maths}
 \vfill
@@ -893,7 +927,7 @@ Follow-ups:
 \note{Part C, second discussion, about 10 minutes with the frame before. Start from students' prepared comments on the article; Prediction Machines comes in through the last two follow-ups.}
 \end{frame}
 
-% ---- 51. The required video (IBM Technology; whole screenshot, uncropped) ----
+% ---- 52. The required video (IBM Technology; whole screenshot, uncropped) ----
 \begin{frame}
 \frametitle{Why AI Makes the Humanities More Important Than Ever}
 \begin{columns}[c]
@@ -916,7 +950,7 @@ Follow-ups:
 \note{Part C. With its discussion, about 10 minutes (this frame about two). The required video, watched before class (about 14 minutes). Four key points in plain words. It ties the part together: ``patterns, not meaning'' is why a fluent answer still needs checking; its four questions are the judgment half of Prediction Machines' split; its warning that AI can mistake how often something is said for whether it is true links back to W2's scales of context.}
 \end{frame}
 
-% ---- 52. Discussion: judgment and the humanities (closes Part C) ----
+% ---- 53. Discussion: judgment and the humanities (closes Part C) ----
 \begin{frame}
 \frametitle{Discussion: Judgment and the Humanities}
 \vfill
@@ -933,7 +967,7 @@ Follow-ups:
 \note{Part C, third discussion, about 10 minutes with the video frame; it closes Part C. Pick two or three follow-ups. Then the optional AI Ideas Converge frame if time allows. Bridge to Part D: you're the one who decides which question matters. Now draft yours.}
 \end{frame}
 
-% ---- 53. AI ideas converge (optional readings, presented here) ----
+% ---- 54. AI ideas converge (optional readings, presented here) ----
 %% OPTIONAL: last in Part C; only if time allows.
 \begin{frame}
 \frametitle{AI Ideas Converge {\normalfont\small\color{DarkGray}(optional)}}
@@ -964,11 +998,21 @@ Follow-ups:
 % =========================================================== Part D
 % Individual studio in trios; students run their own time. Debate teams are posted on eLearn.
 
-% ---- 54. Divider D ----
+% ---- 55. Divider D ----
 \partslide[Individual studio with your trio]{D}{Draft Research Question}{30 min}
-\note{Part D, 11:00--11:30. Students run their own time: draft alone, then talk it through with the trio. Debate teams are posted on eLearn before W4, not announced in class.}
+\note{Part D, 11:00--11:30. Students run their own time, with their trio. Debate teams are posted on eLearn before W4, not announced in class.}
 
-% ---- 55. Kinds of research questions (moved here from last year's Part B) ----
+% ---- 56. Today's studio (objectives, not a timetable; added 18 December) ----
+\begin{frame}
+\frametitle{Today's Studio}
+\studioplan[curate]{%
+  \item One research question for Proposal Step 3
+  \item A three-row table: the disciplines your question combines, and what each contributes}{%
+  You might draft your own question first. If you use AI, one way is to ask it for alternatives to your draft, sort them by kind and say what you curated out.}
+\note{Part D, 30 minutes in total, in trios; students run their own time and choose how to work (with AI or not, alone or talking it through). Check in with each trio once they have a draft question, and again near the end. The disciplines table is a short step; suggest it before the trio talks the questions through. One ground rule for the trio talk: each partner challenges one thing, not just praises it (is it answerable? scoped? who would care?). The kinds on the next frame (descriptive, explanatory, exploratory) are one way to sort AI's alternatives.}
+\end{frame}
+
+% ---- 57. Kinds of research questions (moved here from last year's Part B) ----
 \begin{frame}
 \frametitle{Kinds of Research Questions}
 \centering
@@ -984,30 +1028,55 @@ Follow-ups:
 \note{Part D. About two minutes. Three kinds, each from the W1 heat question. Then: what makes a question answerable. The examples are illustrations, not claims about the evidence.}
 \end{frame}
 
-% ---- 56. Proposal Step 3: draft research question (with the challenge-statement prompts from W2's old Part D) ----
+% ---- 58. Which disciplines does your question combine? (W3 plan, added 18 December) ----
+\begin{frame}
+\frametitle{Which Disciplines Does Your Question Combine?}
+\lead{The IM Committee's first question: which disciplines, exactly?}
+\vfill
+\centering
+{\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{@{}>{\raggedright}p{4.4cm}>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+\textbf{Discipline} & \textbf{What It Contributes to Your Question} \\
+\midrule
+1. & \\
+\midrule
+2. & \\
+\midrule
+3. & \\
+\bottomrule
+\end{tabular}\par}
+\vfill
+\raggedright
+{\small Year 2s: reuse it in your IM proposal. Year 1s: keep it for your BIS application.\par}
+\note{Part D. A short step, best before the trio talks the questions through. Name the two or three disciplines the question combines, and what each one contributes (a method, a kind of data, a body of theory). This answers the IM Committee's first question, which disciplines exactly, and the research question itself doubles as the IM's critical question. Year 2s reuse both in their IM proposal; Year 1s keep them for their BIS application. Reusing your own INTS101 work there is encouraged: it is your work, not double submission. The table goes into Proposal Step 3.}
+\end{frame}
+
+% ---- 59. Proposal Step 3: draft research question (with the challenge-statement prompts from W2's old Part D) ----
 \begin{frame}
 \frametitle{Proposal Step 3: Draft Research Question}
-\lead{Reopen your competency snapshot and Proposal Step 2. Draft alone, then talk it through with your trio}
-\begin{enumerate}
-\item Your research question
-\item The problem it addresses, and who it matters to
-\item The kinds of knowledge it needs (numbers, stories, documents, laws, designs), and at which scales
-\item The competency areas you bring, and the disciplines it needs
+\lead{Reopen your competency snapshot and Proposal Step 2}
+\begin{enumerate}\setstretch{1.05}
+\item Your research question (it doubles as the IM's ``critical question'')
+\item The problem it addresses, who it matters to, and the kinds of knowledge and scales it needs
+\item The competency areas you bring, and your disciplines table
 \item Which track it fits (capstone or thesis), and why
 \item Which research culture(s) it draws on; one way to design it, and one sampling choice
 \end{enumerate}
-\medskip
+\smallskip
 About half a page. Due before W4 on eLearn.
-\note{Part D, 11:00--11:25. Students run their own time: draft alone, then talk it through with the trio. One ground rule: each partner challenges one thing, not just praises it (is it answerable? scoped? who would care?). Students reopen their INTS101 competency snapshot and their Proposal Step 2, then draft Proposal Step 3. Items 2 and 3 are the challenge-statement prompts that used to be W2's Part D (the problem, who it matters to, the kinds of knowledge and scales it needs; item 3 uses W2's Parts B and C). Item 4 names the competency areas from the snapshot. Item 5 uses Part A; item 6 uses today's Part B.}
+\vfill
+\submissionfooter
+\note{Part D. Students run their own time. Students reopen their INTS101 competency snapshot and their Proposal Step 2, then draft Proposal Step 3. Item 1: the research question is also what the IM calls the critical question. Item 2 holds the challenge-statement prompts that used to be W2's Part D (the problem, who it matters to, the kinds of knowledge and scales it needs; it uses W2's Parts B and C). Item 3 names the competency areas from the snapshot and adds the disciplines table. Item 4 uses Part A; item 5 uses today's Part B. Every Proposal Step ends with the four-line footer (required): it records the starting point before AI, what AI generated, what was kept, changed or rejected and why, and what was verified.}
 \end{frame}
 
 % =========================================================== Close
 
-% ---- 57. Before next week ----
+% ---- 60. Before next week ----
 \begin{frame}
 \frametitle{Before Next Week}
 \begin{itemize}\large\setstretch{1.1}
-\item Proposal Step 3 due before W4 on eLearn
+\item Proposal Step 3 due before W4 on eLearn, ending with the four-line footer (required)
 \item Check eLearn for your debate team
 \item Read The Economist, ``For artificial intelligence to thrive, it must explain itself'' (Science \& technology, 17 Feb 2018; PDF on eLearn; discussed in Part C): \href{https://economist.com/science-and-technology/2018/02/17/for-artificial-intelligence-to-thrive-it-must-explain-itself}{\color{srclink}economist.com}\sref{Economist2018Explain}
 \item Watch ``How Singapore Uses Science to Stay Cool'' (Bloomberg Originals, YouTube; discussed in Part B): \href{https://www.youtube.com/watch?v=PM101DvvG4Q}{\color{srclink}youtube.com/watch?v=PM101DvvG4Q}\srefnote{Bloomberg Originals (CityLab), ``How Singapore Uses Science to Stay Cool'', YouTube}
@@ -1016,7 +1085,7 @@ About half a page. Due before W4 on eLearn.
 \note{By 11:30. Teams are posted on eLearn before W4. W4: the first group studio with your team (job postings are pulled in the studio). Part B critiques a quantitative study and its media coverage; Part C asks who answers for AI-assisted work (Dim 4).}
 \end{frame}
 
-% ---- 58. Sources ----
+% ---- 61. Sources ----
 \begin{frame}
 \frametitle{Sources}
 \begin{multicols}{2}
@@ -1027,7 +1096,7 @@ About half a page. Due before W4 on eLearn.
 \note{Not a teaching frame. Generated from course/references.bib: everything cited on a slide.}
 \end{frame}
 
-% ---- 59. Questions ----
+% ---- 62. Questions ----
 \lastslide
 
 % =========================================================== Extras (not printed)

@@ -27,7 +27,10 @@ pdftitle={INTS101 Methods Across Majors -- Week 10: Building the Proposal: Desig
 %   10:05-10:15  break
 %   10:15-11:30  Research Plan Workshop 2: briefing 10; round 1 30 (solo 10, trios 12, class 8);
 %                round 2 30 (solo 10, trios 12, class 8); close 5
-% Proposal Step 5 is due before next week's class.
+% Proposal Step 5 (the peer-review notes from Workshop 2) is submitted at the end of class; the
+% proposal is due at the end of W10 (18 Dec: no video pitch, no Proposal Step 6; W11 is a light
+% recorded lecture with nothing due). Oral-exam logistics stay general: small groups in W12-13,
+% no devices or AI; groups, slots and dates announced later.
 % TODO: check the class date against the academic calendar (W8 is recess).
 % The CIS guides are paraphrased only (no copied text, no screenshots).
 % Legacy INTS101 material: only the Milgram video link is taken from the legacy Week 10 ethics
@@ -120,10 +123,11 @@ What I would like to cover today (times approximate):
 \begin{itemize}
 \agendaitem{partA}{The Oral Exam: The Game Plan -- 15 min}
 \agendaitem{partB}{Design, Scope and Ethics, With a Discussion -- 50 min}
+\item[] {\small\color{partB}Including Good Enough Evidence and What Only You Add}
 \agendaitem{breakgray}{Break -- 10 min}
 \agendaitem{partD}{Research Plan Workshop 2 (Trios) -- 75 min}
 \end{itemize}
-\note{Before 9:00. Run sheet: Part A 9:00--9:15; Part B 9:15--9:55, then the Economist discussion 9:55--10:05; break 10:05--10:15; Research Plan Workshop 2, 10:15--11:30 (Parts C and D merged: briefing 10, round 1 30, round 2 30, close 5). Suggested beforehand: trio partners swap full drafts the evening before. Optional readings (for interest, not assumed): the \emph{Nature} editorial on ground rules for ChatGPT (a model for the AI-use statement) and Dillion et al.\ (presented in the ethics section). Proposal Step 5 is due before next week's class.}
+\note{Before 9:00. Run sheet: Part A 9:00--9:15; Part B 9:15--9:55, then the Economist discussion 9:55--10:05; break 10:05--10:15; Research Plan Workshop 2, 10:15--11:30 (Parts C and D merged: briefing 10, round 1 30, round 2 30, close 5). Suggested beforehand: trio partners swap full drafts the evening before. Part B now includes two frames added on 18 December: Good Enough Evidence (before Justifying the Design) and What Only You Add (closing the design section, before ethics). Optional readings (for interest, not assumed): the \emph{Nature} editorial on ground rules for ChatGPT (a model for the curation statement) and Dillion et al.\ (presented in the ethics section). Proposal Step 5 (your peer-review notes) is submitted at the end of class; the proposal is due at the end of W10.}
 \end{frame}
 
 % =========================================================== Part A
@@ -132,34 +136,35 @@ What I would like to cover today (times approximate):
 
 % ---- 3. Divider A (the last in-person teaching week) ----
 \partslide[][This is our last in-person teaching week.]{A}{The Oral Exam: The Game Plan}{15 min}
-\note{Part A, 9:00--9:15. Read the line: this is the last in-person teaching week; W11 is a recorded lecture, and W12--13 are the oral exams. Where we are (2 min), why a proposal and an oral exam (2), how a slot runs (4), how it's graded (3), how to prepare (4).}
+\note{Part A, 9:00--9:15. Read the line: this is the last in-person teaching week; the proposal is due at the end of this week; W11 is a light recorded lecture with nothing due; W12--13 are the oral exams. Where we are (2 min), why a proposal and an oral exam (2), what happens in the exam (3), how it's graded (3), how to prepare (5).}
 
-% ---- 4. Where we are (TikZ timeline, as W09's "The Road From Here") ----
+% ---- 4. Where we are (18 Dec: the proposal is due at the end of W10; W11 nothing due) ----
 \begin{frame}
 \frametitle{Where We Are}
 \centering
 \vfill
 \begin{tikzpicture}[x=5.0cm]
   \draw[DarkGray, line width=1pt] (0,0) -- (2,0);
-  \foreach \i/\w/\sub/\what in {0/W10/{Proposal Step 5}/{Design, scope and ethics; peer review},
-                                1/W11/{Submit}/{The proposal and the two-minute video pitch}}{
+  \foreach \i/\w/\sub/\what in {0/W10/{Proposal Step 5}/{Your peer-review notes, at the end of class. \textbf{The proposal is due at the end of this week}},
+                                1/W11/{Nothing Due}/{A light recorded lecture}}{
     \fill[indiv] (\i,0) circle (5pt);
     \node[font=\Large\bfseries] at (\i,0.65) {\w};
     \node[anchor=north, font=\large\bfseries, text=indiv] at (\i,-0.3) {\sub};
     \node[anchor=north, text width=4.4cm, align=center, font=\normalsize] at (\i,-0.95) {\what};
   }
   \node[font=\normalsize\bfseries, text=indiv] at (0,1.25) {Today};
-  \node[anchor=north, text width=4.4cm, align=center, font=\normalsize] at (1,-1.75) {\textTBA{eLearn deadline}};
+  \node[anchor=north, text width=4.4cm, align=center, font=\normalsize] at (0,-2.75) {\textTBA{eLearn deadline}};
   \fill[BlackGray] (2,0) circle (6pt);
   \node[font=\Large\bfseries] at (2,0.65) {W12--13};
   \node[anchor=north, font=\large\bfseries] at (2,-0.3) {The Oral Exam};
-  \node[anchor=north, text width=4.4cm, align=center, font=\normalsize] at (2,-0.95) {In your group's 25-minute slot};
+  \node[anchor=north, text width=4.4cm, align=center, font=\normalsize] at (2,-0.95) {In small groups; groups, slots and dates announced later};
 \end{tikzpicture}
 \vfill
-{\Large Exam groups and slots are published today\par}
+{\large There is no video pitch. Year 2s: reuse this proposal freely in your IM proposal and Symposium poster.\par}
 \vfill
-\note{Part A, 9:00--9:15. About two minutes. Today: Proposal Step 5 (design, scope and ethics, plus the full-draft peer review). W11: the proposal is due, with the two-minute video pitch (Proposal Step 6); the deadline is on eLearn (TODO: fill in once decided; the W11-13 plan suggests mid-week). W12--13: the oral exam. Exam groups and slots are published today: TODO, say where.}
+\note{Part A, 9:00--9:15. About two minutes. Today: Workshop 2, and Proposal Step 5 is the peer-review notes you give in it, submitted at the end of class. The proposal itself is due at the end of this week; the deadline is on eLearn (TODO: fill in once decided). There is no video pitch: the written proposal is the foundation of the oral exam. W11: a light recorded lecture with nothing due. W12--13: the oral exams, in small groups, with no devices or AI; groups, slots and dates are announced later. Year 2s: reuse this proposal freely in the IM proposal and the Symposium poster; Year 1s in the BIS application. It is your own work.}
 \end{frame}
+
 
 % ---- 5. Why a proposal and an oral exam (two cards; the Colloquium line underneath) ----
 \begin{frame}
@@ -176,49 +181,34 @@ What I would like to cover today (times approximate):
 {\large Together, they rehearse the CIS Colloquium: questions from your advisor and a Second Examiner\par}
 \vfill
 \cissrc
-\note{Part A. About two minutes. The proposal (15\%) is graded on its substance, whether or not AI helped draft it; the AI-use statement is required but not scored. The oral exam (25\%) checks what the page can't show: that you understand what you propose, stand behind your choices and can say why it matters to you. Together they rehearse the CIS Colloquium, where final-year students present for 30 minutes and then take 30 minutes of questions from their advisor and a Second Examiner.}
+\note{Part A. About two minutes. The proposal (15\%) is graded on its substance, whether or not AI helped draft it; the curation statement is required but not scored. The oral exam (25\%) checks what the page can't show: that you understand what you propose, stand behind your choices and can say why it matters to you. Together they rehearse the CIS Colloquium, where final-year students present for 30 minutes and then take 30 minutes of questions from their advisor and a Second Examiner.}
 \end{frame}
 
-% ---- 6. How a slot runs (TikZ timeline of the 25-minute slot; facts box; from the W11-13 plan's
-% "Run of a 25-Minute Slot" and "Rules and Roles") ----
+% ---- 6. What happens in the exam (18 Dec: kept general; no group sizes, minute timings or group formation) ----
 \begin{frame}
-\frametitle{How a Slot Runs}
+\frametitle{What Happens in the Exam}
 \centering
-\begin{tikzpicture}[x=0.52cm, seg/.style={draw=white, line width=1pt},
-                    lab/.style={font=\normalsize\bfseries, align=center},
-                    dsc/.style={anchor=north, font=\normalsize, align=center}]
-  % segments: set-up 0-2, four walk-throughs 2-18, cluster round 18-23, close 23-25
-  \fill[gray!25] (0,0) rectangle (2,1);
-  \foreach \i/\s in {0/15, 1/25, 2/15, 3/25}{
-    \pgfmathsetmacro{\a}{2+4*\i}
-    \filldraw[fill=indiv!\s, seg] (\a,0) rectangle ({\a+4},1);
-    \node[lab] at ({\a+2},0.5) {You \textperiodcentered\ ${\sim}4$};
-  }
-  \filldraw[fill=indiv!45, seg] (18,0) rectangle (23,1);
-  \node[lab] at (20.5,0.5) {Cluster Round};
-  \filldraw[fill=gray!25, seg] (23,0) rectangle (25,1);
-  % minute ticks
-  \foreach \m in {0,2,18,23,25}{
-    \draw[DarkGray] (\m,1) -- (\m,1.2);
-    \node[anchor=south, font=\small, text=DarkGray] at (\m,1.2) {\m};
-  }
-  \node[anchor=south west, font=\small, text=DarkGray] at (25.2,1.2) {min};
-  % what happens
-  \node[dsc, text width=1.3cm] at (1,-0.15) {Ground rules};
-  \node[dsc, text width=8.0cm] at (10,-0.15) {Walk us through your proposal\\[0.5mm]Then one follow-up on a choice, and one on motivation};
-  \node[dsc, text width=2.3cm] at (20.5,-0.15) {Talk about each other's proposals};
-  \node[dsc, text width=1.0cm] at (24.1,-0.15) {You\\leave};
+\vfill
+\begin{tikzpicture}[st/.style={card, fill=indiv!15, text width=3.9cm, minimum height=1.9cm, font=\large, align=center}]
+  \node[st] (a) at (0,0)    {\textbf{Walk us through your proposal}};
+  \node[st] (b) at (4.75,0) {\textbf{Questions on your choices}\\[0.5mm]{\normalsize and on why it matters to you}};
+  \node[st] (c) at (9.5,0)  {\textbf{A short conversation with your group}\\[0.5mm]{\normalsize about each other's proposals}};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
 \end{tikzpicture}
-\par\bigskip
+\vfill
 \begin{tikzpicture}
   \node[card, fill=gray!8, text width=13.6cm, align=left, font=\large, inner sep=6pt]
     {\begin{tabular}{@{}>{\raggedright}p{6.3cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
-     Groups of 4 (some of 3), from your debate teams & No devices, no AI \\[1mm]
-     A one-page summary is allowed & No pitches in the room: we watch your video beforehand
+     In small groups, in W12--13 & No devices, no AI \\[1mm]
+     A one-page summary is allowed & We'll have read your proposal and come with questions
      \end{tabular}};
 \end{tikzpicture}
-\note{Part A. About four minutes. One 25-minute slot per group (W11-13 plan, ``Run of a 25-Minute Slot''): set-up 0--2 (names, order, ground rules); individual walk-throughs 2--18, about 4 minutes each: walk us through your proposal, then one follow-up on a choice (why this question, why this method) and one motivation question; the cluster round 18--23, an open conversation in which each of you says what you find interesting, or unconvincing, in another's proposal and why, and the others respond (Dim 3, friction, in practice); 23--25 you leave and I mark while it's fresh. Groups come from the debate teams, so you are examined alongside peers in the same or a neighbouring area. No devices or AI; a one-page proposal summary is allowed. No pitches in the room: the video pitches are watched beforehand. You attend only your own slot; arrive five minutes early. The TA keeps time and takes notes but doesn't grade.}
+\vfill
+{\normalsize\color{DarkGray} Groups, slots and dates are announced later\par}
+\note{Part A. About three minutes. What happens, at a general level: each of you walks us through your proposal; then questions on the choices you made (why this question, why this method) and on why it matters to you; then a short, open conversation with your group in which you say what you find interesting, or unconvincing, in each other's proposals and respond (Dim 3, friction, in practice). No devices or AI; a one-page summary of your proposal is allowed. There is no video pitch: we will have read your proposal and come with questions about it. Groups, slots and dates are announced later; don't give group sizes or timings from this slide.}
 \end{frame}
+
 
 % ---- 7. How it's graded (three criteria, weights and descriptors condensed from the W11-13 plan's
 % oral-exam rubric; its middle column is "Adequate") ----
@@ -241,25 +231,25 @@ Conversation With Peers & 20\% & Says what you like or doubt in others' proposal
 \note{Part A. About three minutes. The oral-exam rubric (25\% of the course grade), condensed from the W11-13 plan; the full descriptors go in the one-page student brief. Understanding and buy-in, 50\%: strong means explaining the proposal in your own words without notes (what it asks, how the methods work, why each choice was made, where it's weakest) and standing behind the choices, even where AI helped draft them. Motivation, 30\%: why the question resonates with you, linked to what you're curious about and the focus of your degree. Conversation with peers, 20\%: engaging naturally with the others' proposals. Nothing here rewards a polished speech: it rewards knowing your own work.}
 \end{frame}
 
-% ---- 8. How to prepare (the plan's list; the three questions boxed) ----
+% ---- 8. How to prepare (the plan's list; the core questions boxed, with the loop question, 18 Dec) ----
 \begin{frame}
 \frametitle{How to Prepare}
 \begin{columns}[t]
-\begin{column}{0.44\textwidth}
-\begin{itemize}\large\setstretch{1.15}
+\begin{column}{0.4\textwidth}
+\begin{itemize}\large\setstretch{1.1}
 \item Know your proposal well enough to explain it without notes
 \item Know its weakest part, and what you'd do about it
 \item Have one sentence on why the question matters to you
-\item Practise with your trio
+\item Practise with your trio: ask each other these questions
 \end{itemize}
 \end{column}
-\begin{column}{0.53\textwidth}
+\begin{column}{0.57\textwidth}
 {\large\textbf{Be ready for:}\par}
 \smallskip
-\begin{tikzpicture}[q/.style={card, fill=gray!8, text width=7.0cm, align=left, font=\large, inner sep=5pt, anchor=north}]
-  \node[q] at (0,0)     {``Why this method over the obvious alternative?''};
-  \node[q] at (0,-1.35) {``Which parts did AI help with, and what did you change?''};
-  \node[q] at (0,-2.7)  {``Could you actually carry this out, and what would you cut first?''};
+\begin{tikzpicture}[q/.style={card, fill=gray!8, text width=7.0cm, align=flush left, font=\normalsize, inner sep=4pt, anchor=north}]
+  \node[q] (q1) at (0,0) {``Why this method over the obvious alternative?''};
+  \node[q, draw=partC, fill=partC!6, line width=0.9pt] (q2) at ([yshift=-2mm]q1.south) {``What did you have before you used AI, and what did it add? Show us a path it suggested that you didn't take, and why.''};
+  \node[q] (q3) at ([yshift=-2mm]q2.south) {``Could you actually carry this out, and what would you cut first?''};
 \end{tikzpicture}
 \end{column}
 \end{columns}
@@ -267,8 +257,9 @@ Conversation With Peers & 20\% & Says what you like or doubt in others' proposal
 \centering
 {\large\al{A mock exam is in the W11 recording.}\par}
 \vfill
-\note{Part A, closing. About four minutes. Know the proposal well enough to explain it without notes; know its weakest part and what you'd do about it; have one sentence on why the question matters to you; practise with your trio (ask each other the three questions). The third question is today's scoping section: Part B prepares you for it. The question bank also includes at least one six-dimensions question per student (for example, where in your project is a person essential, and why?). The W11 recording includes a short mock exam with the TA, showing a weak and a strong answer.}
+\note{Part A, closing. About five minutes. Know the proposal well enough to explain it without notes; know its weakest part and what you'd do about it; have one sentence on why the question matters to you; practise with your trio, asking each other the three questions. The middle one is the loop question, a core question for everyone (added 18 December): what did you have before you used AI, and what did it add? Show us a path it suggested that you didn't take, and why. It tests Ground and Curate: your starting point, and what you chose not to do. Your curation statement is the place to rehearse it. The third question is today's scoping section: Part B prepares you for it. The question bank also includes at least one six-dimensions question per student (for example, where in your project is a person essential, and why?). The W11 recording includes a short mock exam showing a weak and a strong answer.}
 \end{frame}
+
 
 % =========================================================== Part B
 % About 40 min of input, then the Economist reading and its discussion (~10 min). Time budget from
@@ -277,8 +268,8 @@ Conversation With Peers & 20\% & Says what you like or doubt in others' proposal
 % W9 scoped the study; W10 tests whether it can be done, and whether it should be.
 
 % ---- 9. Divider B ----
-\partslide[][Last week you scoped your study. This week: can you actually carry it out, and should you?]{B}{Design, Scope and Ethics}{40 min}
-\note{Part B, 9:15--9:55, then the reading and its discussion to 10:05. Read the bridge line. Combining methods (about 5 minutes), how many is enough (4), the scoping section (12: the centre of Part B, four frames including the pair check), justifying the design (4), research ethics (15, with the Milgram video as a clip). If Part B runs long, play only a short clip and shorten the synthetic-participants frame.}
+\partslide[][Last week you scoped your study. This week: can you carry it out, is the evidence good enough, what only you add, and should you?]{B}{Design, Scope and Ethics}{40 min}
+\note{Part B, 9:15--9:55, then the reading and its discussion to 10:05. Read the bridge line. Combining methods (about 5 minutes), how many is enough (4), the scoping section (12: the centre of Part B, four frames including the pair check), good enough evidence (2, new), justifying the design (4), what only you add (2, new; closes the design section), research ethics (15, with the Milgram video as a clip). If Part B runs long, play only a short clip and shorten the synthetic-participants frame.}
 
 % ---- 10. Combining methods (three mixed-methods designs as small TikZ flows; triangulation;
 % two generic heat-thread examples; built here, not the legacy triangulation slide) ----
@@ -422,33 +413,101 @@ Then name one thing you would cut or simplify.\par}
   \node[draw=DarkGray, dashed, line width=0.8pt, rounded corners=2pt, fill=gray!8, text width=13.6cm,
         align=left, inner sep=7pt, font=\large]
     {Bring your parked feasibility questions from W9's parking box.\\[1mm]
-     Your answer goes straight into Proposal Step 5.};
+     Your answer goes straight into your proposal's feasibility check.};
 \end{tikzpicture}
 \vfill
-\note{Part B. About three minutes, in pairs (as W9's pair check): each student names the riskiest part of their own plan (time, access, skills or resources) and one thing they would cut or simplify. This picks up the parking box from W9, where feasibility questions were written down for today. The answer feeds the feasibility check and timeline in Proposal Step 5, and the third oral-exam question (``could you actually carry this out, and what would you cut first?'').}
+\note{Part B. About three minutes, in pairs (as W9's pair check): each student names the riskiest part of their own plan (time, access, skills or resources) and one thing they would cut or simplify. This picks up the parking box from W9, where feasibility questions were written down for today. The answer feeds the feasibility check and timeline in the proposal, and the third oral-exam question (``could you actually carry this out, and what would you cut first?'').}
 \end{frame}
 
-% ---- 16. Justifying the design (the rubric's justification criterion, now with doability; weak and
-% strong examples written here on the heat thread, clearly illustrative) ----
+% ---- 15a. Good enough evidence (new 18 Dec; qualitative chart, no numbers; heat-thread examples
+% are illustrative; callback to W1's two purposes of evidence) ----
+\begin{frame}
+\frametitle{Good Enough Evidence}
+\lead{How strong the evidence must be depends on what rides on it}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, ex/.style={circle, inner sep=2.2pt},
+                    exl/.style={font=\small, align=left, text width=2.9cm, anchor=west}]
+  \fill[indiv!10] (0,0.2) -- (6.6,4.0) -- (6.6,4.6) -- (0,0.9) -- cycle;
+  \draw[->, DarkGray, line width=0.9pt] (0,0) -- (6.8,0);
+  \draw[->, DarkGray, line width=0.9pt] (0,0) -- (0,4.8);
+  \node[anchor=north, font=\small] at (3.4,-0.05) {Stakes of the decision: low \textrightarrow\ high};
+  \node[anchor=south, rotate=90, font=\small] at (-0.05,2.4) {Strength of evidence: light \textrightarrow\ strong};
+  \node[font=\footnotesize\itshape, text=indiv, rotate=30] at (6.0,4.0) {good enough};
+  \node[ex, fill=gray] (a) at (0.9,0.85) {};
+  \node[exl, anchor=south west, text width=2.3cm] at (0.6,1.05) {A rest-break poster for one site};
+  \node[ex, fill=partD] (b) at (3.0,2.05) {};
+  \node[exl] at (3.2,1.55) {\textbf{Decision-grade:} a partner's break policy at two sites};
+  \node[ex, fill=indiv] (c) at (5.2,3.3) {};
+  \node[exl, anchor=east, align=right] at (5.0,3.95) {\textbf{Knowledge-grade:} a claim others will build on};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{itemize}\normalsize\setstretch{1.1}
+\item \textbf{W1:} evidence informs a decision, or adds to what we know
+\item \textcolor{partD}{\textbf{Professional Track:}} good enough to act on, for this partner, now
+\item \textcolor{indiv}{\textbf{Research Track:}} good enough for others to rely on and build on
+\item Stronger than the decision needs costs time you don't have
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\heatsrc
+\note{Part B. About two minutes (new, 18 December). A qualitative picture, not a scale: no numbers on either axis. The higher the stakes of the decision, the stronger the evidence it needs; the shaded band is ``good enough''. Callback to W1's two purposes of evidence: informing a decision, and adding to what we know. The Professional Track capstone aims for decision-grade evidence: good enough for this partner to act on, now. The Research Track thesis aims for knowledge-grade evidence: good enough for others to rely on and build on. The three examples are illustrative, on the heat thread. Evidence much stronger than the decision needs costs time you don't have, which links back to scoping. This sets up the fourth column on the next frame: why this evidence is good enough for this decision.}
+\end{frame}
+
+% ---- 16. Justifying the design (the rubric's justification criterion, now with doability and, from
+% 18 Dec, why the evidence is good enough; weak and strong examples written here on the heat thread,
+% clearly illustrative) ----
 \begin{frame}
 \frametitle{Justifying the Design}
-\lead{The rubric's justification criterion asks three things}
+\lead{Justify it on four counts, including why this evidence is good enough for this decision}
 \centering
 \vfill
-{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}\normalsize
-\begin{tabular}{@{}>{\raggedright}p{2.1cm}>{\raggedright}p{4.6cm}>{\raggedright}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{@{}>{\raggedright}p{1.7cm}>{\raggedright}p{3.4cm}>{\raggedright}p{2.2cm}>{\raggedright}p{2.9cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
 \toprule
- & \textbf{Why Beat the Alternative?} & \textbf{What Can't It Show?} & \textbf{Why Is It Doable?} \\
+ & \textbf{Why Beat the Alternative?} & \textbf{What Can't It Show?} & \textbf{Why Is It Doable?} & \textbf{Why Is It Good Enough?} \\
 \midrule
-\textbf{Weak}\\{\small\color{DarkGray}(illustrative)} & ``Rich, in-depth data; the best way'': no alternative named & Not stated & Not stated \\
+\textbf{Weak}\\{\scriptsize\color{DarkGray}(illustrative)} & ``Rich, in-depth data; the best way'': no alternative named & Not stated & Not stated & Not stated \\
 \addlinespace
-\textbf{\color{indiv}Strong}\\{\small\color{DarkGray}(illustrative)} & Interviews show how outdoor workers decide when to rest, which a symptom survey can't & How common this is & Two sites, with the IRB wait in the timeline, fit a term \\
+\textbf{\color{indiv}Strong}\\{\scriptsize\color{DarkGray}(illustrative)} & Interviews show how outdoor workers decide when to rest, which a symptom survey can't & How common this is & Two sites, with the IRB wait in the timeline, fit a term & Enough for two site managers to change their break routine; not a city-wide estimate \\
 \bottomrule
 \end{tabular}\par}
 \vfill
 \heatsrc
-\note{Part B. About four minutes. The proposal rubric's justification criterion (15\% of the proposal mark): why these methods answer this question better than the obvious alternative, and what they can't show; this week adds why the plan is doable in the time and with the access you have. Both examples are written for this slide on the heat thread; neither is a real student's. The weak one asserts (``the best way'') without an alternative, a limit or a plan. The strong one names the alternative (a symptom survey) and why it falls short, states the limit (it can't show how common this is), and shows the plan fits a term. TODO: the W11-13 rubric's justification descriptor does not yet mention doability; align it before release.}
+\note{Part B. About four minutes. The proposal rubric's justification criterion (15\% of the proposal mark): why these methods answer this question better than the obvious alternative, and what they can't show; this week adds why the plan is doable in the time and with the access you have, and (18 December) why this evidence is good enough for this decision, from the previous frame. Both examples are written for this slide on the heat thread; neither is a real student's. The weak one asserts (``the best way'') without an alternative, a limit, a plan or a sense of what the evidence is for. The strong one names the alternative (a symptom survey) and why it falls short, states the limit (it can't show how common this is), shows the plan fits a term, and says what the evidence is good enough for. TODO: the W11-13 rubric's justification descriptor does not yet mention doability or good-enough evidence; align it before release.}
 \end{frame}
+
+% ---- 16a. What only you add (new 18 Dec; closes the design section before ethics; Curate inset;
+% bridge to the oral-exam loop question) ----
+\begin{frame}
+\frametitle{What Only You Add}
+\lead{AI can lay out many designs. Choosing one is yours.}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{tikzpicture}[c/.style={card, fill=gray!8, text width=7.0cm, align=left, font=\normalsize, inner sep=4pt, anchor=north}]
+  \node[c] at (0,0)     {\textbf{\color{indiv}Taste:} which question is worth a term, and which version of it interests you};
+  \node[c] at (0,-1.25) {\textbf{\color{indiv}Logistics:} your weeks, your skills, the approvals you'd need};
+  \node[c] at (0,-2.5)  {\textbf{\color{indiv}People and context:} who you can actually reach, and what matters to them};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.42\textwidth}
+\centering
+\loopdiagram*[curate]
+\end{column}
+\end{columns}
+\vfill
+\centering
+\begin{tikzpicture}
+  \node[draw=partC, line width=0.9pt, rounded corners=2pt, fill=partC!6, text width=13.6cm, align=left, inner sep=6pt, font=\normalsize]
+    {\textbf{In the oral exam:} ``What did you have before you used AI, and what did it add? Show us a path it suggested that you didn't take, and why.''};
+\end{tikzpicture}
+\vfill
+\note{Part B. About two minutes (new, 18 December); closes the design section before ethics. AI will happily generate three or four plausible designs; what it can't supply is taste (which question is worth a term, and which version of it interests you), logistics (your weeks, your skills, the approvals you'd need) and people and context (who you can actually reach, and what matters to them). That is the Curate step in the loop. Bridge: this is exactly what the oral-exam loop question asks; the path you didn't take, and why, comes from here. Your curation statement records it.}
+\end{frame}
+
 
 % ---- 17. Research ethics: the principles (five cards) ----
 \begin{frame}
@@ -564,7 +623,7 @@ A volunteer judged the length of lines in a group whose other members, secretly 
 \begin{frame}
 \frametitle{Discussion: Don't Let AI Kill the Author}
 \vfill
-{\Large\setstretch{1.1} Whose name should be on AI-assisted work, and what does your AI-use statement need to say?\enspace\dimicon{4}\par}
+{\Large\setstretch{1.1} Whose name should be on AI-assisted work, and what does your curation statement need to say?\enspace\dimicon{4}\par}
 \bigskip
 Follow-up:
 \begin{itemize}\large
@@ -572,7 +631,7 @@ Follow-up:
 \end{itemize}
 \vfill
 {\small Draws on: The Economist, ``Don't let AI kill the author'' (2026), and your prepared comments\sref{Economist2026Author}\par}
-\note{Part B, the discussion, about 10 minutes, to 10:05. Students bring one or two written comments or questions on the leader. Dim 4 (accountability: whose name is on the work). Further follow-ups if needed: is using AI for feedback different from using it to draft? If AI writes the first draft and you rewrite every sentence, who is the author? The discussion leads into the AI-use statement in the workshop.}
+\note{Part B, the discussion, about 10 minutes, to 10:05. Students bring one or two written comments or questions on the leader. Dim 4 (accountability: whose name is on the work). Further follow-ups if needed: is using AI for feedback different from using it to draft? If AI writes the first draft and you rewrite every sentence, who is the author? The discussion leads into the curation statement in the workshop.}
 \end{frame}
 
 % ---- 23. Break ----
@@ -584,8 +643,8 @@ Follow-up:
 % rhythm is fixed. No minute-by-minute slide beyond the round strips.
 
 % ---- 24. Divider: Research Plan Workshop 2 ----
-\workshopslide{Research Plan Workshop 2}{75 min}{Two rounds, each solo, then trios, then the class. You leave with a draft of Proposal Step 5.}
-\note{Workshop, 10:15--11:30. Briefing (10 min: peer review and the AI-use statement), round 1 on design and feasibility (30), round 2 on ethics and the AI-use statement (30), close (5). Each round: solo 10, trios 12, class 8; no one works alone for more than 10 minutes. The instructor and the TA circulate throughout, joining trios. This is the last in-person chance before the W11 deadline.}
+\workshopslide{Research Plan Workshop 2}{75 min}{Two rounds, each solo, then trios, then the class. You leave with your peer-review notes (Proposal Step 5) and a revised draft.}
+\note{Workshop, 10:15--11:30. Briefing (10 min: peer review and the curation statement), round 1 on design and feasibility (30), round 2 on ethics and the curation statement (30), close (5). Each round: solo 10, trios 12, class 8; no one works alone for more than 10 minutes. The instructor and the TA circulate throughout, joining trios. Within each round, how students work is their call (ways to work are suggestions only). This is the last in-person chance before the proposal deadline at the end of this week; the peer-review notes they give today are Proposal Step 5, submitted at the end of class.}
 
 % ---- 25. How to give peer review (the briefing, 1 of 2) ----
 \begin{frame}
@@ -608,33 +667,34 @@ Follow-up:
 \note{Workshop briefing, 10:15--10:25 (about 5 of the 10 minutes). Useful peer review against the proposal rubric: two strengths (what works, and why), two fixes (what to change, and how), and one feasibility check (could the writer do this in the time, and with the access and skills they have?). Be specific: point to a sentence. Suggested for next time, and for anyone who did it: swap full drafts the evening before. TODO: the one-page peer-review sheet built on the rubric, with the feasibility check (W10 plan, open items).}
 \end{frame}
 
-% ---- 26. The AI-use statement (the briefing, 2 of 2; CIS convention paraphrased; Nature as a model;
-% a skeleton with three labelled blanks, no sample statement) ----
+% ---- 26. The curation statement (the briefing, 2 of 2; renamed from the AI-use statement, 18 Dec;
+% CIS convention paraphrased; Nature as a model; a skeleton organised by the loop, no sample statement) ----
 \begin{frame}
-\frametitle{The AI-Use Statement}
+\frametitle{The Curation Statement}
 \lead{Required, not scored: ownership is tested in the oral exam}
 \begin{columns}[T]
-\begin{column}{0.42\textwidth}
+\begin{column}{0.4\textwidth}
 \begin{itemize}\large\setstretch{1.1}
+\item \textbf{About 150 words}, outside the word limit, in the order of the loop
 \item \textbf{CIS footnote:} any AI text, with the tool and the prompt
-\item \textbf{Plus about 150 words}, outside the word limit
 \item \textbf{A model:} \emph{Nature}'s rules: AI is never an author; say how you used it
 \end{itemize}
 \end{column}
-\begin{column}{0.55\textwidth}
-\begin{tikzpicture}[lbl/.style={anchor=west, font=\large\bfseries},
+\begin{column}{0.57\textwidth}
+\begin{tikzpicture}[lbl/.style={anchor=west, font=\normalsize\bfseries},
                     blank/.style={draw=DarkGray, dashed, line width=0.7pt, rounded corners=2pt, fill=gray!6,
-                                  minimum width=7.6cm, minimum height=0.8cm, anchor=north west}]
-  \foreach \j/\l in {0/{1\enspace What AI was used for}, 1/{2\enspace What you changed or rejected}, 2/{3\enspace What you checked, and against what}}{
-    \node[lbl] at (0,-\j*1.45) {\l};
-    \node[blank] at (0,-\j*1.45-0.3) {};
+                                  minimum width=7.8cm, minimum height=0.45cm, anchor=north west}]
+  \foreach \j/\l in {0/{1\enspace Your starting point, before AI}, 1/{2\enspace What AI generated}, 2/{3\enspace What you interrogated and verified}, 3/{4\enspace What you scoped out, and why}, 4/{5\enspace What you added}}{
+    \node[lbl] at (0,-\j*1.05) {\l};
+    \node[blank] at (0,-\j*1.05-0.27) {};
   }
 \end{tikzpicture}
 \end{column}
 \end{columns}
 \cissrc\sref{Nature2023}
-\note{Workshop briefing, about 5 minutes. The CIS convention: any AI-generated text is acknowledged in a footnote giving the tool and the prompt. Then a short statement of about 150 words, not counted in the word limit: what AI was used for (search, summarising, drafting, editing, coding), what you changed or rejected, and what you checked against sources; then, using the six dimensions, where the project itself will and won't use AI, and why. The \emph{Nature} editorial (2023) as a model: no AI tool is accepted as a credited author, because authorship carries accountability, and researchers document their use of it. The skeleton on the right is a structure, not a sample: there is deliberately no model student statement. Round 2 drafts it.}
+\note{Workshop briefing, about 5 minutes. Renamed on 18 December: the AI-use statement is now the curation statement, organised by the You \textrightarrow\ AI \textrightarrow\ You loop. About 150 words, not counted in the word limit: your starting point before AI (Ground); what AI generated; what you interrogated and verified, and against what; what you scoped out, and why (the paths you didn't take); and what you added (taste, logistics, people and context). Then, using the six dimensions, where the project itself will and won't use AI, and why. The CIS convention still applies: any AI-generated text is acknowledged in a footnote giving the tool and the prompt. The \emph{Nature} editorial (2023) as a model: no AI tool is accepted as a credited author, because authorship carries accountability, and researchers document their use of it. The skeleton is a structure, not a sample: there is deliberately no model student statement. It rehearses the oral-exam loop question. Round 2 drafts it.}
 \end{frame}
+
 
 % ---- 27. Round 1: design and feasibility ----
 \begin{frame}
@@ -645,53 +705,68 @@ Follow-up:
 {About 4 minutes each:\\[1.5mm]\textbf{Give the feedback; the writer names what they'd cut first}}%
 {Two or three of you share your plan's biggest risk and what you'd cut\\[1.5mm]The room suggests one alternative each time}
 \vfill
+{\small\color{DarkGray}\textbf{Ways to work:} within each round, how you work is your call, with AI or without. One way in: note your own answer to the feedback before you ask AI to stress-test the revision.\par}
 \note{Round 1, 10:25--10:55. Solo 10 minutes: read one trio partner's methods and feasibility check against the rubric; write two strengths, two fixes and one feasibility question (could this be done in the time, and with the access and skills, the writer has?). Trios 12 minutes, about 4 per draft: give the feedback; the writer names what they would cut first. Class 8 minutes: two or three volunteers share their plan's biggest risk and what they'd cut; the room suggests one alternative each time.}
 \end{frame}
 
-% ---- 28. Round 2: ethics and the AI-use statement ----
+% ---- 28. Round 2: ethics and the curation statement (renamed 18 Dec; optional Year 2 IM-abstract swap
+% in the trio step, from the W10 plan) ----
 \begin{frame}
-\frametitle{Round 2: Ethics and the AI-Use Statement}
+\frametitle{Round 2: Ethics and the Curation Statement}
 \centering
 \vfill
-\roundstrip{Revise your design and feasibility check\\[1.5mm]Draft your ethics plan and AI-use statement}%
-{Swap the ethics plan and AI-use statement:\\[1.5mm]\textbf{Would this pass review?}\\[1mm]\textbf{Would you defend this use of AI in the oral exam?}}%
-{One or two ethics or AI-use dilemmas, worked through together}
+\roundstrip{Revise your design and feasibility check\\[1.5mm]Draft your ethics plan and curation statement}%
+{Swap the ethics plan and curation statement:\\[1.5mm]\textbf{Would this pass review?}\\[1mm]\textbf{Would you defend this use of AI in the oral exam?}}%
+{One or two ethics or AI dilemmas, worked through together}
 \vfill
-\note{Round 2, 10:55--11:25. Solo 10 minutes: revise the design and feasibility check from round 1's feedback; draft the ethics plan (consent, harm, privacy, any vulnerable group, whether IRB approval is needed) and the AI-use statement. Trios 12 minutes: swap the ethics plan and AI-use statement and ask two questions: would this pass review, and would you defend this use of AI in the oral exam? Class 8 minutes: one or two ethics or AI-use dilemmas from the trios, worked through together.}
+{\small\color{DarkGray}\setstretch{1.05}\raggedright\textbf{Year 2s, optional:} in the trio step, swap your IM abstracts instead: which disciplines, what skills, and how do the parts connect? Year 3s make good reviewers.\par}
+\note{Round 2, 10:55--11:25. Solo 10 minutes: revise the design and feasibility check from round 1's feedback; draft the ethics plan (consent, harm, privacy, any vulnerable group, whether IRB approval is needed) and the curation statement (starting point, what AI generated, what you interrogated and verified, what you scoped out, what you added). Trios 12 minutes: swap the ethics plan and curation statement and ask two questions: would this pass review, and would you defend this use of AI in the oral exam? Optional for Year 2s (W10 plan): swap your 200--300-word IM abstracts in the trio step instead and review them against the committee's three questions (which disciplines, what skills, how the parts connect); Year 3s act as reviewers. Class 8 minutes: one or two ethics or AI dilemmas from the trios, worked through together.}
 \end{frame}
 
-% ---- 29. What Proposal Step 5 needs (checklist; the close) ----
+
+% ---- 29. Proposal Step 5 and the final proposal (18 Dec: Step 5 is the peer-review notes, submitted at
+% the end of class; the proposal is due at the end of W10; checklist; the close) ----
 \begin{frame}
-\frametitle{What Proposal Step 5 Needs}
-\lead{Due before next week's class}
-\vfill
-\begin{itemize}\Large\setstretch{1.2}
+\frametitle{Proposal Step 5 and the Final Proposal}
+\lead{Step 5: the peer-review notes you gave today, submitted at the end of class}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+{\large\textbf{The proposal}, due at the end of this week (\textTBA{Proposal due date}), now has:\par}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{itemize}\large\setstretch{1.1}
 \item[$\square$] Your methods design, with its justification
-\item[$\square$] A short feasibility check and timeline: what could stop this, and what you'd cut
+\item[$\square$] A feasibility check and timeline
 \item[$\square$] Your ethics plan
-\item[$\square$] A draft AI-use statement
-\item[$\square$] The peer-review notes you gave
+\item[$\square$] Your curation statement
 \end{itemize}
+\end{column}
+\end{columns}
 \vfill
-\note{Workshop close, 11:25--11:30. Proposal Step 5: the methods design with its justification; a short feasibility check and timeline (what could stop this, and what you would cut); the ethics plan; a draft AI-use statement; the peer-review notes you gave a trio partner. Due before next week's class. W11 logistics follow on the next frame; remind students to check their oral-exam group and slot. TODO: the Proposal Step 5 template on eLearn.}
+\submissionfooter
+\note{Workshop close, 11:25--11:30. Proposal Step 5 is now the peer-review notes from today's workshop (two strengths, two fixes and a feasibility check for each trio partner), submitted at the end of class, ending with the four-line footer. The full proposal is due at the end of this week (TODO: the date on eLearn): the methods design with its justification (including why the evidence is good enough for the decision); a feasibility check and timeline (what could stop this, and what you would cut); the ethics plan; and the curation statement. There is no video pitch and no Proposal Step 6. TODO: the proposal template on eLearn.}
 \end{frame}
+
 
 % =========================================================== Close
 
-% ---- 30. Before next week ----
+% ---- 30. Before next week (18 Dec: proposal due end of W10; W11 nothing due; no video pitch) ----
 \begin{frame}
 \frametitle{Before Next Week}
 \vfill
 {\setbeamerfont{itemize/enumerate body}{size=\Large}%
-\begin{itemize}\Large\setstretch{1.3}\setlength{\itemsep}{5mm}
-\item Proposal Step 5 is due before next week's class
-\item W11: submit the proposal and the video pitch (\textTBA{eLearn deadline})
-\item Check your oral-exam group and slot
-\item Watch the W11 recording: it includes a mock exam
+\begin{itemize}\Large\setstretch{1.25}\setlength{\itemsep}{4mm}
+\item Proposal Step 5: hand in your peer-review notes at the end of class
+\item Submit the proposal by the end of this week, with its curation statement (\textTBA{Proposal due date})
+\item W11: a light recorded lecture, with a mock exam; nothing due
+\item Oral exams in W12--13: groups and slots announced later
 \end{itemize}}
 \vfill
-\note{By 11:30. W11 has no class meeting: a recorded lecture, released at the start of the week. The proposal and the two-minute video pitch (Proposal Step 6) are both due in W11; the deadline is on eLearn (TODO: fill in once decided). Exam groups and slots were published today. The W11 recording ends with a mock oral exam. No reading for W11.}
+{\large\footerreminder.\par}
+\vfill
+\note{By 11:30. Proposal Step 5 (the peer-review notes) is handed in at the end of class with the four-line footer. The proposal is due at the end of this week, with its curation statement; the deadline is on eLearn (TODO: fill in once decided). There is no video pitch. W11 has no class meeting and nothing due: a light recorded lecture, released at the start of the week, which includes a short mock oral exam. The oral exams are in W12--13, in small groups, with no devices or AI; groups, slots and dates are announced later. No reading for W11.}
 \end{frame}
+
 
 % ---- 31. Sources ----
 \begin{frame}

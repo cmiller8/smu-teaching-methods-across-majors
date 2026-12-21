@@ -18,10 +18,10 @@ Run sheet: A 9:00–9:20 (about 24 min of material; trim if needed, and Part B's
 7. Key Terms: STAR, Proof Clause, Elevator Pitch (4 min; positioning, evidence, STAR story, proof clause, elevator pitch with its three tiers)
 8. Where You'll Use It (2 min)
 9. Your Map and Your Research Proposal (2 min; the W5 three-card layout, plus "the proposal you're developing becomes evidence for your position")
-10. Alex Tan: From Map to Pitch (3 min; three-tier pitch, weak and stronger STAR lines, from the IM Build advisor report only)
-11. Coming in Years 3–4: IM Build (2 min; prototype; five equal-height TikZ boxes, one detail line under the flow, three bullets; the report thumbnail moved to Extras)
+10. Alex Tan: From Map to Pitch (3 min; three-tier pitch, weak and stronger STAR lines, from the IM Build advisor report only; 18 December: a last line, "Year 2s: your pitch and competency statement are the backbone of your BIS Symposium poster. Year 1s: a preview."; the STAR cards are now `\small`)
+11. Coming in Years 3–4: IM Build (2 min; prototype; five equal-height TikZ boxes, one detail line under the flow, four bullets, the last added 18 December: "Year 2s, now: your competency statement answers the committee's 'what skills will graduates have?'"; the report thumbnail moved to Extras)
 12. The Debate: How It's Graded (3 min; 12 / 12 / 6 table, rubric 40 / 25 / 25 / 10)
-13. The Debate: Preparing the Back-and-Forth (3 min; five roles, today's Part D)
+13. The Debate: Preparing the Back-and-Forth (3 min; five roles, today's Part D; the note no longer gives team sizes)
 
 ## Part B: Rigour and Trust, Worked Through Heat Stress (40 min)
 
@@ -37,7 +37,8 @@ Run sheet: A 9:00–9:20 (about 24 min of material; trim if needed, and Part B's
 23. Member Checking, Reflexivity and Thick Description (3 min; plus the audit trail)
 24. When AI Invents the Evidence (2 min; illustrative box)
 25. Fraudulent Scientific Papers Are Booming (4 min; `Economist2025Fraud`; the "Paper trail" chart)
-26. Discussion: The Economist Piece (8 min; closes Part B)
+26. Discussion: The Economist Piece (8 min)
+26a. What AI Will Generate Here, and Your Calls (18 December; closes Part B, about 2 min): left, what a model gives you on demand (a fluent causal story, an explanation for almost any correlation, plausible citations and numbers); right, the checks you own (confounders and reverse causation, Dim 3; do the sources exist, Dim 5; were the choices fixed in advance; would the people studied recognise the account, Dim 6). Alert: "A good story is not evidence. You decide whether it deserves trust."
 
 ## Break (10 min)
 
@@ -80,16 +81,17 @@ Plan minutes add to about 52 for C2–C27; if it runs over, drop C18 (marked opt
 Every step is a suggestion teams pick from. No minute-by-minute timing.
 
 55. Divider D ("Group studio with your debate team"; lead line "Suggested ways to use today's studio. Pick what helps your team most.")
+55a. Today's Studio (`\studioplan[interrogate]`, 18 December): objectives: both cases built, including the strongest version of the other side; speaking roles assigned and an opening tried out. Optional ways to work: write your own strongest points first, then use AI to generate the other side's best arguments and interrogate them.
 56. Evidence Review
 57. The Six Dimensions as Your Argument Map (TikZ: six scales, Proposition and Opposition ends; moved from Part C; dimension labels sit clear above each scale line and its end markers)
 58. Map Your Evidence
-59. Speaking Roles (4 v 4 and 3 v 3; verifier only for an odd-sized team)
-60. Rehearse Your Opening
-61. Team Log 3 (suggested prompts; due before next week's class; body enlarged to fill the slide)
+59. Speaking Roles (generalised 18 December: the four roles per side; "In a smaller team, one speaker may carry two roles. The debate brief on eLearn has the details." Team sizes and the verifier rule removed; the earlier version is kept privately in `background-work/retired/`)
+60. Rehearse Your Opening (the opening time now points to the debate brief)
+61. Team Log 3 (suggested prompt: what I did and what I checked; due before next week's class; then the submission footer box, which replaces the old "what AI did" prompt)
 
 ## Close
 
-62. Before the Debate (evidence pack due before W7; Team Log 3 due before next week's class; the debate is next week; bullets enlarged and spread to fill the slide)
+62. Before the Debate (evidence pack due before W7; Team Log 3 due before next week's class, with the four-line footer (required); the debate is next week; bullets enlarged and spread to fill the slide)
 63. Sources (two columns, \tiny; smallest text 6pt, checked)
 64. Questions
 

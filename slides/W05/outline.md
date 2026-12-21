@@ -20,10 +20,11 @@ Run sheet: A 9:00–9:20; B 9:20–10:00 (after polish round 1, Part A takes abo
 9. Planning Backwards From a Direction (~3 min; three-step TikZ loop)
 10. Alex Tan's Plan: From Map to Moves (~3 min; table from the IM Build advisor report: anchor, primary and secondary accelerator × courses, internship, capstone deliverable; internship and capstone shown as planned)
 11. Alex's Gaps and Next Moves (~2 min; thinnest areas, two of his advisor questions, question to the room)
-12. Your Map and Your Research Proposal (~3 min; anchor, accelerators, gap; Alex's example; prompt for Proposal Steps 4–6)
+12. Your Map and Your Research Proposal (~3 min; anchor, accelerators, gap; Alex's example; prompt for Proposal Steps 4–5)
+12a. Your IM Proposal and the BIS Symposium (added 18 December; Year 2s, a preview for Year 1s): the IM form's fields (title up to 70 characters; 200–300-word abstract; track; capstone or thesis topic up to 300 characters; electives construct of at least 10 CUs Research / 11 Professional); the committee's three questions (which disciplines; what skills a graduate will have: the competency statement; how the parts connect); the dates as `\textTBA{Date}` (IM draft to the advisor, Symposium poster, IM form); alert "Your INTS101 proposal answers all three. Reuse it." Note: Alex Tan's IM title and abstract still to draft (`\textTBA` in the note).
 13. The Debate: Motion and Sides (~2 min; poll question card, Proposition vs Opposition, random draw, pre/post poll)
-14. The Debate: Format and Timing (~2 min; 4 v 4 timeline, 22 min; 3 v 3 underneath, 17 min)
-15. The Debate: Speaking Roles and the Road to W7 (~2 min; four roles; W5, W6, W7)
+14. The Debate: Format (~2 min; generalised 18 December: the run of a debate, poll → openings → evidence → rebuttals → audience questions → closings → poll and swing, with no minutes or team sizes; "Timings and team details are in the debate brief on eLearn". The earlier version is kept privately in `background-work/retired/`.)
+15. The Debate: Speaking Roles and the Road to W7 (~2 min; four roles; W5, W6, W7; the note no longer gives team sizes)
 
 ## Part B: Qualitative Evidence: Living and Working in Singapore's Heat (40 min)
 
@@ -72,15 +73,16 @@ Run sheet: A 9:00–9:20; B 9:20–10:00 (after polish round 1, Part A takes abo
 Everything is a suggestion teams pick from, except the random draw of sides. No minute-by-minute timing.
 
 49. Divider D ("Group studio with your debate team"; lead line "Suggested ways to use today's studio. Pick what helps your team most.")
+49a. Today's Studio (`\studioplan[verify]`, 18 December; Verify highlighted as this week's coaching focus): objectives: a task audit for your role that you have checked; your side, drawn at random, and a first idea of what your case turns on. Optional ways to work: list the tasks you think the role involves before generating an audit with AI; verify what you use against the SkillsFuture description and real postings.
 50. Verify What AI Found (suggestions; verification-log columns as an optional template)
 51. Check a Published Estimate (suggestions)
 52. Suggested: A Task Audit (retitled; SkillsFuture description and job postings as one way to find the tasks; columns as an optional template)
 53. Sides (the random draw is the one fixed thing; the strategy sketch is a suggestion; body \large)
-54. Team Log 2 (due before next week's class; suggested prompts; the verification log attached only if the team kept one; body \large)
+54. Team Log 2 (due before next week's class; suggested prompts: what I did and what I checked; the verification log attached only if the team kept one; then the submission footer box, which replaces the old "what AI did" prompt)
 
 ## Close
 
-55. Before Next Week (Team Log 2 due before next week's class; the verification log is optional; W6 preparation: read The Economist, "Fraudulent scientific papers are booming" (6 August 2025, PDF on eLearn), `Economist2025Fraud`, and watch "Everything Is a Remix Part 4: Artificial Creativity" (Kirby Ferguson), `Ferguson2023`, one or two comments or questions on each; body \large)
+55. Before Next Week (Team Log 2 due before next week's class, with the four-line footer (required); the verification log is optional; W6 preparation: read The Economist, "Fraudulent scientific papers are booming" (6 August 2025, PDF on eLearn), `Economist2025Fraud`, and watch "Everything Is a Remix Part 4: Artificial Creativity" (Kirby Ferguson), `Ferguson2023`, one or two comments or questions on each; body \large)
 56. Sources
 57. Questions
 

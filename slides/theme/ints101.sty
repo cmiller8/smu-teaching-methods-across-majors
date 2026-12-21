@@ -168,6 +168,176 @@
         -- (\b:0.22) arc[start angle=\b, end angle=\a, radius=0.22] -- cycle;}
   \end{tikzpicture}\,\textcolor{partC}{\textbf{Dim #1}}}
 
+% ---- Mini wheel with several segments filled: \dimicons{2,6}{2 and 6} ----
+% First argument: the segments to fill; second: the label after "Dims".
+% \ints@wheel{<list>}{<inner radius>}{<outer radius>} draws the six segments
+% (inside a tikzpicture) with the listed ones in the Part C colour.
+\newcommand{\ints@wheel}[3]{%
+  \def\ints@segs{,#1,}%
+  \foreach \i in {1,...,6}{%
+    \pgfmathsetmacro{\a}{90-(\i-1)*60}\pgfmathsetmacro{\b}{90-\i*60}%
+    \edef\ints@tmp{\noexpand\in@{,\i,}{\ints@segs}}\ints@tmp
+    \ifin@\def\fc{partC}\else\def\fc{gray!25}\fi
+    \fill[\fc, draw=white, line width=0.4pt]
+      (\a:#2) arc[start angle=\a, end angle=\b, radius=#2]
+      -- (\b:#3) arc[start angle=\b, end angle=\a, radius=#3] -- cycle;}}
+\newcommand{\dimicons}[2]{%
+  \begin{tikzpicture}[baseline=-0.6ex]\ints@wheel{#1}{0.1}{0.22}\end{tikzpicture}%
+  \,\textcolor{partC}{\textbf{Dims #2}}}
+
+% =====================================================================
+% ---- The course method: You -> AI -> You (added 18 December) ----
+% =====================================================================
+% \loopdiagram[<highlight>]   full size, for a whole frame (about 14.6 x 5.6 cm)
+% \loopdiagram*[<highlight>]  small inset, about a third of the frame (5.6 x 2.9 cm)
+% Three phases, left to right: You first (Ground) -> Work with AI (Generate,
+% Interrogate, Verify) -> You decide (Scope, Curate, Own), with a return arrow from
+% Own to Ground. Dimension icons: Ground 1, Interrogate 3, Verify 5, Curate 2 and 6,
+% Own 4. <highlight> is one step (ground, generate, interrogate, verify, scope,
+% curate, own) or one phase (you, ai, decide); omit it for no highlight. The
+% highlight is an orange outline and tint (the studio colour), so it reads on any
+% part's frames.
+\colorlet{loopyou}{BlackGray}
+\colorlet{loopai}{partC}
+\colorlet{loophl}{partD}
+\newif\ifints@hl
+% \ints@sethl{<step>}{<phase>}: is this step highlighted?
+\newcommand{\ints@sethl}[2]{%
+  \ints@hlfalse
+  \ifdefstring{\ints@hlkey}{#1}{\ints@hltrue}{}%
+  \ifdefstring{\ints@hlkey}{#2}{\ints@hltrue}{}}
+\newsavebox{\ints@icG}\newsavebox{\ints@icI}\newsavebox{\ints@icV}
+\newsavebox{\ints@icC}\newsavebox{\ints@icO}
+\tikzset{
+  ints loopbox/.style={rounded corners=3pt, draw=none},
+  ints loopchip/.style={rounded corners=2pt, draw=gray!55, line width=0.5pt,
+    fill=white, inner sep=0pt, outer sep=0pt},
+  ints loopchip hl/.style={rounded corners=2pt, draw=loophl, line width=1.6pt,
+    fill=loophl!14, inner sep=0pt, outer sep=0pt},
+  ints looparrow/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=DarkGray}}
+% Full-size chip: \ints@chip{<step>}{<phase>}{<x>}{<y top>}{<height>}{<name>}{<icon box or empty>}{<text>}
+\newcommand{\ints@chip}[8]{%
+  \ints@sethl{#1}{#2}%
+  \ifints@hl\def\ints@cs{ints loopchip hl}\def\ints@nc{loophl!80!black}%
+  \else\def\ints@cs{ints loopchip}\def\ints@nc{BlackGray}\fi
+  \node[\ints@cs, anchor=north west, minimum width=4.1cm, minimum height=#5cm]
+    at (#3,#4) {};
+  \node[anchor=north west, inner sep=0pt, text width=3.8cm, align=flush left,
+    font=\small] at (#3+0.15,#4-0.12)
+    {\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000{\bfseries\color{\ints@nc}#6}\hfill#7\par
+     \vspace{0.5mm}{\footnotesize\color{BlackGray}#8\par}};}
+% Small chip: \ints@schip{<step>}{<phase>}{<x centre>}{<y centre>}{<width>}{<height>}{<name>}{<dims list or empty>}
+\newcommand{\ints@schip}[8]{%
+  \ints@sethl{#1}{#2}%
+  \ifints@hl\def\ints@cs{ints loopchip hl}\def\ints@nc{loophl!80!black}%
+  \else\def\ints@cs{ints loopchip}\def\ints@nc{BlackGray}\fi
+  \node[\ints@cs, minimum width=#5cm, minimum height=#6cm,
+    font=\scriptsize\bfseries, text=\ints@nc] at (#3,#4) {#7};
+  \ifblank{#8}{}{%
+    \begin{scope}[shift={(#3+0.5*#5-0.04,#4+0.5*#6-0.02)}]
+      \fill[white] (0,0) circle (0.15);
+      \ints@wheel{#8}{0.055}{0.13}%
+    \end{scope}}}
+\NewDocumentCommand{\loopdiagram}{s O{none}}{%
+  \def\ints@hlkey{#2}%
+  \IfBooleanTF{#1}{\ints@loopsmall}{\ints@loopfull}}
+\newcommand{\ints@loopfull}{%
+  \sbox{\ints@icG}{\dimicon{1}}\sbox{\ints@icI}{\dimicon{3}}%
+  \sbox{\ints@icV}{\dimicon{5}}\sbox{\ints@icC}{\dimicons{2,6}{2, 6}}%
+  \sbox{\ints@icO}{\dimicon{4}}%
+  \begin{tikzpicture}
+    % Phase boxes: 4.5 cm wide, 0.55 cm apart
+    \fill[gray!9, ints loopbox] (0,0) rectangle (4.5,-4.85);
+    \fill[loopai!8, ints loopbox] (5.05,0) rectangle (9.55,-4.85);
+    \fill[gray!9, ints loopbox] (10.1,0) rectangle (14.6,-4.85);
+    \node[font=\bfseries, text=loopyou] at (2.25,-0.33) {You first};
+    \node[font=\bfseries, text=loopai] at (7.3,-0.33) {Work with AI};
+    \node[font=\bfseries, text=loopyou] at (12.35,-0.33) {You decide};
+    % Steps: chips 1.25 cm high, 0.1 cm apart
+    \ints@chip{ground}{you}{0.2}{-0.7}{3.95}{Ground}{\usebox{\ints@icG}}%
+      {Do the homework before you open a chat: what you care about and why, what you already know, a first draft by hand}
+    \ints@chip{generate}{ai}{5.25}{-0.7}{1.25}{Generate}{}%
+      {Give it your baseline; ask specific questions}
+    \ints@chip{interrogate}{ai}{5.25}{-2.05}{1.25}{Interrogate}{\usebox{\ints@icI}}%
+      {Ask why, ask for alternatives, push back}
+    \ints@chip{verify}{ai}{5.25}{-3.4}{1.25}{Verify}{\usebox{\ints@icV}}%
+      {Check claims against sources}
+    \ints@chip{scope}{decide}{10.3}{-0.7}{1.25}{Scope}{}%
+      {What's realistic; what evidence is good enough}
+    \ints@chip{curate}{decide}{10.3}{-2.05}{1.25}{Curate}{\usebox{\ints@icC}}%
+      {Taste, logistics, people, context}
+    \ints@chip{own}{decide}{10.3}{-3.4}{1.25}{Own}{\usebox{\ints@icO}}%
+      {Your name is on it}
+    % Forward arrows and the return arrow (Own back to Ground)
+    \draw[ints looparrow] (4.52,-2.68) -- (5.03,-2.68);
+    \draw[ints looparrow] (9.57,-2.68) -- (10.08,-2.68);
+    \draw[ints looparrow, rounded corners=4pt] (12.35,-4.87) -- (12.35,-5.35)
+      -- (2.25,-5.35) -- (2.25,-4.87);
+    \node[fill=white, inner sep=2pt, font=\small\itshape, text=DarkGray]
+      at (7.3,-5.35) {next pass starts from what you now think};
+  \end{tikzpicture}}
+\newcommand{\ints@loopsmall}{%
+  \begin{tikzpicture}
+    % Columns 1.55 / 1.95 / 1.55 cm wide, 0.25 cm apart
+    \fill[gray!9, ints loopbox] (0,0) rectangle (1.55,-2.35);
+    \fill[loopai!8, ints loopbox] (1.8,0) rectangle (3.75,-2.35);
+    \fill[gray!9, ints loopbox] (4.0,0) rectangle (5.55,-2.35);
+    \node[font=\scriptsize\bfseries, text=loopyou] at (0.775,-0.22) {You first};
+    \node[font=\scriptsize\bfseries, text=loopai] at (2.775,-0.22) {Work with AI};
+    \node[font=\scriptsize\bfseries, text=loopyou] at (4.775,-0.22) {You decide};
+    \ints@schip{ground}{you}{0.775}{-1.38}{1.35}{1.75}{Ground}{1}
+    \ints@schip{generate}{ai}{2.775}{-0.75}{1.75}{0.5}{Generate}{}
+    \ints@schip{interrogate}{ai}{2.775}{-1.38}{1.75}{0.5}{Interrogate}{3}
+    \ints@schip{verify}{ai}{2.775}{-2.01}{1.75}{0.5}{Verify}{5}
+    \ints@schip{scope}{decide}{4.775}{-0.75}{1.35}{0.5}{Scope}{}
+    \ints@schip{curate}{decide}{4.775}{-1.38}{1.35}{0.5}{Curate}{2,6}
+    \ints@schip{own}{decide}{4.775}{-2.01}{1.35}{0.5}{Own}{4}
+    \draw[ints looparrow, line width=0.7pt] (1.56,-1.38) -- (1.79,-1.38);
+    \draw[ints looparrow, line width=0.7pt] (3.76,-1.38) -- (3.99,-1.38);
+    \draw[ints looparrow, line width=0.7pt, rounded corners=3pt] (4.775,-2.37)
+      -- (4.775,-2.72) -- (0.775,-2.72) -- (0.775,-2.37);
+    \node[fill=white, inner sep=1pt, font=\scriptsize\itshape, text=DarkGray]
+      at (2.775,-2.72) {next pass starts from what you now think};
+  \end{tikzpicture}}
+
+% ---- Studio opening frame body: objectives, not a timetable ----
+% Use inside a frame (the deck sets \frametitle, usually "Today's Studio", and the \note):
+%   \studioplan[<loop highlight>]{<objective items>}{<this week's optional suggestion>}
+% Top: "Today's Objectives", two or three \item lines. Bottom: the optional "Ways to
+% Work" coaching panel, with the generic loop suggestions, this week's suggestion
+% (phrase it as "you might..." or "one way to..."), and a small loop inset. No
+% timings, numbered steps or required sequence go on a studio frame.
+\newsavebox{\ints@inset}
+\NewDocumentCommand{\studioplan}{O{none} +m +m}{%
+  {\color{partD}\bfseries Today's Objectives\par}%
+  \begin{itemize}\setstretch{1.05}\setlength{\itemsep}{0.3mm}#2\end{itemize}%
+  \vfill
+  % The inset is boxed first: a tikzpicture nested in a node would inherit its options.
+  \sbox{\ints@inset}{\loopdiagram*[#1]}%
+  \begin{tikzpicture}
+    \node[rounded corners=3pt, fill=gray!8, inner xsep=2.5mm, inner ysep=1.8mm, anchor=north west]
+      at (0,0) {%
+      \begin{minipage}[c]{8.4cm}\setstretch{1}\footnotesize\raggedright
+        {\color{DarkGray}\bfseries Ways to Work (Optional).} With AI or not, talking it through or working quietly, as a group or on your own: your call.
+        {\color{DarkGray}If it helps, use the loop: have your own starting point before you open a chat; give the AI your baseline, then question and check what comes back; decide what to keep, and why; notice which dimension you leaned on.\par}\vspace{1mm}%
+        #3\par
+      \end{minipage}\hspace{3mm}%
+      \begin{minipage}[c]{5.6cm}\centering\usebox{\ints@inset}\end{minipage}};
+  \end{tikzpicture}}
+
+% ---- Submission footer (Proposal Steps and Team Logs, from W1) ----
+% \submissionfooter: a box listing the four short lines every submission ends with.
+% \footerreminder: the matching line for each deck's "Before Next Week" frame.
+\newcommand{\submissionfooter}{%
+  \begin{tikzpicture}
+    \node[rounded corners=3pt, draw=indiv, line width=0.8pt, fill=indiv!6,
+      inner sep=2mm, text width=\dimexpr\linewidth-4mm-1.6pt\relax, align=left]
+      {\setstretch{1.05}\small{\color{indiv}\bfseries Every submission ends with four short lines:}\par\vspace{0.6mm}%
+       My starting point (before AI) \textperiodcentered\ What AI generated \textperiodcentered\
+       What I kept, changed or rejected, and why \textperiodcentered\ What I verified\par};
+  \end{tikzpicture}}
+\newcommand{\footerreminder}{End it with the four-line footer: your starting point (before AI), what AI generated, what you kept, changed or rejected and why, and what you verified}
+
 % =====================================================================
 % ---- Per-slide citations: \sref{<key>,...} and \srefnote{<text>} ----
 % =====================================================================

@@ -13,11 +13,11 @@ Run sheet: A 9:00–9:25; B 9:25–10:10; break 10:10–10:20; C 10:20–11:00 (
 
 3. Divider A
 4. Where We Are (2 min)
-5. What a Traditional Methods Course Does (~2 min, larger type)
-6. How This Course Works (~4 min, larger type, the instructor's voice)
+5. What a Traditional Methods Course Does (~1 min, larger type). Trimmed 18 December to a recap of W1 ("walks you down every path, technique by technique … This one doesn't"); the full version moved to W01 Part C (51a).
+6. How This Course Works (~2 min, the instructor's voice). Trimmed 18 December: "AI lays out the paths; you navigate them"; choosing the parameters is the hard part; we start with quantitative research. Small loop inset (`\loopdiagram*[decide]`). The 13 December versions of frames 5–6 are in Extras.
 7. From the Six Dimensions to a Research Plan (Dims 1–3) (~5 min with 8)
 8. From the Six Dimensions to a Research Plan (Dims 4–6)
-9. The Debate: Motion and Teams (~3 min)
+9. The Debate: Motion and Teams (~3 min). Team sizes removed (18 December): "Your team is on eLearn, with the details".
 10. The Debate: W4–7 and Today's Goal (~4 min)
 
 ## Part B: Quantitative Evidence: Measuring Singapore's Heat (45 min)
@@ -67,13 +67,13 @@ Run sheet: A 9:00–9:25; B 9:25–10:10; break 10:10–10:20; C 10:20–11:00 (
 ## Part D: Debate Kickoff (30 min)
 
 46. Divider D ("Group studio with your debate team")
-47. Recap
-48. Today's Objectives (seed roles TBA)
-49. Team Log 1 (larger type, spread to fill the frame)
+47. Recap (now also carries the seed roles, `\textTBA{Seed roles}`)
+48. Today's Studio (`\studioplan[interrogate]`, 18 December; replaces "Today's Objectives"): objectives: a job role written into the motion; a first sketch of both camps and the tasks to audit before W5. Optional ways to work: each member says what they already believe about the role and why before asking AI to lay out the camps; interrogate and curate what comes back. No time split or team sizes. The pre-18 December Part D is kept privately in `background-work/retired/`.
+49. Team Log 1: what I did and which camp I sketched; what I checked; then the submission footer box (`\submissionfooter`), which replaces the old "what AI did" line; feeds peer evaluation.
 
 ## Close
 
-50. Before Next Week (larger type, spread to fill the frame)
+50. Before Next Week (larger type, spread to fill the frame). Team Log 1 line now says the four-line footer is required.
 51. Sources
 52. Questions
 
